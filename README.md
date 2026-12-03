@@ -26,6 +26,8 @@ For **Poissonized higher coverage**, $V/W^2\to\infty$ implies a CLT on every pai
 
 Conditional on the terminal batch record, one uniform time per indexed occurrence gives the exact multi-time law. Uniform sampling without replacement gives the fixed-size law. A functional limit on fixed species projections identifies how fixing sample size changes the covariance of threshold arrival times. The research drafts have internal proof reviews and deterministic checks. External peer review and formal verification remain outstanding. [Bridge proof and interface](extensions/incidence_bridges.md) · [Exact checks](reports/incidence_bridge_verification.json)
 
+The [December 3 signed-remainder note](extensions/signed_zero_bias_remainder.md) makes the combined target $R(t)=V(F_{Y^*}(t)-F_Y(t))$ explicit. It proves that a scalar coupling's quadratic displacement budget alone cannot bound its separate endpoint and crossing terms, and derives a weaker signed-remainder bound from B1's moment theorem. The counterexample does not use the incidence-preserving switch. The optimal arbitrary-pair higher-coverage rate remains open. An [exact rational verifier](scripts/verify_signed_remainder.py) checks the identities and both sides of every atom.
+
 ## Main results
 
 For i.i.d. batches $A_1,A_2,\ldots$ on a countable species space, with a deterministic law and $|A_k|\le B$, write
@@ -182,18 +184,19 @@ Individual targets:
 
 ```sh
 make pdf              # Compile all six papers
-make check            # Rerun all eight verification suites
+make check            # Rerun all nine verification suites
 make check-optimal    # Check partition, ratio, and cumulant calculations
 make check-extensions # Check tails, fixed-sample corrections, and threshold envelopes
 make check-fixed      # Check categorical identities, ratios, and sector construction
 make check-higher-coverage # Check the threshold-two identity, Stein mass, and capacity calculations
 make check-pair-coupling   # Check conditional switches, cumulants, and star forests
 make check-bridges    # Enumerate exact time grids, subsets, and threshold ranks
+make check-signed-remainder # Check signed recombination, atom limits, and scalar transports
 make validate         # Build and check labels, citations, logs, PDF text, and margins
 make clean            # Remove auxiliary TeX files; preserve PDFs and reports
 ```
 
-All eight verification scripts accept `--output PATH`. The first five and the incidence verifier refuse Python optimization mode. The two higher-coverage scripts use explicit checks in their verification paths; run all suites without optimization. Reports record the cases and generating script's SHA-256. The checks use deterministic enumeration, finite-state equations, high-precision quadrature, or exact identities; they do not use Monte Carlo estimates of probabilities.
+All nine verification scripts accept `--output PATH`. The first five and the incidence verifier refuse Python optimization mode. The two higher-coverage scripts and the signed-remainder verifier use explicit checks in their verification paths; run all suites without optimization. Reports record the cases and generating script's SHA-256. The checks use deterministic enumeration, finite-state equations, high-precision quadrature, or exact identities; they do not use Monte Carlo estimates of probabilities.
 
 | Foundation checks | Count |
 |---|---:|
@@ -213,11 +216,13 @@ The fixed-sample suite checks the categorical partition identity against union-s
 
 The [higher-coverage checks](reports/higher_coverage_verification.json) compare the matching formula with direct threshold enumeration, check two Stein masses, and calculate star cumulants. The [pair-switch checks](reports/pair_coupling_verification.json) compare the zero-bias CDF from switch intervals with the stop-loss formula and account for the omitted Poisson tail.
 
+The [signed-remainder checks](reports/signed_remainder_verification.json) verify exact prefix-sum CDF formulas, one-sided atom values, zero-bias moments, and modified scalar binomial transports. These finite checks do not prove an optimal higher-coverage rate or refute the incidence-preserving switch.
+
 [Finite-state report](reports/verification_results.json) · [Revision report](reports/revision_verification_results.json) · [Optimal-rate report](reports/optimal_rate_verification.json) · [Follow-up report](reports/quantitative_extensions_verification.json) · [Fixed-sample report](reports/fixed_sample_verification.json)
 
 [Foundation PDF validation](reports/manuscript_validation.json) · [Optimal-rate PDF validation](reports/optimal_manuscript_validation.json) · [Follow-up PDF validation](reports/quantitative_extensions_validation.json) · [Fixed-sample PDF validation](reports/fixed_sample_validation.json) · [Higher-coverage PDF validation](reports/higher_coverage_validation.json) · [Pair-switch PDF validation](reports/pair_indicator_coupling_validation.json)
 
-The [GitHub Actions workflow](.github/workflows/verify.yml) builds all six papers, runs all eight suites and the document checks, and uploads the PDFs and reports as workflow artifacts. Visual page review remains a separate manual check.
+The [GitHub Actions workflow](.github/workflows/verify.yml) builds all six papers, runs all nine suites and the document checks, and uploads the PDFs and reports as workflow artifacts. Visual page review remains a separate manual check.
 
 ## Provenance and scope
 
@@ -230,3 +235,4 @@ The optimal rate and relative tails apply to scalar Poissonized first-discovery 
 Use each manuscript's author, title, and revision date when citing these working drafts; [BibTeX entries](CITATION.bib) are provided. No journal publication or DOI is claimed for these drafts.
 
 The [MIT License](LICENSE) applies to the verification scripts and repository build/CI infrastructure. The mathematical manuscripts, compiled PDFs, research notes, and archived research materials are excluded from that grant; this setup makes no change to their licensing. Authorship of the manuscripts remains Christopher D. Long.
+

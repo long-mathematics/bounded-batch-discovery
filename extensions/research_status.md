@@ -1,6 +1,6 @@
 # Research status and remaining questions
 
-**Updated December 2, 2026.**
+**Updated December 3, 2026.**
 
 The uniform Poissonized first-discovery Berry–Esseen target is proved in the
 optimal-rate manuscript. The quantitative-extensions manuscript adds relative
@@ -17,6 +17,8 @@ The internal proof audits and deterministic calculations do not constitute
 independent peer review or formal verification. **Open here** describes the
 scope of these manuscripts; it does not assert the absence of results for
 special cases elsewhere in the literature.
+
+The [December 3 signed-remainder note](signed_zero_bias_remainder.md) records the exact combined zero-bias CDF discrepancy, a scalar-coupling obstruction to deriving separated bounds from the quadratic budget alone, and a logarithmic remainder bound conditional on B1's moment theorem. The counterexample does not use the incidence-preserving switch. The arbitrary-pair optimal higher-coverage rate remains open.
 
 ## Manuscripts and notation
 
@@ -501,7 +503,13 @@ questions from the proved deterministic-law results.
    $J(t)$ satisfy $d_K\le 2(\|B\|_\infty+\|J\|_\infty)/V_r$ and
    $\int J\le3WV_r$. Bounds of order $W\sqrt{V_r}$ on both suprema
    would suffice. P exhibits star forests where absolute conditional-mass
-   control loses a power of the threshold.
+   control loses a power of the threshold. The less demanding combined
+   target is $\|R\|_\infty\le CW\sqrt{V_r}$, where
+   $R(t)=\mathbb E[(\mathbb EY_r-Y_r)(t-Y_r)_+]-V_rF_{Y_r}(t)$.
+   The [signed-remainder note](signed_zero_bias_remainder.md) retains
+   cancellation between endpoint bias and the signed crossing correction.
+   B1's moment theorem already gives a weaker logarithmic bound for these
+   signed remainders; their optimal scale is the unresolved question.
 3. **Signed variance and mixed cumulants.** Control cancellation before
    claiming exact-frequency, joint-spectrum, or time-indexed Gaussian
    limits.
@@ -530,3 +538,4 @@ the manuscripts remain the source of the mathematical claims.
 
 [DJS]: https://arxiv.org/abs/2102.01459
 [HJ]: https://arxiv.org/abs/math/0604397
+

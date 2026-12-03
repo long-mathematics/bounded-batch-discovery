@@ -191,6 +191,16 @@ Splitting crossings according to whether $D_i$ exceeds a cutoff $l$ leads to $J(
 
 A bridge may provide a useful conditioning level for these functions or for an alternative switch. It does not automatically prove the signed bound. The revised pair paper also treats recursive vertex separators, and the revised higher-coverage paper treats private singleton clocks under a weighted bound on shared intensities and graphs of bounded neighborhood independence with comparable pair means. Those arguments give threshold-uniform results for specified classes while the displayed arbitrary-pair switching estimate remains open.
 
+**December 3 continuation.** Retaining the signed crossing correction before taking its absolute value gives the coupling-independent quantity
+
+$$
+R(t)=B(t)+C_{\rm cross}(t)
+=\mathbb E[(\mathbb EY-Y)(t-Y)_+]-VF_Y(t),
+\qquad d_K\le2\|R\|_\infty/V.
+$$
+
+The [signed-remainder note](signed_zero_bias_remainder.md) proves the exact identity, gives a finite-law audit checking both sides of every atom, and constructs scalar-monotone conditional transports showing that the quadratic displacement budget alone does not imply the separate optimal bounds. These transports are not coordinatewise monotone and do not refute the specified common-mark switch. Conditional on B1's moment theorem, the separate signed criterion already vanishes at its logarithmic scale; its optimal $O(W/\sqrt V)$ normalized scale remains open.
+
 ## 6. A finite-population correction for two prefixes
 
 Index the $M$ occurrences by $e$. Write $a_{ei}=\mathbf1_{\{i\in C_e\}}$,
@@ -435,3 +445,4 @@ rank approximation on a fixed projection with nearly singular centered
 incidence Gram matrix. A scalar anti-concentration estimate for the
 weighted aggregate over growing projections would be a further, distinct
 step.
+
