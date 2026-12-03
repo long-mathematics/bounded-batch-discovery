@@ -4,6 +4,8 @@
 
 Christopher D. Long — research drafts, revised December 2–3, 2026.
 
+[Hexagon submission records and revision instructions](#hexagon-submissions-and-revisions)
+
 [Higher coverage (PDF)](papers/higher_coverage.pdf) · [LaTeX source](papers/higher_coverage.tex)
 
 [Indicator switching for pairs (PDF)](papers/pair_indicator_coupling.pdf) · [LaTeX source](papers/pair_indicator_coupling.tex) · [Proof audit for both papers](audit/higher_coverage_and_pairs_2026-11-27.md)
@@ -230,8 +232,24 @@ The complete November 12 revised bundle is preserved byte-for-byte in [the archi
 
 The optimal rate and relative tails apply to scalar Poissonized first-discovery counts and their nonnegative weighted versions. The fixed-sample paper removes the sample-size logarithm for iid nonnegative batches of fixed cardinality bound. The signed and nonidentical models retain the general logarithmic estimate. A variance-only signed-weight CLT, uniform fixed-sample moderate deviations and relative tails, unconditional joint occupancy-spectrum and functional limits, local limits with appropriate arithmetic hypotheses, and unknown-law prediction intervals require further work. The threshold-uniform higher-coverage rate for unrestricted pair graphs remains open. A finite second moment alone remains insufficient for the unbounded-batch CLT, as shown by the foundation counterexample.
 
+## Hexagon submissions and revisions
+
+Hexagon received the following first deposits on December 3, 2026. Each manuscript links to its deposited LaTeX source from [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The author account showed all three under review on December 3. The version links become public after moderation.
+
+| Manuscript and deposited source | Hexagon work ID | Submitted version |
+| --- | --- | --- |
+| [An optimal variance rate for Poissonized higher coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/higher_coverage.tex) | `2612.00340` | [2612.00340v1](https://hexagonmath.org/abs/2612.00340v1) |
+| [Indicator switching for Poissonized pair coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/pair_indicator_coupling.tex) | `2612.00341` | [2612.00341v1](https://hexagonmath.org/abs/2612.00341v1) |
+| [Fixed-sample zero-free bounds for bounded-batch discovery](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/fixed_sample_bounds.tex) | `2612.00342` | [2612.00342v1](https://hexagonmath.org/abs/2612.00342v1) |
+
+For a change to a listed paper, open its existing entry under **Your submissions** and match the work ID and manuscript before uploading. The same correction and revision operations are available through the submission API. [Hexagon author account](https://hexagonmath.org/account) · [API specification](https://hexagonmath.org/api/v1/openapi.json)
+
+- **Under review.** Leave the submission in review unless the manuscript needs a correction. For a correction, pause the existing package for corrections and open or resume its correction draft. If Hexagon has already returned the paper for changes, resume the correction from that entry.
+- **Published.** Start or resume a revision from the latest submission for the same work ID. After submitting, add the version from Hexagon’s receipt and its exact Git source to this table. Preserve the earlier version rows and update the [BibTeX entry](CITATION.bib).
+- **Paper absent from the table.** Check the signed-in submission history, including drafts, and the [public catalog](https://hexagonmath.org/) by title, earlier titles, and author. A pending deposit can be absent from the public catalog. Use a first deposit only after confirming that the work has no existing entry.
+
+The foundation, optimal Berry–Esseen, and further quantitative bounds papers had no Hexagon submissions in the December 3 reconciliation. Their November repository editions remain available above.
+
 ## Citation and licensing
 
-On December 3, 2026, Christopher D. Long submitted the revised *An optimal variance rate for Poissonized higher coverage*, *Indicator switching for Poissonized pair coverage*, and *Fixed-sample zero-free bounds for bounded-batch discovery* to Hexagon as three first deposits under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [submitted LaTeX sources](https://github.com/long-mathematics/bounded-batch-discovery/tree/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers) are the versions merged in [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The foundation, optimal Berry–Esseen, and further quantitative bounds papers retain their November repository editions.
-
-The [BibTeX entries](CITATION.bib) give each manuscript's author, title, and revision date. The [MIT License](LICENSE) covers the verification scripts and build infrastructure.
+The [BibTeX entries](CITATION.bib) give each manuscript's author, title, and revision date. The three Hexagon deposits use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [MIT License](LICENSE) covers the verification scripts and build infrastructure.
