@@ -232,7 +232,6 @@ The optimal rate and relative tails apply to scalar Poissonized first-discovery 
 
 ## Citation and licensing
 
-Use each manuscript's author, title, and revision date when citing these working drafts; [BibTeX entries](CITATION.bib) are provided. No journal publication or DOI is claimed for these drafts.
+On December 3, 2026, Christopher D. Long submitted the revised *An optimal variance rate for Poissonized higher coverage*, *Indicator switching for Poissonized pair coverage*, and *Fixed-sample zero-free bounds for bounded-batch discovery* to Hexagon as three first deposits under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [submitted LaTeX sources](https://github.com/long-mathematics/bounded-batch-discovery/tree/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers) are the versions merged in [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The foundation, optimal Berry–Esseen, and further quantitative bounds papers retain their November repository editions.
 
-The [MIT License](LICENSE) applies to the verification scripts and repository build/CI infrastructure. The mathematical manuscripts, compiled PDFs, research notes, and archived research materials are excluded from that grant; this setup makes no change to their licensing. Authorship of the manuscripts remains Christopher D. Long.
-
+The [BibTeX entries](CITATION.bib) give each manuscript's author, title, and revision date. The [MIT License](LICENSE) covers the verification scripts and build infrastructure.
