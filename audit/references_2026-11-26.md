@@ -13,9 +13,9 @@ The main maintenance changes recommended here are permanent source links,
 GitHub-compatible mathematical delimiters, and a clear separation between
 historical and newly rerun validation records.
 
-In particular, **do not change the Haeusler parameter range from p >= 1 to
-p > 1**: Mourrat's Theorem 1.1 explicitly includes p = 1, and the manuscript
-correctly says its applications use fixed p >= 2.
+In particular, **do not change the Haeusler parameter range from $p\ge1$ to
+$p\gt 1$**: Mourrat's Theorem 1.1 explicitly includes $p=1$, and the manuscript
+correctly says its applications use fixed $p\ge2$.
 
 ## 1. Janisch source and exact constants
 
@@ -44,7 +44,7 @@ $$
 $$
 
 and states the Kolmogorov bound $\min(1,250000\beta)$.
-Corollary 2 gives, for $2<\delta\le3$,
+Corollary 2 gives, for $2\lt \delta\le3$,
 
 $$
 \min\left(1,250000q^{\delta-1}\sum_i\mathbb E|X_i|^\delta\right).
@@ -104,7 +104,7 @@ weight; it does not bound degree.
 The note correctly leaves the universal $CB/\sqrt V$ estimate open here.
 Its lattice-order argument can be made completely concrete: choose N
 disjoint packages of B species uniformly and use time t=cN. Then
-$X=B\operatorname{Bin}(N,1-e^{-c})$, with
+$X=B\mathrm{Bin}(N,1-e^{-c})$, with
 $V=B^2Np(1-p)$. The largest atom has order $N^{-1/2}$ and any continuous
 comparison has Kolmogorov error at least half that atom. This yields the
 claimed necessary order $B/\sqrt V$. This does not prove the proposed upper

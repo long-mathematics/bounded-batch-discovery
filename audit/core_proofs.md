@@ -13,7 +13,7 @@ product inequalities, variance refinements, bracket decomposition, normal
 approximation, smoothing, Gaussian completion, or deterministic-grid passage.
 One harmless degenerate-case clarification is warranted: the exponential
 weighted-overlap proposition divides by its load parameter and should explicitly
-require $`L>0`$ (or declare the continuous interpretation at $`L=0`$). No application
+require $`L\gt 0`$ (or declare the continuous interpretation at $`L=0`$). No application
 in the manuscript is affected, because its load parameters are strictly positive.
 
 The parameter range $`p\ge 1`$ in the quotation of Haeusler's inequality is correct. Mourrat's Theorem 1.1 explicitly gives $`p\in[1,+\infty)`$.
@@ -27,10 +27,10 @@ At lines 253–256, replace
 
 with
 
-> Under (the overlap condition), with $`L>0`$, suppose ...
+> Under (the overlap condition), with $`L\gt 0`$, suppose ...
 
 Alternatively append that the case $`L=0`$ is interpreted by continuity and has a
-constant sum. Requiring $`L>0`$ is simpler. Do not alter the variance-drop lemma:
+constant sum. Requiring $`L\gt 0`$ is simpler. Do not alter the variance-drop lemma:
 its inequality is meaningful at $`L=0`$.
 
 ## Verification details
@@ -134,7 +134,7 @@ its inequality is meaningful at $`L=0`$.
   event. The two bracket tails yield $`\exp(-c \delta^2/\eta)`$. The final bound
   $`\eta^{2/7}+\sqrt{\delta}+\exp(-c\delta^2/\eta)`$ is therefore justified.
   Substituting $`\delta=A\sqrt{\eta\log(1/\eta)}`$ yields the fourth-root logarithmic
-  rate. The completion term is smaller since $`2/7>1/4`$.
+  rate. The completion term is smaller since $`2/7\gt 1/4`$.
 
 ### Appendix A: grid passage (lines 1623–1725)
 

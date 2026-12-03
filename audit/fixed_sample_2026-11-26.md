@@ -46,7 +46,7 @@ $$
 \mathcal Z_M(u)=\sum_{S}u_S\prod_k[1+M\Pr(A_k\cap S=\varnothing)].
 $$
 
-Division by $`(1+M)^n`$ and passage to infinity recovers the fixed-sample absence transform. For $`u_i=e^{-zh_i}-1`$, the inequalities $`e^a-1\le 2a`$ and $`\arcsin r\le \pi r/2`$ give the angle budget when $`|z|W<1/4`$. The argument uses absolute weights and is therefore valid for signed weights as stated.
+Division by $`(1+M)^n`$ and passage to infinity recovers the fixed-sample absence transform. For $`u_i=e^{-zh_i}-1`$, the inequalities $`e^a-1\le 2a`$ and $`\arcsin r\le \pi r/2`$ give the angle budget when $`|z|W\lt 1/4`$. The argument uses absolute weights and is therefore valid for signed weights as stated.
 
 ## 3. The logarithmic rate and its primary-source input
 
@@ -54,7 +54,7 @@ The primary source checked was Marcus Michelen and Julian Sahasrabudhe, *Central
 
 The imported statements are Lemma 4.1 and Corollary 9.3, with the real-valued extension explained in Section 12. The definition of the normalized coefficients was checked: $`a_j=\kappa_j/j!`$, so $`a_2=\sigma^2/2`$. The argument does not assume that arbitrary real weights produce a polynomial PGF.
 
-For $`Y\in [0,N]`$ with zero-free MGF on $`|z|<1/4`$, the positive harmonic function $`N/4-\operatorname{Re} K(z)`$ has value $`N/4`$ at zero. Harnack gives $`|\operatorname{Re} K|\le N/2`$ on $`|z|\le 1/8`$. This is the model-specific replacement for a root-count/degree estimate.
+For $`Y\in [0,N]`$ with zero-free MGF on $`|z|\lt 1/4`$, the positive harmonic function $`N/4-\mathrm{Re}\,K(z)`$ has value $`N/4`$ at zero. Harnack gives $`|\mathrm{Re}\,K|\le N/2`$ on $`|z|\le 1/8`$. This is the model-specific replacement for a root-count/degree estimate.
 
 The explicit parameters are
 
@@ -67,10 +67,10 @@ The truncated sector lies strictly inside the known harmonic region, and
 
 $$
 (r/R)^{1/\delta}\max |u|
-\le\frac{N}{2(2N+2)^2}\le\frac1{32}<\frac38.
+\le\frac{N}{2(2N+2)^2}\le\frac1{32}\lt \frac38.
 $$
 
-This verifies Lemma 4.1 with $`b=1`$. The disk of radius $`\epsilon`$ around one lies inside the resulting smaller sector. If $`\sigma >64/\epsilon`$, the variance term alone exceeds one in Corollary 9.3's coefficient sum; otherwise the bound follows from $`d_K\le 1`$ with a larger universal constant. Scaling $`D/W`$ gives $`\log(n+2)`$; signed weights are handled by translating $`D/W\in [-n,n]`$ into $`[0,2n]`$.
+This verifies Lemma 4.1 with $`b=1`$. The disk of radius $`\epsilon`$ around one lies inside the resulting smaller sector. If $`\sigma \gt 64/\epsilon`$, the variance term alone exceeds one in Corollary 9.3's coefficient sum; otherwise the bound follows from $`d_K\le 1`$ with a larger universal constant. Scaling $`D/W`$ gives $`\log(n+2)`$; signed weights are handled by translating $`D/W\in [-n,n]`$ into $`[0,2n]`$.
 
 No explicit small numerical Berry–Esseen constant is claimed. In particular, the Poissonized constant 150 is not transferred to this theorem. Michelen–Sahasrabudhe's disk sharpness result concerns general distributions, not a lower bound requiring a logarithm for the discovery class.
 
@@ -90,7 +90,7 @@ For a canonical tensor $`g`$, centering in every coordinate allows $`\xi_i`$ to 
 The flattening factorization is
 
 $$
-H_k=\pm T_{k-r}^*\operatorname{diag}(p_i^{k/2}q_i^{n-k})T_r.
+H_k=\pm T_{k-r}^*\mathrm{diag}(p_i^{k/2}q_i^{n-k})T_r.
 $$
 
 The binomial probability bound then proves $`\sqrt{\binom{n}{k}}\,\lVert H_k\rVert_{\rm op}\le W`$. Zero-probability species contribute nothing; probabilities one give zero centered incidence. Countable limits follow by continuity of orthogonal projections and domination by $`nW`$.
@@ -99,11 +99,11 @@ The geometric refinement for $`p_i\le 1/2`$ uses the exact identity
 
 ```math
 \binom nkp_i^kq_i^{2(n-k)}
-=(1+q_i)^{-k}\Pr\{\operatorname{Bin}(n,1-q_i^2)=k\}
+=(1+q_i)^{-k}\Pr\{\mathrm{Bin}(n,1-q_i^2)=k\}
 \le(2/3)^k.
 ```
 
-Species with $`p_i>1/2`$ have total weight at most $`2W`$. For that part, the rank-one norm $`\lVert\xi_i\rVert^2=p_iq_i`$ yields the additional bound $`2W\,2^{-n/2}`$. The full bounds are therefore summable over all orders with any fixed polynomial weight, as stated in Corollary 5.2. The manuscript does not confuse an operator norm with the Hilbert–Schmidt norm defining the variance, or claim an unproved bound on mixed-order contractions.
+Species with $`p_i\gt 1/2`$ have total weight at most $`2W`$. For that part, the rank-one norm $`\lVert\xi_i\rVert^2=p_iq_i`$ yields the additional bound $`2W\,2^{-n/2}`$. The full bounds are therefore summable over all orders with any fixed polynomial weight, as stated in Corollary 5.2. The manuscript does not confuse an operator norm with the Hilbert–Schmidt norm defining the variance, or claim an unproved bound on mixed-order contractions.
 
 ## 5. Sector obstruction and sharp lower order
 
@@ -130,7 +130,7 @@ $$
 
 The displayed bound is for $`k\ge 2`$. Integration review corrected the initial draft's $`k\ge 1`$ wording: the analytic logarithm is centered, so its first coefficient is zero, whereas the uncentered first cumulant is the mean. No first-cumulant estimate is used in the argument.
 
-At cutoff $`|t|\le sr/[16(A+1)]`$, the Taylor remainder divided by $`t^2`$ is at most $`2A/[15(A+1)]<1/4`$. The Gaussian-damped smoothing integral therefore gives $`C(A,a) W/s`$. This conditional implication is proved, but its hypothesis is not asserted for all fixed-sample models.
+At cutoff $`|t|\le sr/[16(A+1)]`$, the Taylor remainder divided by $`t^2`$ is at most $`2A/[15(A+1)]\lt 1/4`$. The Gaussian-damped smoothing integral therefore gives $`C(A,a) W/s`$. This conditional implication is proved, but its hypothesis is not asserted for all fixed-sample models.
 
 For $`s^2\ge \eta nW^2`$, bounded differences does provide the hypothesis. Replacement of one batch has range at most $`W`$ for nonnegative weights and $`2W`$ for signed weights. Conditional Hoeffding bounds along the Doob martingale give real log MGF bounds $`nW^2\theta^2/8`$ and $`nW^2\theta^2/2`$. Thus the optimal order holds with a constant depending on $`\eta`$. The full problem permits $`s^2/(nW^2)\to 0`$, and this dependence cannot be suppressed.
 

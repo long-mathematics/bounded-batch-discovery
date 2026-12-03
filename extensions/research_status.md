@@ -8,7 +8,7 @@ tail approximations, uniform fixed-sample moment corrections, and sharper
 higher-coverage estimates. The fixed-sample manuscript now proves a zero-free
 MGF disk and the rate $CW\log(n+2)/s_{h,n}$, with a signed-weight extension.
 The optimal fixed-sample rate is proved in the regime
-$s_{h,n}^2\ge\eta nW^2$ with a constant depending on $\eta>0$.
+$s_{h,n}^2\ge\eta nW^2$ with a constant depending on $\eta\gt 0$.
 For Poissonized higher coverage the rate $15W\sqrt{\ell_r}/\sqrt V$ holds
 under arbitrary overlap. The December revision proves the threshold-uniform optimal order on pair graphs of bounded tree-depth and under a separate shared-intensity condition. It gives a threshold-uniform CLT on **every** pair graph under $V/W^2\to\infty$, with error $C\sqrt{\log(2+L)/L}$ with $L=\log(e+V/W^2)$. On bounded-treewidth graphs the rate is within a logarithmic factor of the optimal order. For iid nonnegative fixed samples with batch cardinality at most $`B`$, S replaces $\log(n+2)$ by $\log(B+2)$. The full arbitrary-pair higher-coverage rate and the cardinality-independent fixed-sample rate remain open. [Proofs, scope and continuation tasks](../audit/incidence_normal_approximation_2026-12-02.md)
 
@@ -36,7 +36,7 @@ revision dated November 26. O, Q, and S are dated November 26, 2026. H and P wer
 
 Let $D_n$ be the number of species discovered after $n$ independent batches,
 and let $X(t)=D_{N(t)}$, where $N$ is an independent rate-one Poisson process.
-Write $V(t)=\operatorname{Var}X(t)$ and $s_n^2=\operatorname{Var}D_n$.
+Write $V(t)=\mathrm{Var}\,X(t)$ and $s_n^2=\mathrm{Var}\,D_n$.
 For nonnegative weights $h_i$, the corresponding counts are $D_{h,n}$ and
 $X_h(t)$, and the per-batch assumption is
 
@@ -73,7 +73,7 @@ overlap is arbitrary.
 
 ## 1. What the optimal first-discovery result establishes
 
-Manuscript O proves, for every $V_h(t)>0$,
+Manuscript O proves, for every $V_h(t)\gt 0$,
 
 ```math
 d_K\!\left(\frac{X_h(t)-\mathbb EX_h(t)}{\sqrt{V_h(t)}},N(0,1)\right)
@@ -81,8 +81,8 @@ d_K\!\left(\frac{X_h(t)-\mathbb EX_h(t)}{\sqrt{V_h(t)}},N(0,1)\right)
 ```
 
 The actual coefficient obtained in the proof is
-$36/\sqrt\pi+864/(\pi\sqrt{2\pi})<131$; the theorem rounds it to 150.
-Disjoint batches give $X=B\operatorname{Bin}(m,1/2)$, whose largest atom
+$36/\sqrt\pi+864/(\pi\sqrt{2\pi})\lt 131$; the theorem rounds it to 150.
+Disjoint batches give $X=B\mathrm{Bin}(m,1/2)$, whose largest atom
 forces a Kolmogorov error of order $B/\sqrt V$ against any continuous
 reference distribution. The numerical constant is not claimed optimal.
 
@@ -112,7 +112,7 @@ I_\epsilon(x)=hx-K_\epsilon(h),\qquad
 \Lambda_\epsilon(x)=\frac{x^2}{2}-I_\epsilon(x).
 $$
 
-For either $`\diamond\in\{>,\ge\}`$, it proves the full-correction estimate
+For either $`\diamond\in\{\gt ,\ge\}`$, it proves the full-correction estimate
 
 $$
 \left|
@@ -182,8 +182,8 @@ The exact residual interpretation is
 
 $$
 \tau_{h,n}^2
-=\operatorname{Var}\bigl(X_h(n)-f_h(n)N(n)\bigr)
-=\min_{a\in\mathbb R}\operatorname{Var}\bigl(X_h(n)-aN(n)\bigr).
+=\mathrm{Var}\bigl(X_h(n)-f_h(n)N(n)\bigr)
+=\min_{a\in\mathbb R}\mathrm{Var}\bigl(X_h(n)-aN(n)\bigr).
 $$
 
 It also has a positive decomposition into a residual first Poisson-chaos
@@ -198,7 +198,7 @@ $n$ species with $n$ draws,
 
 $$
 b_n-m(n)\longrightarrow\frac1{2e},\qquad
-s_n^2-\tau_n^2\longrightarrow\frac{3e^{-2}-e^{-1}}2>0.
+s_n^2-\tau_n^2\longrightarrow\frac{3e^{-2}-e^{-1}}2\gt 0.
 $$
 
 Disjoint-block or weight scaling multiplies these discrepancies by $B,B^2$
@@ -237,7 +237,7 @@ S, Theorems 1.1–1.2, assumes only independent draws and
 $\sum_{i\in A_k}|h_i|\le W$ and proves
 
 ```math
-\mathbb Ee^{zD_{h,n}}\ne0\quad (|z|<1/(4W)),
+\mathbb Ee^{zD_{h,n}}\ne0\quad (|z|\lt 1/(4W)),
 \qquad
 d_K\!\left(\frac{D_{h,n}-\mathbb ED_{h,n}}{s_{h,n}},Z\right)
 \le\min\{1,CW\log(n+2)/s_{h,n}\}.
@@ -268,7 +268,7 @@ $$
 \le A s_{h,n}^2\theta^2,\qquad |\theta|\le a/W,
 $$
 
-with absolute $A,a>0$. The zero-free disk is now available, so such a
+with absolute $A,a\gt 0$. The zero-free disk is now available, so such a
 real-axis estimate would give variance-linear cumulants by a harmonic
 coefficient bound and then the optimal Kolmogorov rate by smoothing.
 The estimate has not been proved for the full class. Bounded differences
@@ -286,10 +286,10 @@ gives the canonical kernels and their operator bounds:
 H_k=(-1)^{k+1}\sum_i h_iq_i^{n-k}\xi_i^{\otimes k},
 \qquad
 \sqrt{\binom nk}\|H_k\|_{r\to k-r}\le W
-\quad(1\le r<k).
+\quad(1\le r\lt k).
 ```
 
-After excluding $p_i>1/2$ species, whose total weight is at most $2W$,
+After excluding $p_i\gt 1/2$ species, whose total weight is at most $2W$,
 the right side improves to $W(2/3)^{k/2}$. The high-probability part is
 at most $2W2^{-n/2}$ by a separate rank-one estimate. Thus the full
 operator bounds are summable over $k$, also with a fixed polynomial
@@ -326,7 +326,7 @@ $$
 
 Thus there are PGF roots asymptotic to
 $2^{-(n-1)/M}e^{i\pi/M}$. Their angles can be arbitrarily small while
-$`B`$ stays two. No universal global sector $|\arg w|<c/B$ works, so the
+$`B`$ stays two. No universal global sector $|\arg w|\lt c/B$ works, so the
 sector theorem of Michelen–Sahasrabudhe cannot remove the logarithm by
 that route. Here $s_n^2\sim2M(1-1/M)^n\to0$; this is not a
 counterexample to the proposed optimal Berry–Esseen inequality.
@@ -337,14 +337,14 @@ For integer thresholds $1\le r_i\le r$, let
 
 ```math
 Y_r(t)=\sum_i h_i1_{\{N_i(t)\ge r_i\}},\qquad
-V_r(t)=\operatorname{Var}Y_r(t).
+V_r(t)=\mathrm{Var}\,Y_r(t).
 ```
 
 Q, Section 8, proves the exact integrated mode envelope
 
 ```math
 \ell_r=1+\sum_{k=1}^{r-1}\frac{e^{-k}k^k}{k!}
-=\int_0^\infty\max_{0\le k<r}\Pr(\operatorname{Poi}(x)=k)\,dx
+=\int_0^\infty\max_{0\le k\lt r}\Pr(\mathrm{Poi}(x)=k)\,dx
 \sim\sqrt{\frac{2r}{\pi}}.
 ```
 
@@ -374,7 +374,7 @@ envelope inequality
 ```math
 \int_0^\infty g_r(au)g_r(bu)\,du
 \le\frac{\ell_r}{\max(a,b)},\qquad
-g_r(x)=\max_{0\le k<r}\Pr(\operatorname{Poi}(x)=k).
+g_r(x)=\max_{0\le k\lt r}\Pr(\mathrm{Poi}(x)=k).
 ```
 
 Indeed, take $a=1$ and $b\downarrow0$. This proves no necessity of a
@@ -388,7 +388,7 @@ threshold give a binomial law and prove sharpness of the variance exponent.
 
 P switches the indicator at a chosen vertex using the two conditional Poisson
 totals and a common sequence of incident edge marks. Let $D_i$ denote the
-resulting nonnegative change and $v_i=\operatorname{Var}(I_i)$. P proves
+resulting nonnegative change and $v_i=\mathrm{Var}(I_i)$. P proves
 $\sum_i h_i v_i\mathbb E D_i=V_r$ and $\sum_i h_i v_i\mathbb E D_i^2\le3WV_r$,
 improving to $2WV_r$ on triangle-free graphs. It also proves
 $|\kappa_3(Y_r)|\le4WV_r$. P removes the threshold factor on star forests and
@@ -401,7 +401,7 @@ At threshold two, even a single species affected by independent clocks
 of intensities $a,b$ has
 
 ```math
-\Pr\{\operatorname{Poi}(a)+\operatorname{Poi}(b)<2\}
+\Pr\{\mathrm{Poi}(a)+\mathrm{Poi}(b)\lt 2\}
 =e^{-(a+b)}(1+a+b),
 ```
 
@@ -409,15 +409,15 @@ which differs from $e^{-a}(1+a)e^{-b}(1+b)$ by the extra $ab$ term in the
 product. Replacing each void probability in the old hard-core transform
 with a truncated Poisson factor is therefore incorrect. H represents the threshold-two deficit coefficient by a matching sum and
 treats general capacities by successive pinning of the incident Poisson clocks.
-It obtains a zero-free disk $|z|<(64W\sqrt r)^{-1}$ and the bounds
+It obtains a zero-free disk $|z|\lt (64W\sqrt r)^{-1}$ and the bounds
 $|\kappa_k|\le 2k!V_r(128W\sqrt r)^{k-2}$ for $k\ge3$. A star rules out
 replacing the power $1/2$ by any smaller fixed power in that disk or in a
 simultaneous all-orders estimate. The star has $d_K=O(W/\sqrt{V_r})$.
 
 ### A rigorous obstruction to a particular Stein-kernel route
 
-Already for $B=1$, take $N\sim\operatorname{Poi}(r)$ and
-$`F=1_{\{N\ge r\}}`$, and write $v_r=\operatorname{Var}F$ and
+Already for $B=1$, take $N\sim\mathrm{Poi}(r)$ and
+$`F=1_{\{N\ge r\}}`$, and write $v_r=\mathrm{Var}\,F$ and
 $p_r=\Pr(N=r-1)$. The add-one difference is
 
 ```math
@@ -428,7 +428,7 @@ If a proposed add-one Stein mass has the form $T=DF(N)H$ and
 $\mathbb ET=v_r$, Cauchy–Schwarz forces
 
 $$
-\operatorname{Var}T\ge v_r^2(p_r^{-1}-1).
+\mathrm{Var}\,T\ge v_r^2(p_r^{-1}-1).
 $$
 
 For the usual conditional Mehler mass, $T$ is a function of $N$ and is
@@ -436,16 +436,16 @@ constant on its sole nonzero state, so equality holds. Since
 $p_r\sim(2\pi r)^{-1/2}$ and $v_r\to1/4$,
 
 $$
-\frac{\operatorname{Var}T}{v_r}
+\frac{\mathrm{Var}\,T}{v_r}
 \ge v_r(p_r^{-1}-1)
 \sim\frac{\sqrt{2\pi r}}4.
 $$
 
-Thus a threshold-uniform estimate $\operatorname{Var}T\le CB^2v_r$ is
+Thus a threshold-uniform estimate $\mathrm{Var}\,T\le CB^2v_r$ is
 false for this add-one mass. This is **a method obstruction**: $F$ itself
 is an ordinary Bernoulli variable, and sums of independent singleton
 threshold indicators have the standard threshold-uniform
-$C/\sqrt{\operatorname{Var}(\text{sum})}$ Berry–Esseen bound. A coupling
+$C/\sqrt{\mathrm{Var}(\text{sum})}$ Berry–Esseen bound. A coupling
 that replaces the indicator directly can avoid the artificial
 critical-count support restriction. No counterexample to a general
 threshold-uniform $CW/\sqrt{V_r}$ bound is supplied.
@@ -479,7 +479,7 @@ control. Mixed cumulants or a suitable multivariate coupling must be
 established with the correct covariance normalization.
 
 **Functional limits.** Conditional on deterministic terminal incidence, the bridge note proves joint clock-time and permutation-prefix limits on fixed species projections. For the unconditional aggregate, F supplies temporal covariance formulas and bounds
-such as $\operatorname{Var}(X(t)-X(s))\le B[m(t)-m(s)]$. A process limit
+such as $\mathrm{Var}(X(t)-X(s))\le B[m(t)-m(s)]$. A process limit
 still requires finite-dimensional Gaussianity under the chosen rescaling
 and a tightness argument in a stated function space. Covariance
 convergence and an increment second-moment bound alone are insufficient.

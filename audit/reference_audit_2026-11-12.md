@@ -20,7 +20,7 @@ search. External PDFs are not redistributed in the bundle.
 - Checked the exact statement of **Mourrat, Theorem 1.1**, in the author/journal
   reprint at https://arxiv.org/pdf/1103.5050 (arXiv v2, 21 March 2013).
 - The inequality is available for p in [1,infinity), and does **not** impose a
-  bounded-increment hypothesis. The manuscript uses p>=2 for its moment bounds.
+  bounded-increment hypothesis. The manuscript uses $p\ge2$ for its moment bounds.
   It attributes the result to Haeusler and explicitly identifies the inspected
   formulation in Mourrat; it does not claim to have re-audited Haeusler's original
   proof.

@@ -36,18 +36,18 @@ For i.i.d. batches $A_1,A_2,\ldots$ on a countable species space, with a determi
 
 $$
 D_n=\left|\bigcup_{k=1}^{n}A_k\right|,\qquad
-X(t)=D_{N(t)},\qquad V(t)=\operatorname{Var}X(t),
+X(t)=D_{N(t)},\qquad V(t)=\mathrm{Var}\,X(t),
 $$
 
 where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_1)$ and $v_0(t)=\sum_i e^{-t\lambda_i}(1-e^{-t\lambda_i})$.
 
 | Result | Scope and manuscript location |
 |---|---|
-| Optimal-order Berry–Esseen bound $`\min\{1,150B/\sqrt V\}`$ | All Poissonized bounded-batch laws and times with $V>0$; no dependency-degree bound. Companion Theorem 1.1. |
+| Optimal-order Berry–Esseen bound $`\min\{1,150B/\sqrt V\}`$ | All Poissonized bounded-batch laws and times with $V\gt 0$; no dependency-degree bound. Companion Theorem 1.1. |
 | Weighted bound $`\min\{1,150W/\sqrt{V_w}\}`$ and variance-linear cumulants | Nonnegative weights with total weight at most $W$ per batch; cardinalities may be unbounded. Companion Theorem 1.2. |
 | Relative Gaussian tails for $x=o(\delta^{-1/3})$; cubic correction for $x=o(\delta^{-1/2})$ | Poissonized first discovery, $\delta=W/\sqrt V$; both ranges are sharp. Full Cramér correction has relative error $O(\delta(1+x))$ for $x\le c/\delta$. Follow-up Sections 1–6. |
 | Uniform $O(W)$ mean and $O(W^2)$ variance corrections | Fixed sample size, including changing laws; residual variance $V_w(n)-nf_w(n)^2$. The error orders are sharp. Follow-up Section 7. |
-| Fixed-sample zero-free MGF on $\lvert z\rvert<1/(4W)$ and rate $CW\log(n+2)/s_{h,n}$ | Independent batches with possibly different laws; countable species, arbitrary overlap, signed weights with absolute batch total at most $W$. Fixed-sample paper, Theorems 1.1–1.2. |
+| Fixed-sample zero-free MGF on $\lvert z\rvert\lt 1/(4W)$ and rate $CW\log(n+2)/s_{h,n}$ | Independent batches with possibly different laws; countable species, arbitrary overlap, signed weights with absolute batch total at most $W$. Fixed-sample paper, Theorems 1.1–1.2. |
 | Fixed-sample $CW\log(B+2)/s$ | Iid nonnegative weights, at most $B$ positive-weight species per batch. This gives $CW/s$ for pairs at every positive variance. |
 | Uniform, summable bounds for Hoeffding-kernel flattenings | Iid nonnegative-weight batches. Fixed-sample paper, Proposition 5.1 and Corollary 5.2. Variance-sensitive mixed-contraction estimates remain open. |
 | Optimal fixed-sample order when $s_{h,n}^2\ge\eta nW^2$ | Constant $C_\eta$ depends on the positive variance ratio. Fixed-sample paper, Corollary 7.2. |
@@ -57,10 +57,10 @@ where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_
 | Threshold-uniform error $\le CW/\sqrt V$ on star forests | Pair and singleton batches, heterogeneous thresholds and component sizes. On arbitrary pair graphs the aggregate squared switching cost is at most $3WV$ and $\lvert\kappa_3(Y)\rvert\le4WV$. |
 | Threshold-uniform CLT on every pair graph | $d_K\le C\sqrt{\log(2+L)/L}$ where $L=\log(e+V/W^2)$. Every fixed standardized moment has error $O_k(W/\sqrt V)$ for $V\ge W^2$. |
 | Threshold-uniform separator and shared-intensity estimates | For tree-depth $d$ the error is at most $C(d+1)W/\sqrt V$. For treewidth $k$ it is at most $C(k+1)W\log(2+V/W^2)/\sqrt V$. Bounded private-clock load gives $CW/\sqrt V$ on a separate class, including dense graphs. |
-| Variance-normalized central limit theorem whenever $\operatorname{Var}(D_n)\to\infty$ | Fixed law; no connectivity, regular variation, or within-batch independence assumption. Foundation Theorem 1.1 and Section 7. |
+| Variance-normalized central limit theorem whenever $\mathrm{Var}(D_n)\to\infty$ | Fixed law; no connectivity, regular variation, or within-batch independence assumption. Foundation Theorem 1.1 and Section 7. |
 | Sharp variance comparison $v_0(t)\le V(t)\le Bv_0(t)$ | Poissonized discoveries. Foundation Section 3. |
 | Actual-variance Bernstein concentration and Gaussian moderate deviations | Poissonized counts. Foundation Section 9. |
-| Absolute expansion $\operatorname{Var}(D_n)=V(n)-n m'(n)^2+o(1)$ | Fixed laws with $`\mathbb E\lvert A_1\rvert^2<\infty`$, where $`m(t)=\mathbb E X(t)`$. Foundation Section 6. |
+| Absolute expansion $\mathrm{Var}(D_n)=V(n)-n m'(n)^2+o(1)$ | Fixed laws with $`\mathbb E\lvert A_1\rvert^2\lt \infty`$, where $`m(t)=\mathbb E X(t)`$. Foundation Section 6. |
 | Lindeberg extension and a finite-second-moment counterexample | Unbounded batches; finite second moment alone does not imply a CLT. Foundation Section 8. |
 | Threshold, conditional, and temporal results | Each with its stated assumptions. Foundation Sections 10–11. The higher-coverage papers give the quantitative results above. |
 
@@ -72,13 +72,13 @@ d_K\!\left(\frac{X(t)-\mathbb E X(t)}{\sqrt{V(t)}},Z\right)
 \qquad Z\sim\mathcal N(0,1).
 ```
 
-The constant is uniform in the law, time, number of species, and overlap pattern, so it applies to sequences of changing laws and batch bounds. The order is sharp: disjoint batches give $X=B\operatorname{Bin}(m,1/2)$, whose largest atom has order $B/\sqrt V$. The numerical constant is not claimed optimal; the proof actually gives $36/\sqrt\pi+864/(\pi\sqrt{2\pi})<131$.
+The constant is uniform in the law, time, number of species, and overlap pattern, so it applies to sequences of changing laws and batch bounds. The order is sharp: disjoint batches give $X=B\mathrm{Bin}(m,1/2)$, whose largest atom has order $B/\sqrt V$. The numerical constant is not claimed optimal; the proof actually gives $36/\sqrt\pi+864/(\pi\sqrt{2\pi})\lt 131$.
 
 The foundation paper supplies the actual-variance exponential-moment inequality used in the new proof, as well as
 
 ```math
 \Pr\bigl(|X(t)-\mathbb E X(t)|\ge x\bigr)
-\le 2\exp\!\left(-\frac{x^2}{2(V(t)+2Bx)}\right),\qquad x>0.
+\le 2\exp\!\left(-\frac{x^2}{2(V(t)+2Bx)}\right),\qquad x\gt 0.
 ```
 
 For $B=2$, the fixed-law theorem addresses the vertex-count question in Janson's countable-edge model without the connectivity hypothesis used in Eriksson's connected-regime result. The [reference audit](audit/references_2026-11-26.md) checks the cited problem and theorem statements. Diffuse dust mechanisms and arbitrary mixtures over random laws are outside this claim.
@@ -87,7 +87,7 @@ For $B=2$, the fixed-law theorem addresses the vertex-count question in Janson's
 
 The new paper combines two properties that are uniform in the number of species:
 
-1. The absence polynomial is exactly a normalized independence polynomial of the bipartite species–batch incidence graph. A simultaneous occupation-ratio induction proves that the discovery MGF has no zeros for $|z|<1/(2B)$. Only batch sizes enter; species may have arbitrarily large dependency degree.
+1. The absence polynomial is exactly a normalized independence polynomial of the bipartite species–batch incidence graph. A simultaneous occupation-ratio induction proves that the discovery MGF has no zeros for $|z|\lt 1/(2B)$. Only batch sizes enter; species may have arbitrarily large dependency degree.
 2. The foundation paper proves $\log\mathbb E e^{\theta(X-\mathbb EX)}\le V\theta^2/[2(1-2B|\theta|)]$. This controls the real part of the analytic log MGF on the smaller disk $|z|\le1/(4B)$.
 
 Taking harmonic Fourier coefficients gives
@@ -106,10 +106,10 @@ The [follow-up paper](papers/quantitative_extensions.pdf) develops three consequ
 
 ### Fixed-sample rates for iid and nonidentical draws
 
-For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $s_{h,n}^2=\operatorname{Var}D_{h,n}>0$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
+For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $s_{h,n}^2=\mathrm{Var}\,D_{h,n}\gt 0$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
 
 ```math
-\mathbb Ee^{zD_{h,n}}\ne0\quad (|z|<1/(4W)),\qquad
+\mathbb Ee^{zD_{h,n}}\ne0\quad (|z|\lt 1/(4W)),\qquad
 d_K\!\left(\frac{D_{h,n}-\mathbb ED_{h,n}}{s_{h,n}},Z\right)
 \le\min\left\{1,\frac{CW\log(n+2)}{s_{h,n}}\right\}.
 ```
@@ -135,7 +135,7 @@ This transfer from cumulants is classical Cramér–Petrov theory; the paper cit
 
 ### A uniform fixed-sample variance correction
 
-Write $D_{w,n}$ for weighted discovery after exactly $n$ batches, $s_{w,n}^2=\operatorname{Var}(D_{w,n})$, and $f_w(t)=\sum_i w_i\lambda_i e^{-t\lambda_i}$. Uniformly in $n$, the law, and nonnegative weights with batch total at most $W$,
+Write $D_{w,n}$ for weighted discovery after exactly $n$ batches, $s_{w,n}^2=\mathrm{Var}(D_{w,n})$, and $f_w(t)=\sum_i w_i\lambda_i e^{-t\lambda_i}$. Uniformly in $n$, the law, and nonnegative weights with batch total at most $W$,
 
 $$
 0\le\mathbb ED_{w,n}-\mathbb EX_w(n)\le2W,
@@ -144,11 +144,11 @@ $$
 \le(4+2e^{-2})W^2.
 $$
 
-The corrected variance is exactly $\min_a\operatorname{Var}(X_w(n)-aN(n))$. It is asymptotic to the fixed-sample variance whenever either is large compared with $W^2$. The correction orders cannot be improved uniformly over changing laws. A uniform $CW/s_{w,n}$ Kolmogorov bound still needs a distributional proof: the moment correction alone does not establish it.
+The corrected variance is exactly $\min_a\mathrm{Var}(X_w(n)-aN(n))$. It is asymptotic to the fixed-sample variance whenever either is large compared with $W^2$. The correction orders cannot be improved uniformly over changing laws. A uniform $CW/s_{w,n}$ Kolmogorov bound still needs a distributional proof: the moment correction alone does not establish it.
 
 ### Higher coverage with a sharper threshold factor
 
-For integer thresholds $1\le r_i\le r$, let $`Y_r=\sum_iw_i\mathbf1_{\{N_i\ge r_i\}}`$ and $V_r=\operatorname{Var}(Y_r)$. The exact envelope constant is
+For integer thresholds $1\le r_i\le r$, let $`Y_r=\sum_iw_i\mathbf1_{\{N_i\ge r_i\}}`$ and $V_r=\mathrm{Var}(Y_r)$. The exact envelope constant is
 
 $$
 \ell_r=1+\sum_{k=1}^{r-1}\frac{e^{-k}k^k}{k!}\sim\sqrt{\frac{2r}{\pi}}.

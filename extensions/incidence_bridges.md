@@ -22,7 +22,7 @@ $$
 X_i(t)=\sum_{C\ni i}N_C(t).
 $$
 
-Fix a deterministic horizon $T>0$ and condition on all terminal batch counts
+Fix a deterministic horizon $T\gt 0$ and condition on all terminal batch counts
 
 $$
 M_C=N_C(T).
@@ -82,7 +82,7 @@ For $u\le v$, the factor is $u(1-v)$. This formula concerns the raw counts. Cova
 Take a deterministic grid
 
 $$
-0=u_0<u_1<\cdots<u_q=1
+0=u_0\lt u_1\lt \cdots\lt u_q=1
 $$
 
 and write $p_a=u_a-u_{a-1}$. For each type $C$, the increment vector
@@ -134,7 +134,7 @@ Bernoulli thinning of every occurrence with probability $u$ produces $K\sim\math
 
 The coefficient identity is exact but does not imply an efficient general algorithm. An unrestricted incidence pattern can require a large multivariate state. Useful computational regimes may include a fixed number of species, bounded separator size, or carefully chosen low-dimensional summaries; their complexity bounds require separate proofs.
 
-For countably many batch types with $\sum_C\alpha_C<\infty$, there are almost surely finitely many events before $T$. Conditional on the terminal record, only finitely many factors are nontrivial, and the same construction applies. Further infinite-mean settings require their own integrability arguments.
+For countably many batch types with $\sum_C\alpha_C\lt \infty$, there are almost surely finitely many events before $T$. Conditional on the terminal record, only finitely many factors are nontrivial, and the same construction applies. Further infinite-mean settings require their own integrability arguments.
 
 ## 4. Why species marginals are insufficient
 
@@ -154,7 +154,7 @@ The observation schema must retain the incidence set of each event, or an equiva
 
 The [higher-coverage paper](../papers/higher_coverage.tex) already works with independent batch clocks. The [pair-indicator coupling paper](../papers/pair_indicator_coupling.tex), Section “The general coupling remainder”, isolates a more specific unresolved problem than constructing those clocks.
 
-Use that paper's notation. Species $i$ has threshold $`r_i`$, indicator $I_i=\mathbf 1(X_i\ge r_i)$, weight $h_i\ge0$, mean $p_i$, and variance $v_i=p_i(1-p_i)$. Let $Y=\sum_i h_i I_i$ and $V=\mathrm{Var}(Y)>0$. The total species weight in each positive-rate singleton or pair is at most $W$.
+Use that paper's notation. Species $i$ has threshold $`r_i`$, indicator $I_i=\mathbf 1(X_i\ge r_i)$, weight $h_i\ge0$, mean $p_i$, and variance $v_i=p_i(1-p_i)$. Let $Y=\sum_i h_i I_i$ and $V=\mathrm{Var}(Y)\gt 0$. The total species weight in each positive-rate singleton or pair is at most $W$.
 
 Its monotone conditional switch couples $Y_i^-$ and $Y_i^+$ with the laws given $I_i=0$ and $I_i=1$. Put $D_i=Y_i^+-Y_i^-$ and $\alpha_i=h_iv_i$. Choose the upper or lower environment by an independent coin with probabilities $p_i$ and $1-p_i$; the resulting $\widehat Y_i$ has the original law before weighting by $D_i$. Define
 
@@ -163,7 +163,7 @@ B(t)=\sum_i\alpha_i\mathrm{Cov}(D_i,\mathbf 1(\widehat Y_i\le t)),
 $$
 
 $$
-J(t)=\sum_i\alpha_i\mathbb E[D_i\mathbf 1(Y_i^-\le t<Y_i^+)].
+J(t)=\sum_i\alpha_i\mathbb E[D_i\mathbf 1(Y_i^-\le t\lt Y_i^+)].
 $$
 
 The existing sufficient criterion is
@@ -184,7 +184,7 @@ A bound $\lVert B\rVert_\infty+\lVert J\rVert_\infty\le CW\sqrt V$ would therefo
 The integral bound alone does not imply the needed supremum bound. The unweighted crossing identity gives only
 
 $$
-\sum_i\alpha_i\mathbb P(Y_i^-\le t<Y_i^+)\le\sqrt V/2.
+\sum_i\alpha_i\mathbb P(Y_i^-\le t\lt Y_i^+)\le\sqrt V/2.
 $$
 
 Splitting crossings according to whether $D_i$ exceeds a cutoff $l$ leads to $J(t)\le l\sqrt V/2+3WV/l$, which is weaker than the target after optimization. Moreover, the same paper proves that an absolute conditional Stein-mass fluctuation estimate fails for its direct switch, even on stars. Retaining the sign in $B$ is essential to this proposed route.
@@ -218,7 +218,7 @@ For $0\le k\le l\le M$, $M\ge2$, one has
 $\mathbb E H_i(k)=kn_i/M$ and
 
 $$
-\operatorname{Cov}(H_i(k),H_j(l))
+\mathrm{Cov}(H_i(k),H_j(l))
 =\frac{k(M-l)}{M(M-1)}
  \left(n_{ij}-\frac{n_i n_j}{M}\right).
 $$
@@ -235,7 +235,7 @@ are deterministic at a specified prefix when $M\le1$.
 The centering term can cancel the entire clock-time variance. For example,
 a species appearing in every occurrence has a binomial clock-time count
 and a deterministic prefix count. Overlapping species can even have
-negative prefix covariance when $n_{ij}<n_i n_j/M$.
+negative prefix covariance when $n_{ij}\lt n_i n_j/M$.
 
 ## 7. Conditional process and threshold-time limits
 

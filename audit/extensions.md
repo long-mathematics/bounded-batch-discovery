@@ -38,7 +38,7 @@ that assessment; it is not a claim that all possible gaps have been excluded.
 
 - The discrepancy lemma's bound is valid at the difficult endpoint ranges.
   For $`x \le 1/2`$, $`-\log(1-x)-x \le x^2`$, and the derivative estimate is bounded
-  by $`2(4e^{-2}+e^{-1}) < 2`$. For $`x > 1/2`$, the separate estimates
+  by $`2(4e^{-2}+e^{-1}) \lt 2`$. For $`x \gt 1/2`$, the separate estimates
   $`n 2^{-(n-1)} \le 1`$ and $`n e^{-n/2} \le 2/e`$ hold for every integer $`n \ge 2`$.
 - With $`u=a+b-c`$ and $`w=a+b-ab`$, both arguments remain in $`[0,1]`$ and are at
   least $`\max(a,b)`$. The covariance formula remains valid on the diagonal:
@@ -49,7 +49,7 @@ that assessment; it is not a claim that all possible gaps have been excluded.
   $`\tfrac12\big[\sum_i\lambda_i(n\lambda_i)\exp(-n\lambda_i/2)\big]^2`$.
   Dominated convergence applies with majorant $`(2/e) \lambda_i`$; hence this is
   an absolute $`o(1)`$, rather than merely an error small relative to the variance.
-- The first-moment mean comparison actually needs only $`\mathbb E|A_1| < \infty`$,
+- The first-moment mean comparison actually needs only $`\mathbb E|A_1| \lt \infty`$,
   which is sufficient for its subsequent use in the square-root-window lemma.
 
 ### Section 7: variance equivalence and fixed-sample transfer
@@ -92,7 +92,7 @@ that assessment; it is not a claim that all possible gaps have been excluded.
   $`O(2^{-2K})`$ and the probability that any later block appears tends to zero.
   Consequently the claimed two-point weak limit has variance strictly below
   one; the explanation in terms of nonuniform integrability is correct.
-- The lower bound valid for every $`t_K \le t < t_{K+1}`$ establishes divergence
+- The lower bound valid for every $`t_K \le t \lt t_{K+1}`$ establishes divergence
   along all times, rather than only along the chosen subsequence. Replacing
   $`t_K`$ by its integer part preserves the displayed asymptotics, so the
   fixed-sample transfer is justified.
@@ -101,9 +101,9 @@ that assessment; it is not a claim that all possible gaps have been excluded.
 
 - The exponential-martingale domination and Hölder exponents are correct for
   either sign of $`\theta`$. Nonnegativity of the compensator gives the useful
-  bound $`Z(\theta) \le \exp(\theta M)`$ also when $`\theta < 0`$.
+  bound $`Z(\theta) \le \exp(\theta M)`$ also when $`\theta \lt 0`$.
 - With $`a=B|\theta |`$, $`q=1+a`$, the denominator identity is exactly
-  $`1-qa/3-q^2 a/2-q(1-2a)=a/6+2a^2/3-a^3/2 \ge 0`$ for $`0<a<1/2`$.
+  $`1-qa/3-q^2 a/2-q(1-2a)=a/6+2a^2/3-a^3/2 \ge 0`$ for $`0\lt a\lt 1/2`$.
   It also verifies that the argument of the second geometric-series bound is
   below two. The final MGF inequality therefore has the actual variance as its
   quadratic coefficient.
@@ -144,7 +144,7 @@ that assessment; it is not a claim that all possible gaps have been excluded.
   the unweighted batch cardinality has no uniform bound or finite mean.
   Tonelli and the within-batch weight bound give
   $`\sum_j w_j \lambda_{ij} \le W \lambda_i`$; the bracket-coordinate load is at
-  most $`2W^2`$. Thus the same proofs apply for every real $`W>0`$.
+  most $`2W^2`$. Thus the same proofs apply for every real $`W\gt 0`$.
 - The phrase “with $`B`$ replaced by $`W`$” refers to the listed normal-approximation,
   concentration, and MDP results, all of which use the bound $`2B^2`$; it must not
   be read as substituting $`W`$ into the separate combinatorial formula

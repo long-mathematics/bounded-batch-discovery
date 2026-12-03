@@ -30,7 +30,7 @@ Here “supplies” refers to a proof in a research draft, not external peer rev
 Use the pair manuscript's notation. Let
 
 $$
-Y=\sum_i h_i I_i,\qquad \mu=\mathbb EY,\qquad V=\operatorname{Var}Y>0,
+Y=\sum_i h_i I_i,\qquad \mu=\mathbb EY,\qquad V=\mathrm{Var}\,Y\gt 0,
 $$
 
 where the indicators have means $p_i$, with $q_i=1-p_i$ and $\alpha_i=h_i p_i q_i$. Each positive-mean singleton or pair has total nonnegative species weight at most $W$. The independent batch clocks have finite total intensity.
@@ -38,7 +38,7 @@ where the indicators have means $p_i$, with $q_i=1-p_i$ and $\alpha_i=h_i p_i q_
 Let the conditional coupling have endpoints $a_i=Y_i^-$ and $a_i+d_i=Y_i^+$, with $d_i=D_i\ge0$. Its two marginals are the laws of $Y$ conditional on $I_i=0$ and $I_i=1$. Choose the upper endpoint with probability $p_i$, independently of the coupled endpoints, and call the resulting count $\widehat Y_i$. The existing identities are
 
 $$
-\operatorname{Cov}(Y,f(Y))
+\mathrm{Cov}(Y,f(Y))
 =\sum_i\alpha_i\mathbb E[f(a_i+d_i)-f(a_i)],
 \qquad \sum_i\alpha_i\mathbb E d_i=V.
 $$
@@ -46,18 +46,18 @@ $$
 Define
 
 ```math
-B(t)=\sum_i\alpha_i\operatorname{Cov}
+B(t)=\sum_i\alpha_i\mathrm{Cov}
 \left(d_i,\mathbf1_{\{\widehat Y_i\le t\}}\right),
 \qquad
 J(t)=\sum_i\alpha_i\mathbb E
-\left[d_i\mathbf1_{\{a_i\le t<a_i+d_i\}}\right].
+\left[d_i\mathbf1_{\{a_i\le t\lt a_i+d_i\}}\right].
 ```
 
 Retain the signed crossing correction
 
 ```math
 C_{\rm cross}(t)=\sum_i\alpha_i\mathbb E
-\left[(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t<a_i+d_i\}}\right].
+\left[(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t\lt a_i+d_i\}}\right].
 ```
 
 ### Proposition 1: the combined remainder
@@ -65,7 +65,7 @@ C_{\rm cross}(t)=\sum_i\alpha_i\mathbb E
 Let $Y^*$ denote the translated zero-bias variable characterized by
 
 $$
-\operatorname{Cov}(Y,f(Y))=V\mathbb E f'(Y^*).
+\mathrm{Cov}(Y,f(Y))=V\mathbb E f'(Y^*).
 $$
 
 Then, with right-continuous CDFs,
@@ -99,7 +99,7 @@ This is the length of the portion of the interval below $t$. Directly, including
 ```math
 K_i(t)-d_i\left(q_i\mathbf1_{\{a_i\le t\}}
 +p_i\mathbf1_{\{a_i+d_i\le t\}}\right)
-=(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t<a_i+d_i\}}.
+=(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t\lt a_i+d_i\}}.
 ```
 
 The probability measure obtained by weighting the ith coupling by $\alpha_i d_i/V$ and then taking a uniform point on its interval is the translated zero-bias law. Zero-length intervals have zero weight. Consequently $\sum_i\alpha_i\mathbb E K_i(t)=VF_{Y^*}(t)$. The anchored endpoint has the ordinary Y marginal before the displacement weighting, so its weighted CDF is $F_Y(t)+B(t)/V$. Summing the displayed pointwise identity proves recombination.
@@ -130,22 +130,22 @@ This retains cancellation within $B$ and between $B$ and the signed crossing cor
 
 ## 3. An exact audit from a finite output law
 
-Suppose $Y$ has distinct support values $y_1<\cdots<y_s$ and masses $p_j$. Set
+Suppose $Y$ has distinct support values $y_1\lt \cdots\lt y_s$ and masses $p_j$. Set
 
 $$
-A_k=\sum_{j<k}(\mu-y_j)(y_k-y_j)p_j.
+A_k=\sum_{j\lt k}(\mu-y_j)(y_k-y_j)p_j.
 $$
 
 Then
 
 $$
-R(y_k^-)=A_k-V\sum_{j<k}p_j,
+R(y_k^-)=A_k-V\sum_{j\lt k}p_j,
 \qquad
 R(y_k)=A_k-V\sum_{j\le k}p_j.
 $$
 
 Between successive atoms, $R$ is affine and nondecreasing: its slope is
-$`\mathbb E[(\mu-Y)\mathbf1_{\{Y<t\}}] =\operatorname{Cov}(Y,\mathbf1_{\{Y\ge t\}})\ge0`$.
+$`\mathbb E[(\mu-Y)\mathbf1_{\{Y\lt t\}}] =\mathrm{Cov}(Y,\mathbf1_{\{Y\ge t\}})\ge0`$.
 It is zero outside the support, apart from its one-sided value at an endpoint. Therefore
 
 ```math
@@ -155,7 +155,7 @@ It is zero outside the support, apart from its one-sided value at an endpoint. T
 Sorting the support and forming prefix sums of $p_j$, $y_jp_j$ and $y_j^2p_j$ evaluates all these quantities in $O(s\log s)$ arithmetic operations, or $O(s)$ after sorting. Indeed
 
 $$
-A_k=\mu y_k P_{<k}-(\mu+y_k)M_{<k}+Q_{<k},
+A_k=\mu y_k P_{\lt k}-(\mu+y_k)M_{\lt k}+Q_{\lt k},
 $$
 
 where $P$, $M$ and $Q$ are the three prefix sums. This arithmetic-operation count does not bound the bit complexity of arbitrary rational inputs or the cost of generating the output distribution.
@@ -176,11 +176,11 @@ This example disproves an implication from scalar coupling identities and budget
 Take $n$ independent singleton clocks of mean $\log 2$, threshold one and unit species weights. Then
 
 $$
-Y\sim\operatorname{Bin}(n,1/2),\qquad W=1,\qquad V=n/4,
+Y\sim\mathrm{Bin}(n,1/2),\qquad W=1,\qquad V=n/4,
 \qquad \alpha_i=1/4.
 $$
 
-For every indicator, its conditional totals have the laws of $S$ and $S+1$, where $S\sim\operatorname{Bin}(n-1,1/2)$. Put $r_k=\mathbb P(S=k)$. The natural scalar coupling transports mass $r_k$ from $k$ to $k+1$, with displacement exactly one.
+For every indicator, its conditional totals have the laws of $S$ and $S+1$, where $S\sim\mathrm{Bin}(n-1,1/2)$. Put $r_k=\mathbb P(S=k)$. The natural scalar coupling transports mass $r_k$ from $k$ to $k+1$, with displacement exactly one.
 
 Let $m$ be any even integer at least two, and set
 
@@ -191,9 +191,9 @@ $$
 
 Modify the same scalar coupling for each $i$:
 
-1. Remove mass $\varepsilon$ from every transition $k\mapsto k+1$ with $a\le k<b$.
+1. Remove mass $\varepsilon$ from every transition $k\mapsto k+1$ with $a\le k\lt b$.
 2. Add mass $\varepsilon$ to the transition $a\mapsto b$.
-3. Add mass $\varepsilon$ to every diagonal transition $k\mapsto k$ with $a<k<b$.
+3. Add mass $\varepsilon$ to every diagonal transition $k\mapsto k$ with $a\lt k\lt b$.
 
 The removed masses are available for every such $m$. To see this without an asymptotic estimate, write $n=2q$ and $d=m/2-1$. The modal binomial probability is
 
@@ -209,20 +209,20 @@ $$
 \ge 1-\frac{d(d+1)}q\ge\frac78.
 $$
 
-The product estimate uses $\prod_s(1-u_s)\ge1-\sum_su_s$ for $0\le u_s\le1$ and $2s/(q+s)\le2s/q$. The last inequality follows from $d(d+1)/q\le1/(2m^2)\le1/8$. Symmetry and unimodality now give $r_k\ge7/(8\sqrt{2n})>\varepsilon$ for all $a\le k<b$.
+The product estimate uses $\prod_s(1-u_s)\ge1-\sum_su_s$ for $0\le u_s\le1$ and $2s/(q+s)\le2s/q$. The last inequality follows from $d(d+1)/q\le1/(2m^2)\le1/8$. Symmetry and unimodality now give $r_k\ge7/(8\sqrt{2n})\gt \varepsilon$ for all $a\le k\lt b$.
 
 The modification preserves every row and column sum. Its displacement $D$ remains nonnegative, and
 
 $$
 \mathbb ED=1,\qquad
 \mathbb ED^2=1+\varepsilon m(m-1)
-=1+\frac{m-1}{4m}<\frac54.
+=1+\frac{m-1}{4m}\lt \frac54.
 $$
 
 Since the conditional marginals are unchanged, the covariance identity remains valid. The aggregate second-moment budget is
 
 $$
-\sum_i\alpha_i\mathbb ED_i^2<\frac54WV,
+\sum_i\alpha_i\mathbb ED_i^2\lt \frac54WV,
 $$
 
 stronger than the direct switch's available upper bound $3WV$. However, at $t=a$ the anchored endpoint calculation gives
@@ -243,7 +243,7 @@ $$
 \frac{J(a)}{W\sqrt V}\ge\frac m8\longrightarrow\infty.
 $$
 
-The coupling-invariant combined remainder stays at the required scale. Using the natural coupling, for integer $k$ and $k\le t<k+1$,
+The coupling-invariant combined remainder stays at the required scale. Using the natural coupling, for integer $k$ and $k\le t\lt k+1$,
 
 $$
 R(t)=\frac n4 r_k(t-k-1/2).
@@ -312,7 +312,7 @@ $$
 
 after reducing $c_0$. The first and second moments of $U^*$ need not match the normal's; including $j=1,2$ in this sum explicitly accounts for them. Esseen's smoothing inequality against the standard normal gives $C(\sqrt\delta+2^{-k}/k+1/T)\le C\epsilon_L$. Enlarge $C$ for the remaining bounded range of $\delta$. The B1 estimate for $U$ and the triangle inequality prove the second assertion. □
 
-For the direct incidence-preserving switch, the existing unweighted crossing bound and quadratic cost give, for any length cutoff $l>0$,
+For the direct incidence-preserving switch, the existing unweighted crossing bound and quadratic cost give, for any length cutoff $l\gt 0$,
 
 $$
 J(t)\le l\sqrt V/2+3WV/l.
@@ -336,7 +336,7 @@ Recombination and $|C_{\rm cross}|\le J$ now imply
 \le C\epsilon_L+2\min\{1,\sqrt{6\delta}\}.}
 ```
 
-For $0<\delta\le1$ the final square-root term can be absorbed into $C\epsilon_L$. Thus the separated signed criterion already tends to zero at the logarithmic scale, conditional on B1. Its optimal $O(\delta)$ scale remains open. Using this consequence in the switching criterion merely recovers the already supplied CLT.
+For $0\lt \delta\le1$ the final square-root term can be absorbed into $C\epsilon_L$. Thus the separated signed criterion already tends to zero at the logarithmic scale, conditional on B1. Its optimal $O(\delta)$ scale remains open. Using this consequence in the switching criterion merely recovers the already supplied CLT.
 
 ## 6. Verification and the next research tasks
 

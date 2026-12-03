@@ -54,10 +54,10 @@ The Fourier cutoff $T=(52\delta)^{-1}$ makes the tilted Taylor remainder at most
 The lower bound for $J(a)=e^{a^2/2}\overline\Phi(a)$ is valid because
 
 $$
-\frac{1-e^{-1}}{\sqrt{2\pi}}=0.252179617\ldots>\frac14.
+\frac{1-e^{-1}}{\sqrt{2\pi}}=0.252179617\ldots\gt \frac14.
 $$
 
-For the tilted half-normal mean $m(a)$, the identities $- (\log J)'(a)=m(a)$, $m'(a)=-\operatorname{Var}_a(Y)$, and $1=a m(a)+\mathbb E_aY^2$ prove
+For the tilted half-normal mean $m(a)$, the identities $- (\log J)'(a)=m(a)$, $m'(a)=-\mathrm{Var}_a(Y)$, and $1=a m(a)+\mathbb E_aY^2$ prove
 
 $$
 0\le-(\log J)'(a)\le\frac2{1+a},
@@ -65,9 +65,9 @@ $$
 
 including the endpoint $a=0$.
 
-The Laplace-transform identity uses the chosen strict or non-strict probability at zero outside the integral and $\mathbb P(U>y)$ inside it. It therefore remains correct in the presence of atoms. Kolmogorov error $\eta$ gives Laplace error at most $2\eta$ and bounds every atom by $2\eta$. Undoing the tilt proves the saddlepoint bound with constant 1800 for both signs and both endpoint conventions, without a density or lattice-span hypothesis.
+The Laplace-transform identity uses the chosen strict or non-strict probability at zero outside the integral and $\mathbb P(U\gt y)$ inside it. It therefore remains correct in the presence of atoms. Kolmogorov error $\eta$ gives Laplace error at most $2\eta$ and bounds every atom by $2\eta$. Undoing the tilt proves the saddlepoint bound with constant 1800 for both signs and both endpoint conventions, without a density or lattice-span hypothesis.
 
-The comparison of $J(a)$ and $J(x)$ is valid throughout the main range: $e^{180/2048}<1.1$. The full-correction constant 2500 follows. Under $\delta\le1/16384$ and $x\le(16384\delta)^{-1}$, its relative error is less than $1/2$, justifying the logarithmic estimates and the separate relative endpoint-atom bound.
+The comparison of $J(a)$ and $J(x)$ is valid throughout the main range: $e^{180/2048}\lt 1.1$. The full-correction constant 2500 follows. Under $\delta\le1/16384$ and $x\le(16384\delta)^{-1}$, its relative error is less than $1/2$, justifying the logarithmic estimates and the separate relative endpoint-atom bound.
 
 ### Legendre correction and sharp windows
 
@@ -81,7 +81,7 @@ $$
 
 They give $|\Lambda(x)|\le10\delta x^3$ and a cubic Taylor remainder at most $500\delta^2x^4$. The constants 5000 and 12000 in the logarithmic bounds then follow as stated. Replacing $S$ by $-S$ changes the cubic coefficient's sign and preserves the absolute estimates.
 
-The resulting uniform windows are $x=o(\delta^{-1/3})$ for Gaussian relative tails, $x=o(\delta^{-1/2})$ after the cubic correction, and $x=o(\delta^{-1})$ with the full correction. The first two exponents are sharp for this model class. In the Poissonized singleton example, $X_m\sim\operatorname{Bin}(m,1/3)$, and expansion of its exact Legendre transform gives cubic coefficient $1/18$ and quartic coefficient $-1/36$. The boundary limits are respectively $e^{s^3/18}$ and $e^{-s^4/36}$, for strict and non-strict tails alike. No numerical constant or full-correction window is claimed optimal.
+The resulting uniform windows are $x=o(\delta^{-1/3})$ for Gaussian relative tails, $x=o(\delta^{-1/2})$ after the cubic correction, and $x=o(\delta^{-1})$ with the full correction. The first two exponents are sharp for this model class. In the Poissonized singleton example, $X_m\sim\mathrm{Bin}(m,1/3)$, and expansion of its exact Legendre transform gives cubic coefficient $1/18$ and quartic coefficient $-1/36$. The boundary limits are respectively $e^{s^3/18}$ and $e^{-s^4/36}$, for strict and non-strict tails alike. No numerical constant or full-correction window is claimed optimal.
 
 ## 2. Uniform fixed-sample mean and variance corrections
 
@@ -102,7 +102,7 @@ $$
 \tau_{h,n}^2=V_h(n)-nf_h(n)^2.
 $$
 
-The proof was also independently read after its derivation. The global bound $|\delta_n'|\le2$, for $\delta_n(x)=e^{-nx}-(1-x)^n$, is valid on the full interval $[0,1]$. The covariance split includes diagonal terms and never uses $(1-a-b)^n$ when $a+b>1$.
+The proof was also independently read after its derivation. The global bound $|\delta_n'|\le2$, for $\delta_n(x)=e^{-nx}-(1-x)^n$, is valid on the full interval $[0,1]$. The covariance split includes diagonal terms and never uses $(1-a-b)^n$ when $a+b\gt 1$.
 
 For $\mu_1=\mathbb E\sum_{i\in A_1}h_i$ and $\mu_2=\mathbb E(\sum_{i\in A_1}h_i)^2$, the signed discrepancy is bounded by $2(\mu_2+\mu_1^2)$. The remaining exponential-series error is nonnegative and at most $2e^{-2}\mu_1^2$. This proves the sharper moment-dependent constants and asymmetric bounds in the theorem.
 
@@ -110,20 +110,20 @@ The residual variance is nonnegative and has both interpretations claimed:
 
 $$
 \tau_{h,n}^2
-=\operatorname{Var}(X_h(n)-f_h(n)N(n))
-=\min_a\operatorname{Var}(X_h(n)-aN(n)),
+=\mathrm{Var}(X_h(n)-f_h(n)N(n))
+=\min_a\mathrm{Var}(X_h(n)-aN(n)),
 $$
 
 and
 
 ```math
 \tau_{h,n}^2
-=n\operatorname{Var}\!\left(\sum_{i\in A_1}h_i e^{-n\lambda_i}\right)
+=n\mathrm{Var}\!\left(\sum_{i\in A_1}h_i e^{-n\lambda_i}\right)
 +\sum_{i,j}h_i h_j e^{-n(\lambda_i+\lambda_j)}
  (e^{n\lambda_{ij}}-1-n\lambda_{ij}).
 ```
 
-The projection identity uses $\operatorname{Cov}(X_h(n),N(n))=nf_h(n)$. The second identity is a nonnegative decomposition, not an assumption about signs of fixed-sample species covariances.
+The projection identity uses $\mathrm{Cov}(X_h(n),N(n))=nf_h(n)$. The second identity is a nonnegative decomposition, not an assumption about signs of fixed-sample species covariances.
 
 Finite-species exhaustion gives $L^2$ convergence under the bounds $D_{h,n}\le nW$ and $X_h(n)\le WN(n)$; all discrepancy series are absolutely summable. The moment-only version requires a finite second moment of total batch weight and uses compound-Poisson domination instead. It concerns the correction identities, not a new unbounded-batch CLT.
 
@@ -133,7 +133,7 @@ For uniform sampling of $n$ singleton types at $n$ draws,
 
 $$
 b_n-m(n)\longrightarrow\frac1{2e},\qquad
-s_n^2-\tau_n^2\longrightarrow\frac{3e^{-2}-e^{-1}}2>0.
+s_n^2-\tau_n^2\longrightarrow\frac{3e^{-2}-e^{-1}}2\gt 0.
 $$
 
 The expansions and diagonal terms were checked. Disjoint blocks or singleton weights scale these errors by $B,B^2$ or $W,W^2$. Thus the uniform correction orders cannot be reduced to $o(W)$ and $o(W^2)$; the numerical upper-bound constants are not asserted sharp.
@@ -150,7 +150,7 @@ Both variances diverge, but their ratio is unbounded. The new correction theorem
 
 For integer heterogeneous thresholds $`r_i\in\{1,\ldots,r\}`$, the species count is $N_i(t)=\sum_{C\ni i}P_C(t)$. Both definitions are explicit in the integrated statement, as required by the integer Poisson-mass index in the jump formula. The weighted batch hypothesis is unchanged.
 
-For the mode envelope $g_r(x)=\max_{0\le k<r}e^{-x}x^k/k!$, the exact integral is
+For the mode envelope $g_r(x)=\max_{0\le k\lt r}e^{-x}x^k/k!$, the exact integral is
 
 ```math
 \ell_r=\int_0^\infty g_r(x)\,dx

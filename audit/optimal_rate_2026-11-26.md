@@ -29,12 +29,12 @@ The species space is countable. The batches are independent and identically dist
 For the unweighted theorem, $|A_1|\le B$ almost surely, with $B\in\mathbb N$. For the weighted theorem, deterministic weights $h_i\ge0$ satisfy
 
 $$
-\sum_{i\in A_1}h_i\le W\quad\text{almost surely},\qquad 0<W<\infty.
+\sum_{i\in A_1}h_i\le W\quad\text{almost surely},\qquad 0\lt W\lt \infty.
 $$
 
-The weighted theorem does not require a uniform bound on batch cardinality, although each individual batch remains finite. Species of weight zero or zero marginal arrival rate may be removed. Every remaining species then has $0<h_i\le W$. No assumption is made on a species' number of neighbors, the density of overlap, connectedness, or independence within a batch.
+The weighted theorem does not require a uniform bound on batch cardinality, although each individual batch remains finite. Species of weight zero or zero marginal arrival rate may be removed. Every remaining species then has $0\lt h_i\le W$. No assumption is made on a species' number of neighbors, the density of overlap, connectedness, or independence within a batch.
 
-The normalized conclusions require $V>0$. If the variance is zero, the centered count is zero almost surely and the displayed normalization is undefined; the theorem correctly excludes that case. The domination
+The normalized conclusions require $V\gt 0$. If the variance is zero, the centered count is zero almost surely and the displayed normalization is undefined; the theorem correctly excludes that case. The domination
 
 $$
 0\le X_h(t)\le WN(t)
@@ -46,10 +46,10 @@ The new theorem concerns scalar **Poissonized first-discovery counts**. It does 
 
 ## 1. Bipartite partition-function lemma
 
-The finite-graph induction was checked for every induced subgraph, including isolated vertices and zero batch activities. The left vertices carry complex activities $z_i$ with $|z_i|\le r_i<1$; the right vertices carry nonnegative real activities. The condition is
+The finite-graph induction was checked for every induced subgraph, including isolated vertices and zero batch activities. The left vertices carry complex activities $z_i$ with $|z_i|\le r_i\lt 1$; the right vertices carry nonnegative real activities. The condition is
 
 $$
-\sum_{i\in N(j)}\arcsin r_i<\frac\pi2
+\sum_{i\in N(j)}\arcsin r_i\lt \frac\pi2
 $$
 
 for each right vertex $j$.
@@ -65,7 +65,7 @@ The exact product recursion deletes $v$, then deletes its neighbors successively
 For a left vertex, every neighboring right ratio has nonnegative real part, so the factors $|1+R_j|$ are at least one. This proves $|R_i|\le r_i$. For a right vertex, the elementary disk geometry
 
 $$
-|\arg(1+\zeta)|\le\arcsin r\qquad(|\zeta|\le r<1)
+|\arg(1+\zeta)|\le\arcsin r\qquad(|\zeta|\le r\lt 1)
 $$
 
 keeps the argument of the product of inverse factors strictly between $-\pi/2$ and $\pi/2$. Multiplication by a positive real activity preserves this interval, giving a positive real part; zero activity gives ratio zero. Finally $1+R_v\ne0$ on either side, so the deletion identity proves nonvanishing of the partition function.
@@ -100,13 +100,13 @@ $$
  Z_J\bigl((e^{-zh_i}-1)_{i\in J}\bigr).
 $$
 
-For $|z|<1/(2W)$, choose $r_i=e^{|z|h_i}-1$. Since $|z|h_i<1/2$, the inequality $e^x-1\le2x$ yields $r_i<1$ and
+For $|z|\lt 1/(2W)$, choose $r_i=e^{|z|h_i}-1$. Since $|z|h_i\lt 1/2$, the inequality $e^x-1\le2x$ yields $r_i\lt 1$ and
 
 $$
-\sum_{i\in C}r_i\le2|z|\sum_{i\in C}h_i<1.
+\sum_{i\in C}r_i\le2|z|\sum_{i\in C}h_i\lt 1.
 $$
 
-Convexity of $\arcsin$ on $[0,1]$ gives its chord bound $\arcsin r\le(\pi/2)r$. Thus the angular hypothesis holds for every restricted type. This proves the claimed zero-free MGF disk $|z|<1/(2W)$, independently of batch cardinality. The separate unweighted radius $\log(1+\sin(\pi/(2B)))$ also follows from the same representation.
+Convexity of $\arcsin$ on $[0,1]$ gives its chord bound $\arcsin r\le(\pi/2)r$. Thus the angular hypothesis holds for every restricted type. This proves the claimed zero-free MGF disk $|z|\lt 1/(2W)$, independently of batch cardinality. The separate unweighted radius $\log(1+\sin(\pi/(2B)))$ also follows from the same representation.
 
 ## 3. Countably many species
 
@@ -119,7 +119,7 @@ $$
 
 follows by integrating the derivative of $x\mapsto e^{zx}$ between $F_n$ and $F$. Its upper bound $AF e^{AF}$ is integrable because $N(t)$ is Poisson. Dominated convergence therefore proves locally uniform convergence of the MGFs in the entire complex plane, not merely pointwise convergence on the real axis.
 
-The limit is entire. Hurwitz's theorem on the connected disk $|z|<1/(2W)$ gives a zero-free limit because its value at zero is one. Centering multiplies it by a nonvanishing exponential. Means and variances also converge by the same Poisson domination. No finite total sum of all species weights is assumed or needed.
+The limit is entire. Hurwitz's theorem on the connected disk $|z|\lt 1/(2W)$ gives a zero-free limit because its value at zero is one. Centering multiplies it by a nonvanishing exponential. Means and variances also converge by the same Poisson domination. No finite total sum of all species weights is assumed or needed.
 
 An alternative countable passage would apply the finite-model Kolmogorov bound and use weak convergence plus continuity of the normal distribution function. The note's stronger MGF passage directly supports both its cumulant and distributional conclusions.
 
@@ -189,7 +189,7 @@ z=\frac{\log((1-e^{-n})/e^{-n})+(2k+1)\pi i}{n}.
 $$
 
 Their distances from zero stay bounded away from zero, while
-$\kappa_3(F_n)/\operatorname{Var}(F_n)=n(1-2e^{-n})$ diverges. This is not a counterexample to the discovery result with a fixed batch bound. It identifies why the actual-variance real-axis estimate is an essential proof input. The new note correctly makes that dependency explicit.
+$\kappa_3(F_n)/\mathrm{Var}(F_n)=n(1-2e^{-n})$ diverges. This is not a counterexample to the discovery result with a fixed batch bound. It identifies why the actual-variance real-axis estimate is an essential proof input. The new note correctly makes that dependency explicit.
 
 ## 6. Harmonic coefficient estimate and smoothing constant
 
@@ -229,7 +229,7 @@ Using $`\int_{\mathbb R}s^2e^{-s^2/4}\,ds=4\sqrt\pi`$ gives
 $$
 C_*=\frac{36}{\sqrt\pi}
  +\frac{864}{\pi\sqrt{2\pi}}
-=130.027827902\ldots<131.
+=130.027827902\ldots\lt 131.
 $$
 
 The theorem uses the simpler, conservative constant **150**. This is consistent throughout the reviewed abstract, theorem statements, proof, and scope section. The proof also takes the minimum with one, so no separate small-variance restriction is hidden in the Fourier argument. Neither 150 nor the smaller calculated constant is claimed to be optimal.
@@ -261,7 +261,7 @@ T=\sum_{i,j}c_{ij}Y_i g_{a_j}(N_j),\quad
 g_a(n)=\int_0^1u^n e^{-au}\,du,\quad \mathbb ET=V,
 ```
 
-where $a_i$ are species incidence means and $c_{ij}$ are pair-overlap means. The new proof does **not** rely on a bound for $\operatorname{Var}T$.
+where $a_i$ are species incidence means and $c_{ij}$ are pair-overlap means. The new proof does **not** rely on a bound for $\mathrm{Var}\,T$.
 
 In particular, the tempting shortcut
 

@@ -25,9 +25,9 @@ Let $A$ be a random finite batch, $|A|\le B$, arriving according to a rate-one P
 I_i(t)=\mathbf{1}_{\{i\text{ discovered by }t\}},\quad
 p_i=1-e^{-t\lambda_i}.
 ```
-Write $X=\sum_i I_i(t)$ and $V=\operatorname{Var}(X)>0$.
+Write $X=\sum_i I_i(t)$ and $V=\mathrm{Var}(X)\gt 0$.
 
-Join distinct species $i,j$ if $\lambda_{ij}>0$. Poisson splitting into independent batch-type processes proves that the resulting graph is a dependency graph for the indicators: if no edge joins two sets of species, no positive-rate batch meets both sets, so their indicator vectors depend on disjoint independent coordinate families. If the maximum degree is $D<\infty$, Janisch's centered truncated-moment bound, in its third-moment specialization, gives
+Join distinct species $i,j$ if $\lambda_{ij}\gt 0$. Poisson splitting into independent batch-type processes proves that the resulting graph is a dependency graph for the indicators: if no edge joins two sets of species, no positive-rate batch meets both sets, so their indicator vectors depend on disjoint independent coordinate families. If the maximum degree is $D\lt \infty$, Janisch's centered truncated-moment bound, in its third-moment specialization, gives
 ```math
 d_K((X-\mathbb EX)/\sqrt V,Z)
 \le \min\left\{1,\frac{250000(D+1)^2}{V^{3/2}}\sum_i\mathbb E|I_i-p_i|^3\right\},
@@ -57,22 +57,22 @@ A weighted dependency theorem must account for the strength and joint structure 
 
 ## Resolution of the original proof target
 
-**Theorem (companion paper, Theorems 1.1–1.2).** For all Poissonized bounded-batch laws and times with $V>0$,
+**Theorem (companion paper, Theorems 1.1–1.2).** For all Poissonized bounded-batch laws and times with $V\gt 0$,
 ```math
 d_K((X-\mathbb EX)/\sqrt V,Z)
 \le \min\{1,150B/\sqrt V\}.
 ```
 
-The same statement holds with $B$ replaced by $W$ for weighted discoveries, where $W>0$ bounds the total nonnegative weight of each batch; a cardinality bound is unnecessary. The proof gives the stronger numerical coefficient $36/\sqrt\pi+864/(\pi\sqrt{2\pi})<131$, rounded upward to 150 in the main theorem.
+The same statement holds with $B$ replaced by $W$ for weighted discoveries, where $W\gt 0$ bounds the total nonnegative weight of each batch; a cardinality bound is unnecessary. The proof gives the stronger numerical coefficient $36/\sqrt\pi+864/(\pi\sqrt{2\pi})\lt 131$, rounded upward to 150 in the main theorem.
 
 For the key zero-free step, form the bipartite incidence graph between species and positive-probability batch types. Give species $i$ activity $u_i$ and batch type $C$ activity $e^{t\mu(C)}-1$. The absence polynomial is a positive constant times this graph's independence polynomial. An induction on induced subgraphs proves nonvanishing whenever
 
 $$
-|u_i|\le r_i<1,\qquad
-\sum_{i\in C}\arcsin r_i<\pi/2.
+|u_i|\le r_i\lt 1,\qquad
+\sum_{i\in C}\arcsin r_i\lt \pi/2.
 $$
 
-The species occupation ratios remain inside their disks, while the batch ratios remain in the closed right half-plane. Species degrees never enter the estimate. Substituting $u_i=e^{-zh_i}-1$ gives a zero-free weighted MGF for $|z|<1/(2W)$.
+The species occupation ratios remain inside their disks, while the batch ratios remain in the closed right half-plane. Species degrees never enter the estimate. Substituting $u_i=e^{-zh_i}-1$ gives a zero-free weighted MGF for $|z|\lt 1/(2W)$.
 
 Combine this with the already proved real-axis estimate
 
@@ -83,7 +83,7 @@ $$
 
 Harmonic coefficient estimates on $|z|=1/(4W)$ give $|\kappa_k(X_h)|\le2k!V_h(4W)^{k-2}$. Summing the cumulant remainder and applying Esseen's smoothing inequality proves the optimal rate. The variance-linear estimate uses both zero-freeness and the real-axis moment bound; zero-freeness alone would not suffice.
 
-The order cannot be improved uniformly. Choose each of $N$ disjoint packages of $B$ species with probability $1/N$, and observe at time $t=N\log2$. Then $X=B\operatorname{Bin}(N,1/2)$ and $V=B^2N/4$. Its largest atom has order $N^{-1/2}$, equivalently $B/\sqrt V$. Any continuous comparison distribution has Kolmogorov distance at least half the largest atom. The companion paper states this lower bound explicitly.
+The order cannot be improved uniformly. Choose each of $N$ disjoint packages of $B$ species with probability $1/N$, and observe at time $t=N\log2$. Then $X=B\mathrm{Bin}(N,1/2)$ and $V=B^2N/4$. Its largest atom has order $N^{-1/2}$, equivalently $B/\sqrt V$. Any continuous comparison distribution has Kolmogorov distance at least half the largest atom. The companion paper states this lower bound explicitly.
 
 ## Remaining questions
 
