@@ -84,7 +84,7 @@ $$
 
 is correct. The joint-absence formula makes all covariances nonnegative,
 so $\sum_{i\in J}p_i(1-p_i)\le V_J$. The resulting bound is
-$\min\{1,250000(D+1)^2/\sqrt{V_J}\}$.
+$`\min\{1,250000(D+1)^2/\sqrt{V_J}\}`$.
 
 For an increasing exhaustion of countably many species, counts converge
 almost surely and in $L^2$: every restricted count and the full count are
@@ -128,12 +128,12 @@ Inspected [Mourrat, arXiv:1103.5050v2](https://arxiv.org/html/1103.5050v2),
 Theorem 1.1, and downloaded the corresponding PDF. The theorem states
 p in [1,infinity), no bounded-increment assumption, and
 
-$$
+```math
 D(\mathbf X)\le C_p\left(
 \|V^2(\mathbf X)-1\|_p^p
 +s^{-2p}(\mathbf X)\sum_i\|X_i\|_{2p}^{2p}
 \right)^{1/(2p+1)}.
-$$
+```
 
 This is precisely the external inequality used at current manuscript lines
 588–601. Haeusler is credited through the explicitly inspected Mourrat

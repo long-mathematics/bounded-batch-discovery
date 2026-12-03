@@ -149,8 +149,7 @@ search. External PDFs are not redistributed in the bundle.
 - *The number of new species, and the increase in population coverage, when a
   sample is increased*, Biometrika 43(1–2), 45–63.
   DOI: `10.1093/biomet/43.1-2.45`.
-- Publication title, authors and metadata checked against the publisher record:
-  https://academic.oup.com/biomet/article-abstract/43/1-2/45/334874.
+- The November audit checked the publisher record. The publisher-deposited citation metadata are also available from [Crossref](https://api.crossref.org/works/10.1093/biomet/43.1-2.45).
 - Included for the named class of truncated occupancy estimators in the scope
   discussion. No prediction-error theorem or optimality claim is attributed to
   this citation in the present manuscript.

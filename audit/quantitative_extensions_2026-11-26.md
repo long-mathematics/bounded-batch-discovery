@@ -116,12 +116,12 @@ $$
 
 and
 
-$$
+```math
 \tau_{h,n}^2
 =n\operatorname{Var}\!\left(\sum_{i\in A_1}h_i e^{-n\lambda_i}\right)
 +\sum_{i,j}h_i h_j e^{-n(\lambda_i+\lambda_j)}
  (e^{n\lambda_{ij}}-1-n\lambda_{ij}).
-$$
+```
 
 The projection identity uses $\operatorname{Cov}(X_h(n),N(n))=nf_h(n)$. The second identity is a nonnegative decomposition, not an assumption about signs of fixed-sample species covariances.
 
@@ -148,23 +148,23 @@ Both variances diverge, but their ratio is unbounded. The new correction theorem
 
 ## 3. Multiple-coverage envelope and inherited bounds
 
-For integer heterogeneous thresholds $r_i\in\{1,\ldots,r\}$, the species count is $N_i(t)=\sum_{C\ni i}P_C(t)$. Both definitions are explicit in the integrated statement, as required by the integer Poisson-mass index in the jump formula. The weighted batch hypothesis is unchanged.
+For integer heterogeneous thresholds $`r_i\in\{1,\ldots,r\}`$, the species count is $N_i(t)=\sum_{C\ni i}P_C(t)$. Both definitions are explicit in the integrated statement, as required by the integer Poisson-mass index in the jump formula. The weighted batch hypothesis is unchanged.
 
 For the mode envelope $g_r(x)=\max_{0\le k<r}e^{-x}x^k/k!$, the exact integral is
 
-$$
+```math
 \ell_r=\int_0^\infty g_r(x)\,dx
 =1+\sum_{k=1}^{r-1}\frac{e^{-k}k^k}{k!}.
-$$
+```
 
 The proof follows by integrating $g_r-g_{r-1}=-p'_{r-1}$ on $[r-1,\infty)$. Stirling's bounds give $\ell_r\le1+\sqrt{2(r-1)/\pi}$ and $\ell_r\sim\sqrt{2r/\pi}$, with $\ell_1=1$.
 
 Keeping the larger-rate factor and bounding the other by one gives
 
-$$
+```math
 \int_0^\infty g_r(au)g_r(bu)\,du
 \le\frac{\ell_r}{\max(a,b)}.
-$$
+```
 
 The constant is sharp for this deterministic envelope inequality: take $a=1$, $b\downarrow0$, and apply dominated convergence. This is not a lower bound on a stochastic approximation rate or proof that threshold dependence is necessary.
 
@@ -178,7 +178,7 @@ The pair functions lie in $[0,1]$ and depend on independent batch paths meeting 
 
 Putting $A=W\sqrt{\ell_r}$ gives exactly the generic foundation inputs: jumps at most $A$, bracket variance at most $2A^2V_r$, and the bracket exponential bound with load $2A^2$. The fifth-root and logarithmic fourth-root Kolmogorov bounds therefore hold with universal constants and parameter $\eta_r=\ell_rW^2/V_r$. Between arrivals, $|p_k'|\le1$ gives the derivative bounds needed for the deterministic-grid passage.
 
-The same exponential-martingale/Hölder argument proves the actual-variance Bernstein bound with linear scale $2W\sqrt{\ell_r}=O(Wr^{1/4})$. The denominator identity and Chernoff parameter were checked. The sufficient growing-threshold condition improves to $\ell_rW^2/V_r\to0$, equivalently $\sqrt r\,W^2/V_r\to0$ when $r\to\infty$. Neither necessity of this condition nor an optimal higher-threshold $CW/\sqrt{V_r}$ bound is asserted.
+The same exponential-martingale/Hölder argument proves the actual-variance Bernstein bound with linear scale $2W\sqrt{\ell_r}=O(Wr^{1/4})$. The denominator identity and Chernoff parameter were checked. The sufficient growing-threshold condition improves to $\ell_rW^2/V_r\to0$, equivalently $`\sqrt r\,W^2/V_r\to0`$ when $r\to\infty$. Neither necessity of this condition nor an optimal higher-threshold $CW/\sqrt{V_r}$ bound is asserted.
 
 ## Numerical verification and its limits
 

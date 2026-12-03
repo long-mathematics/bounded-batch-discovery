@@ -43,8 +43,8 @@ where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_
 
 | Result | Scope and manuscript location |
 |---|---|
-| Optimal-order Berry–Esseen bound $\min\{1,150B/\sqrt V\}$ | All Poissonized bounded-batch laws and times with $V>0$; no dependency-degree bound. Companion Theorem 1.1. |
-| Weighted bound $\min\{1,150W/\sqrt{V_w}\}$ and variance-linear cumulants | Nonnegative weights with total weight at most $W$ per batch; cardinalities may be unbounded. Companion Theorem 1.2. |
+| Optimal-order Berry–Esseen bound $`\min\{1,150B/\sqrt V\}`$ | All Poissonized bounded-batch laws and times with $V>0$; no dependency-degree bound. Companion Theorem 1.1. |
+| Weighted bound $`\min\{1,150W/\sqrt{V_w}\}`$ and variance-linear cumulants | Nonnegative weights with total weight at most $W$ per batch; cardinalities may be unbounded. Companion Theorem 1.2. |
 | Relative Gaussian tails for $x=o(\delta^{-1/3})$; cubic correction for $x=o(\delta^{-1/2})$ | Poissonized first discovery, $\delta=W/\sqrt V$; both ranges are sharp. Full Cramér correction has relative error $O(\delta(1+x))$ for $x\le c/\delta$. Follow-up Sections 1–6. |
 | Uniform $O(W)$ mean and $O(W^2)$ variance corrections | Fixed sample size, including changing laws; residual variance $V_w(n)-nf_w(n)^2$. The error orders are sharp. Follow-up Section 7. |
 | Fixed-sample zero-free MGF on $\lvert z\rvert<1/(4W)$ and rate $CW\log(n+2)/s_{h,n}$ | Independent batches with possibly different laws; countable species, arbitrary overlap, signed weights with absolute batch total at most $W$. Fixed-sample paper, Theorems 1.1–1.2. |
@@ -60,26 +60,26 @@ where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_
 | Variance-normalized central limit theorem whenever $\operatorname{Var}(D_n)\to\infty$ | Fixed law; no connectivity, regular variation, or within-batch independence assumption. Foundation Theorem 1.1 and Section 7. |
 | Sharp variance comparison $v_0(t)\le V(t)\le Bv_0(t)$ | Poissonized discoveries. Foundation Section 3. |
 | Actual-variance Bernstein concentration and Gaussian moderate deviations | Poissonized counts. Foundation Section 9. |
-| Absolute expansion $\operatorname{Var}(D_n)=V(n)-n m'(n)^2+o(1)$ | Fixed laws with $\mathbb E|A_1|^2<\infty$, where $m(t)=\mathbb E X(t)$. Foundation Section 6. |
+| Absolute expansion $\operatorname{Var}(D_n)=V(n)-n m'(n)^2+o(1)$ | Fixed laws with $`\mathbb E\lvert A_1\rvert^2<\infty`$, where $`m(t)=\mathbb E X(t)`$. Foundation Section 6. |
 | Lindeberg extension and a finite-second-moment counterexample | Unbounded batches; finite second moment alone does not imply a CLT. Foundation Section 8. |
 | Threshold, conditional, and temporal results | Each with its stated assumptions. Foundation Sections 10–11. The higher-coverage papers give the quantitative results above. |
 
 The new bound is
 
-$$
+```math
 d_K\!\left(\frac{X(t)-\mathbb E X(t)}{\sqrt{V(t)}},Z\right)
 \le \min\!\left\{1,\frac{150B}{\sqrt{V(t)}}\right\},
 \qquad Z\sim\mathcal N(0,1).
-$$
+```
 
 The constant is uniform in the law, time, number of species, and overlap pattern, so it applies to sequences of changing laws and batch bounds. The order is sharp: disjoint batches give $X=B\operatorname{Bin}(m,1/2)$, whose largest atom has order $B/\sqrt V$. The numerical constant is not claimed optimal; the proof actually gives $36/\sqrt\pi+864/(\pi\sqrt{2\pi})<131$.
 
 The foundation paper supplies the actual-variance exponential-moment inequality used in the new proof, as well as
 
-$$
+```math
 \Pr\bigl(|X(t)-\mathbb E X(t)|\ge x\bigr)
 \le 2\exp\!\left(-\frac{x^2}{2(V(t)+2Bx)}\right),\qquad x>0.
-$$
+```
 
 For $B=2$, the fixed-law theorem addresses the vertex-count question in Janson's countable-edge model without the connectivity hypothesis used in Eriksson's connected-regime result. The [reference audit](audit/references_2026-11-26.md) checks the cited problem and theorem statements. Diffuse dust mechanisms and arbitrary mixtures over random laws are outside this claim.
 
@@ -108,15 +108,15 @@ The [follow-up paper](papers/quantitative_extensions.pdf) develops three consequ
 
 For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $s_{h,n}^2=\operatorname{Var}D_{h,n}>0$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
 
-$$
+```math
 \mathbb Ee^{zD_{h,n}}\ne0\quad (|z|<1/(4W)),\qquad
 d_K\!\left(\frac{D_{h,n}-\mathbb ED_{h,n}}{s_{h,n}},Z\right)
 \le\min\left\{1,\frac{CW\log(n+2)}{s_{h,n}}\right\}.
-$$
+```
 
 Each draw is represented by a clique of mutually exclusive batch choices. A new occupation-ratio induction proves the disk; Michelen–Sahasrabudhe's harmonic normal-approximation theorem, with a bounded-support Harnack estimate, gives the rate. No lattice mesh, species-degree bound, or identical-law assumption is required.
 
-For iid nonnegative weights, every flattening of the canonical Hoeffding kernel obeys $\sqrt{\binom nk}\|H_k\|_{\mathrm{op}}\le W$. A refinement makes these bounds summable over the orders, even with any fixed polynomial weight. This does not yet control their mixed contractions. The paper also proves that a global zero-free PGF sector fails even for $B=2$. Its roots approach the positive axis near zero, while the variance tends to zero; this is an obstruction to that analytic shortcut, not to the desired rate.
+For iid nonnegative weights, every flattening of the canonical Hoeffding kernel obeys $`\sqrt{\binom nk}\|H_k\|_{\mathrm{op}}\le W`$. A refinement makes these bounds summable over the orders, even with any fixed polynomial weight. This does not yet control their mixed contractions. The paper also proves that a global zero-free PGF sector fails even for $B=2$. Its roots approach the positive axis near zero, while the variance tends to zero; this is an obstruction to that analytic shortcut, not to the desired rate.
 
 For iid nonnegative batches with at most $B$ positive-weight species per draw, the real log MGF satisfies $\log\mathbb E e^{\theta(D-\mathbb ED)}\le CBs^2\theta^2$ on $|\theta|\le1/(28W)$. Even Hoeffding orders control the variance cost of repeated rare species and absent common species. An entropy inequality for hit histories and the zero-free disk give $CW\log(B+2)/s$. The constant is absolute for singleton and pair batches. The rate $CW/s$ with an absolute constant independent of growing $B$, or throughout the signed and nonidentical classes, remains open.
 
@@ -124,10 +124,10 @@ For iid nonnegative batches with at most $B$ positive-weight species per draw, t
 
 For $S=(X_w-\mathbb EX_w)/\sqrt V$ and $\delta=W/\sqrt V$, let $K(h)=\log\mathbb Ee^{hS}$. Given $x\ge0$, choose $h$ with $K'(h)=x$ and put $\Lambda(x)=x^2/2-hx+K(h)$. The proved cumulant bounds yield
 
-$$
+```math
 \Pr(S\ge x)=\overline\Phi(x)e^{\Lambda(x)}\{1+O(\delta(1+x))\},
 \qquad 0\le x\le c/\delta,
-$$
+```
 
 and $\Lambda(x)=\kappa_3(S)x^3/6+O(\delta^2x^4)$. Therefore the uncorrected normal tail is relatively accurate uniformly for $x=o(\delta^{-1/3})$, and the cubic-corrected tail is relatively accurate for $x=o(\delta^{-1/2})$. Poissonized singleton models give nonunit limiting ratios at each boundary, proving that both exponents are optimal for this class. Both signs and strict/non-strict tails are covered, with endpoint atoms controlled explicitly.
 
@@ -148,7 +148,7 @@ The corrected variance is exactly $\min_a\operatorname{Var}(X_w(n)-aN(n))$. It i
 
 ### Higher coverage with a sharper threshold factor
 
-For integer thresholds $1\le r_i\le r$, let $Y_r=\sum_iw_i\mathbf1_{\{N_i\ge r_i\}}$ and $V_r=\operatorname{Var}(Y_r)$. The exact envelope constant is
+For integer thresholds $1\le r_i\le r$, let $`Y_r=\sum_iw_i\mathbf1_{\{N_i\ge r_i\}}`$ and $V_r=\operatorname{Var}(Y_r)$. The exact envelope constant is
 
 $$
 \ell_r=1+\sum_{k=1}^{r-1}\frac{e^{-k}k^k}{k!}\sim\sqrt{\frac{2r}{\pi}}.
@@ -156,12 +156,12 @@ $$
 
 The higher-coverage paper proves
 
-$$
+```math
 d_K\!\left(\frac{Y_r-\mathbb EY_r}{\sqrt{V_r}},Z\right)
 \le\min\!\left\{1,\frac{15W\sqrt{\ell_r}}{\sqrt{V_r}}\right\}.
-$$
+```
 
-This gives $15\sqrt{1+e^{-1}}\,W/\sqrt{V_r}$ at threshold two and $O(r^{1/4}W/\sqrt{V_r})$ for growing thresholds. Disjoint batches with a common threshold give a binomial example attaining the variance order. A star with one high-threshold hub has a fourth cumulant of order $V^{3/2}$ and excludes a threshold-independent variance-linear bound at that order.
+This gives $`15\sqrt{1+e^{-1}}\,W/\sqrt{V_r}`$ at threshold two and $O(r^{1/4}W/\sqrt{V_r})$ for growing thresholds. Disjoint batches with a common threshold give a binomial example attaining the variance order. A star with one high-threshold hub has a fourth cumulant of order $V^{3/2}$ and excludes a threshold-independent variance-linear bound at that order.
 
 The pair paper removes the threshold factor on disjoint unions of stars. More generally, if removing species of total weight at most $H$ in each component leaves independent indicators there, the bound is $C\max(W,H)/\sqrt{V_r}$. On arbitrary pair graphs the proof gives a switch with aggregate quadratic cost at most $3WV_r$ ($2WV_r$ on triangle-free graphs). For the optimal rate via this switch, the open step is to control the signed endpoint bias and the length-weighted crossing probability uniformly in the cutoff. The general CLT uses a signed expansion in shared-edge projections. The stars that obstruct the cumulant method satisfy the threshold-uniform Kolmogorov estimate.
 
@@ -234,18 +234,18 @@ The optimal rate and relative tails apply to scalar Poissonized first-discovery 
 
 ## Hexagon submissions and revisions
 
-Hexagon received the following first deposits on December 3, 2026. Each manuscript links to its deposited LaTeX source from [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The author account showed all three under review on December 3. The version links become public after moderation.
+Hexagon received the following first deposits on December 3, 2026. Each manuscript links to its deposited LaTeX source from [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The author account showed all three under review on December 3. During moderation, the submitting author can look up each work ID under **Your submissions**. [Hexagon author account](https://hexagonmath.org/account)
 
 | Manuscript and deposited source | Hexagon work ID | Submitted version |
 | --- | --- | --- |
-| [An optimal variance rate for Poissonized higher coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/higher_coverage.tex) | `2612.00340` | [2612.00340v1](https://hexagonmath.org/abs/2612.00340v1) |
-| [Indicator switching for Poissonized pair coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/pair_indicator_coupling.tex) | `2612.00341` | [2612.00341v1](https://hexagonmath.org/abs/2612.00341v1) |
-| [Fixed-sample zero-free bounds for bounded-batch discovery](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/fixed_sample_bounds.tex) | `2612.00342` | [2612.00342v1](https://hexagonmath.org/abs/2612.00342v1) |
+| [An optimal variance rate for Poissonized higher coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/higher_coverage.tex) | `2612.00340` | `2612.00340v1` |
+| [Indicator switching for Poissonized pair coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/pair_indicator_coupling.tex) | `2612.00341` | `2612.00341v1` |
+| [Fixed-sample zero-free bounds for bounded-batch discovery](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/fixed_sample_bounds.tex) | `2612.00342` | `2612.00342v1` |
 
 For a change to a listed paper, open its existing entry under **Your submissions** and match the work ID and manuscript before uploading. The same correction and revision operations are available through the submission API. [Hexagon author account](https://hexagonmath.org/account) · [API specification](https://hexagonmath.org/api/v1/openapi.json)
 
 - **Under review.** Leave the submission in review unless the manuscript needs a correction. For a correction, pause the existing package for corrections and open or resume its correction draft. If Hexagon has already returned the paper for changes, resume the correction from that entry.
-- **Published.** Start or resume a revision from the latest submission for the same work ID. After submitting, add the version from Hexagon’s receipt and its exact Git source to this table. Preserve the earlier version rows and update the [BibTeX entry](CITATION.bib).
+- **Published.** Start or resume a revision from the latest submission for the same work ID. After submitting, add the version from Hexagon’s receipt and its exact Git source to this table. When Hexagon publishes a version, link its version ID to the verified public record. Preserve the earlier version rows and update the [BibTeX entry](CITATION.bib).
 - **Paper absent from the table.** Check the signed-in submission history, including drafts, and the [public catalog](https://hexagonmath.org/) by title, earlier titles, and author. A pending deposit can be absent from the public catalog. Use a first deposit only after confirming that the work has no existing entry.
 
 The foundation, optimal Berry–Esseen, and further quantitative bounds papers had no Hexagon submissions in the December 3 reconciliation. Their November repository editions remain available above.

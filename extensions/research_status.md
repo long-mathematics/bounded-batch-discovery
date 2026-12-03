@@ -10,7 +10,7 @@ MGF disk and the rate $CW\log(n+2)/s_{h,n}$, with a signed-weight extension.
 The optimal fixed-sample rate is proved in the regime
 $s_{h,n}^2\ge\eta nW^2$ with a constant depending on $\eta>0$.
 For Poissonized higher coverage the rate $15W\sqrt{\ell_r}/\sqrt V$ holds
-under arbitrary overlap. The December revision proves the threshold-uniform optimal order on pair graphs of bounded tree-depth and under a separate shared-intensity condition. It gives a threshold-uniform CLT on **every** pair graph under $V/W^2\to\infty$, with error $C\sqrt{\log(2+L)/L}$ with $L=\log(e+V/W^2)$. On bounded-treewidth graphs the rate is within a logarithmic factor of the optimal order. For iid nonnegative fixed samples with batch cardinality at most $B$, S replaces $\log(n+2)$ by $\log(B+2)$. The full arbitrary-pair higher-coverage rate and the cardinality-independent fixed-sample rate remain open. [Proofs, scope and continuation tasks](../audit/incidence_normal_approximation_2026-12-02.md)
+under arbitrary overlap. The December revision proves the threshold-uniform optimal order on pair graphs of bounded tree-depth and under a separate shared-intensity condition. It gives a threshold-uniform CLT on **every** pair graph under $V/W^2\to\infty$, with error $C\sqrt{\log(2+L)/L}$ with $L=\log(e+V/W^2)$. On bounded-treewidth graphs the rate is within a logarithmic factor of the optimal order. For iid nonnegative fixed samples with batch cardinality at most $`B`$, S replaces $\log(n+2)$ by $\log(B+2)$. The full arbitrary-pair higher-coverage rate and the cardinality-independent fixed-sample rate remain open. [Proofs, scope and continuation tasks](../audit/incidence_normal_approximation_2026-12-02.md)
 
 Here, **proved** means that a proof is supplied in the cited research draft.
 The internal proof audits and deterministic calculations do not constitute
@@ -27,12 +27,12 @@ The [December 3 signed-remainder note](signed_zero_bias_remainder.md) records th
 | **F** | [A fluctuation theory for bounded-batch species discovery](../papers/bounded_batch_discovery.tex) · [PDF](../papers/bounded_batch_discovery.pdf) | Fixed-law CLT, variance comparisons, concentration, bracket estimates, de-Poissonization, and extensions. |
 | **O** | [Optimal Berry–Esseen bounds for bounded-batch discovery](../papers/optimal_berry_esseen.tex) · [PDF](../papers/optimal_berry_esseen.pdf) | Zero-free MGF, variance-linear cumulants, and the optimal-order Poissonized first-discovery bound. |
 | **Q** | [Further quantitative bounds for bounded-batch discovery](../papers/quantitative_extensions.tex) · [PDF](../papers/quantitative_extensions.pdf) | Relative tails and their sharp windows; uniform fixed-sample mean and variance corrections; improved threshold envelopes. |
-| **S** | [Fixed-sample zero-free bounds for bounded-batch discovery](../papers/fixed_sample_bounds.tex) · [PDF](../papers/fixed_sample_bounds.pdf) | Fixed-sample zero-free disk, rate with a logarithmic factor, Hoeffding-kernel operator bounds, and a sector counterexample. |
+| **S** | [Fixed-sample zero-free bounds for bounded-batch discovery](../papers/fixed_sample_bounds.tex) · [PDF](../papers/fixed_sample_bounds.pdf) | Fixed-sample zero-free disk, optimal rate for iid nonnegative singleton and pair batches, cardinality-dependent bound, Hoeffding-kernel operator bounds, and a sector counterexample. |
 | **H** | [An optimal variance rate for Poissonized higher coverage](../papers/higher_coverage.tex) · [PDF](../papers/higher_coverage.pdf) | Aggregate Stein-mass bound, capacity polynomial and sharp power for the all-orders cumulant scale. |
 | **P** | [Indicator switching for Poissonized pair coverage](../papers/pair_indicator_coupling.tex) · [PDF](../papers/pair_indicator_coupling.pdf) | Quadratic displacement and cubic cumulants on arbitrary pair graphs, CLT on every pair graph via signed moment expansions, and threshold-uniform Kolmogorov bounds via recursive separators. |
 
 The original foundation draft is dated November 12, 2026, with its repository
-revision dated November 26. O, Q, and S are dated November 26, 2026. H and P were first dated November 27. S, H and P were revised December 2. Historical source bundles and audit records retain their own dates.
+revision dated November 26. O, Q, and S are dated November 26, 2026. H and P were first dated November 27. S and H were revised December 2. P was revised December 2 and again December 3 to include the signed zero-bias remainder. [Hexagon submission records](../README.md#hexagon-submissions-and-revisions)
 
 Let $D_n$ be the number of species discovered after $n$ independent batches,
 and let $X(t)=D_{N(t)}$, where $N$ is an independent rate-one Poisson process.
@@ -75,10 +75,10 @@ overlap is arbitrary.
 
 Manuscript O proves, for every $V_h(t)>0$,
 
-$$
+```math
 d_K\!\left(\frac{X_h(t)-\mathbb EX_h(t)}{\sqrt{V_h(t)}},N(0,1)\right)
 \le\min\left\{1,\frac{150W}{\sqrt{V_h(t)}}\right\}.
-$$
+```
 
 The actual coefficient obtained in the proof is
 $36/\sqrt\pi+864/(\pi\sqrt{2\pi})<131$; the theorem rounds it to 150.
@@ -102,7 +102,7 @@ S=\frac{X_h-\mathbb EX_h}{\sqrt V},\qquad
 \delta=\frac W{\sqrt V},\qquad \overline\Phi=1-\Phi.
 $$
 
-For a sign $\epsilon\in\{-1,1\}$, put
+For a sign $`\epsilon\in\{-1,1\}`$, put
 $K_\epsilon(z)=\log\mathbb E e^{z\epsilon S}$.
 For $0\le x\le(2048\delta)^{-1}$, Q constructs the unique small nonnegative
 solution $h$ of $K_\epsilon'(h)=x$ and defines
@@ -112,7 +112,7 @@ I_\epsilon(x)=hx-K_\epsilon(h),\qquad
 \Lambda_\epsilon(x)=\frac{x^2}{2}-I_\epsilon(x).
 $$
 
-For either $\diamond\in\{>,\ge\}$, it proves the full-correction estimate
+For either $`\diamond\in\{>,\ge\}`$, it proves the full-correction estimate
 
 $$
 \left|
@@ -124,18 +124,18 @@ $$
 
 The saddlepoint form is also supplied. In a stated smaller universal range,
 
-$$
+```math
 \log\frac{\Pr(\epsilon S\diamond x)}{\overline\Phi(x)}
 =\frac{\epsilon\kappa_3(S)x^3}{6}
  +O\!\left(\delta(1+x)+\delta^2x^4\right).
-$$
+```
 
 As $\delta\to0$, the resulting uniform windows are:
 
 | Approximation with relative error tending to zero | Window |
 |---|---|
 | Gaussian tail $\overline\Phi(x)$ | $x=o(\delta^{-1/3})$ |
-| Cubic-corrected tail $\overline\Phi(x)\exp\{\epsilon\kappa_3(S)x^3/6\}$ | $x=o(\delta^{-1/2})$ |
+| Cubic-corrected tail $`\overline\Phi(x)\exp\{\epsilon\kappa_3(S)x^3/6\}`$ | $x=o(\delta^{-1/2})$ |
 | Full correction $\overline\Phi(x)e^{\Lambda_\epsilon(x)}$ | $x=o(\delta^{-1})$ |
 
 Poissonized singleton examples prove that the first two window exponents
@@ -236,12 +236,12 @@ in F and does not disprove a fixed-sample bound $CB/s_n$.
 S, Theorems 1.1–1.2, assumes only independent draws and
 $\sum_{i\in A_k}|h_i|\le W$ and proves
 
-$$
+```math
 \mathbb Ee^{zD_{h,n}}\ne0\quad (|z|<1/(4W)),
 \qquad
 d_K\!\left(\frac{D_{h,n}-\mathbb ED_{h,n}}{s_{h,n}},Z\right)
 \le\min\{1,CW\log(n+2)/s_{h,n}\}.
-$$
+```
 
 The graph representation has an independent species side and a disjoint
 union of cliques on the batch-choice side, one clique per draw. Its
@@ -276,18 +276,18 @@ does prove it when $s_{h,n}^2\ge\eta nW^2$; S, Corollary 7.2, gives
 $C_\eta W/s_{h,n}$ in that regime. Its dependence on $\eta$ cannot be
 discarded.
 
-S, Section 8, proves the local MGF bound with $A=CB$ for iid nonnegative batches with at most $B$ positive-weight species. Conditioning on zero or one initial draws leaves an even number of iid draws. Keeping the diagonal contribution at even Hoeffding orders then controls both rare repeats and common absences. The incidence-history entropy comparison controls both signs of their sum. The resulting rate $CW\log(B+2)/s$ gives the conjectured order for pairs. The section also gives a weighted variance criterion for batches of unbounded cardinality. [Detailed audit](../audit/fixed_sample_incidence_2026-12-02.md)
+S, Section 8, proves the local MGF bound with $A=CB$ for iid nonnegative batches with at most $`B`$ positive-weight species. Conditioning on zero or one initial draws leaves an even number of iid draws. Keeping the diagonal contribution at even Hoeffding orders then controls both rare repeats and common absences. The incidence-history entropy comparison controls both signs of their sum. The resulting rate $CW\log(B+2)/s$ gives the conjectured order for pairs. The section also gives a weighted variance criterion for batches of unbounded cardinality. [Detailed audit](../audit/fixed_sample_incidence_2026-12-02.md)
 
 For iid nonnegative weights, write $p_i=\Pr(i\in A)$,
-$q_i=1-p_i$, and $\xi_i(A)=1_{\{i\in A\}}-p_i$. S, Proposition 5.1,
+$q_i=1-p_i$, and $`\xi_i(A)=1_{\{i\in A\}}-p_i`$. S, Proposition 5.1,
 gives the canonical kernels and their operator bounds:
 
-$$
+```math
 H_k=(-1)^{k+1}\sum_i h_iq_i^{n-k}\xi_i^{\otimes k},
 \qquad
 \sqrt{\binom nk}\|H_k\|_{r\to k-r}\le W
 \quad(1\le r<k).
-$$
+```
 
 After excluding $p_i>1/2$ species, whose total weight is at most $2W$,
 the right side improves to $W(2/3)^{k/2}$. The high-probability part is
@@ -326,7 +326,7 @@ $$
 
 Thus there are PGF roots asymptotic to
 $2^{-(n-1)/M}e^{i\pi/M}$. Their angles can be arbitrarily small while
-$B$ stays two. No universal global sector $|\arg w|<c/B$ works, so the
+$`B`$ stays two. No universal global sector $|\arg w|<c/B$ works, so the
 sector theorem of Michelen–Sahasrabudhe cannot remove the logarithm by
 that route. Here $s_n^2\sim2M(1-1/M)^n\to0$; this is not a
 counterexample to the proposed optimal Berry–Esseen inequality.
@@ -335,47 +335,47 @@ counterexample to the proposed optimal Berry–Esseen inequality.
 
 For integer thresholds $1\le r_i\le r$, let
 
-$$
+```math
 Y_r(t)=\sum_i h_i1_{\{N_i(t)\ge r_i\}},\qquad
 V_r(t)=\operatorname{Var}Y_r(t).
-$$
+```
 
 Q, Section 8, proves the exact integrated mode envelope
 
-$$
+```math
 \ell_r=1+\sum_{k=1}^{r-1}\frac{e^{-k}k^k}{k!}
 =\int_0^\infty\max_{0\le k<r}\Pr(\operatorname{Poi}(x)=k)\,dx
 \sim\sqrt{\frac{2r}{\pi}}.
-$$
+```
 
 It supplies a positive bracket decomposition with load at most
 $2\ell_rW^2$. With $\eta_r=\ell_rW^2/V_r$, the generic martingale bounds
 therefore give
 
-$$
+```math
 d_K\!\left(\frac{Y_r-\mathbb EY_r}{\sqrt{V_r}},N(0,1)\right)
 \le\min\{1,C\eta_r^{1/5}\}
-$$
+```
 
 and
 
-$$
+```math
 d_K\!\left(\frac{Y_r-\mathbb EY_r}{\sqrt{V_r}},N(0,1)\right)
 \le\min\{1,C[\eta_r\log(e+\eta_r^{-1})]^{1/4}\}.
-$$
+```
 
 The sufficient growing-threshold CLT condition improves to
-$\sqrt r\,W^2/V_r\to0$. The actual-variance Bernstein MGF bound has
+$`\sqrt r\,W^2/V_r\to0`$. The actual-variance Bernstein MGF bound has
 linear scale $2W\sqrt{\ell_r}=O(Wr^{1/4})$.
 
 The exact constant $\ell_r$ is sharp for the deterministic two-rate
 envelope inequality
 
-$$
+```math
 \int_0^\infty g_r(au)g_r(bu)\,du
 \le\frac{\ell_r}{\max(a,b)},\qquad
 g_r(x)=\max_{0\le k<r}\Pr(\operatorname{Poi}(x)=k).
-$$
+```
 
 Indeed, take $a=1$ and $b\downarrow0$. This proves no necessity of a
 threshold factor in a Berry–Esseen bound, no optimality of the stochastic
@@ -400,10 +400,10 @@ leaves independent indicators in each component. Recursive deletion now gives a 
 At threshold two, even a single species affected by independent clocks
 of intensities $a,b$ has
 
-$$
+```math
 \Pr\{\operatorname{Poi}(a)+\operatorname{Poi}(b)<2\}
 =e^{-(a+b)}(1+a+b),
-$$
+```
 
 which differs from $e^{-a}(1+a)e^{-b}(1+b)$ by the extra $ab$ term in the
 product. Replacing each void probability in the old hard-core transform
@@ -417,12 +417,12 @@ simultaneous all-orders estimate. The star has $d_K=O(W/\sqrt{V_r})$.
 ### A rigorous obstruction to a particular Stein-kernel route
 
 Already for $B=1$, take $N\sim\operatorname{Poi}(r)$ and
-$F=1_{\{N\ge r\}}$, and write $v_r=\operatorname{Var}F$ and
+$`F=1_{\{N\ge r\}}`$, and write $v_r=\operatorname{Var}F$ and
 $p_r=\Pr(N=r-1)$. The add-one difference is
 
-$$
+```math
 DF(N)=F(N+1)-F(N)=1_{\{N=r-1\}}.
-$$
+```
 
 If a proposed add-one Stein mass has the form $T=DF(N)H$ and
 $\mathbb ET=v_r$, Cauchy–Schwarz forces
@@ -453,7 +453,7 @@ threshold-uniform $CW/\sqrt{V_r}$ bound is supplied.
 ## 5. Signed, local, joint, and functional questions
 
 **Signed weights and exact frequencies.** F proves variance upper bounds
-and read-$B$ exponential comparisons for suitable signed or bounded
+and read-$`B`$ exponential comparisons for suitable signed or bounded
 occupancy functionals. These do not yield the positive actual-variance
 bracket representation used in O. Under a bound on total absolute batch
 weight, the zero-free activity estimates can still be bounded using
@@ -500,12 +500,12 @@ questions from the proved deterministic-law results.
    $N(n)=n$.
 2. **Threshold-uniform higher coverage on arbitrary pair graphs.** In P,
    the length-weighted endpoint bias $B(t)$ and interval-crossing function
-   $J(t)$ satisfy $d_K\le 2(\|B\|_\infty+\|J\|_\infty)/V_r$ and
+   $J(t)$ satisfy $`d_K\le 2(\|B\|_\infty+\|J\|_\infty)/V_r`$ and
    $\int J\le3WV_r$. Bounds of order $W\sqrt{V_r}$ on both suprema
    would suffice. P exhibits star forests where absolute conditional-mass
    control loses a power of the threshold. The less demanding combined
-   target is $\|R\|_\infty\le CW\sqrt{V_r}$, where
-   $R(t)=\mathbb E[(\mathbb EY_r-Y_r)(t-Y_r)_+]-V_rF_{Y_r}(t)$.
+   target is $`\|R\|_\infty\le CW\sqrt{V_r}`$, where
+   $`R(t)=\mathbb E[(\mathbb EY_r-Y_r)(t-Y_r)_+]-V_rF_{Y_r}(t)`$.
    The [signed-remainder note](signed_zero_bias_remainder.md) retains
    cancellation between endpoint bias and the signed crossing correction.
    B1's moment theorem already gives a weaker logarithmic bound for these

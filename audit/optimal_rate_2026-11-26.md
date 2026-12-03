@@ -6,10 +6,10 @@ Date: November 26, 2026.
 
 The argument in [Optimal Berry–Esseen bounds for bounded-batch discovery](../papers/optimal_berry_esseen.tex) supports the stated uniform bound
 
-$$
+```math
 d_{\mathrm K}\!\left(\frac{X-\mathbb EX}{\sqrt V},\mathcal N(0,1)\right)
 \le \min\left\{1,\frac{150B}{\sqrt V}\right\}.
-$$
+```
 
 The same proof supports its nonnegative weighted version with total batch weight at most $W$, replacing $B$ by $W$. No unresolved mathematical gap was identified in the proof steps reviewed below. This is a research proof audit; it is not formal verification, independent peer review, or a determination of novelty or priority.
 
@@ -127,20 +127,20 @@ An alternative countable passage would apply the finite-model Kolmogorov bound a
 
 The dependency on Proposition 9.1 and Theorem 11.1 of the companion manuscript was rechecked, including their underlying bracket calculation. The relevant terminal martingale has jumps
 
-$$
+```math
 H_C(s)=\sum_{i\in C}h_i e^{-\lambda_i(t-s)}
        \mathbf1_{\{i\text{ absent just before }s\}},
 \qquad 0\le H_C(s)\le W.
-$$
+```
 
 Its predictable quadratic variation $Q_t$ has mean $V$ and a nonnegative decomposition into functions between zero and one. The weighted incidence identity
 
-$$
+```math
 \sum_jh_j\lambda_{ij}
 =\mathbb E\!\left[\mathbf1_{\{i\in A_1\}}
                   \sum_{j\in A_1}h_j\right]
 \le W\lambda_i
-$$
+```
 
 bounds each independent batch-coordinate load by $2W^2$. The companion product-space exponential inequality consequently gives
 
@@ -182,7 +182,7 @@ The positive bracket decomposition and its weight calculation remain valid under
 
 ## 5. Why zero-freeness alone would not suffice
 
-A fixed-size zero-free MGF disk does not imply a universal bound on higher cumulants in terms of the variance alone. For example, if $F_n=n\,\mathrm{Bernoulli}(e^{-n})$, its MGF zeros satisfy
+A fixed-size zero-free MGF disk does not imply a universal bound on higher cumulants in terms of the variance alone. For example, if $`F_n=n\,\mathrm{Bernoulli}(e^{-n})`$, its MGF zeros satisfy
 
 $$
 z=\frac{\log((1-e^{-n})/e^{-n})+(2k+1)\pi i}{n}.
@@ -210,10 +210,10 @@ $$
 
 For $\delta=W/\sqrt V$, the exact summed remainder is
 
-$$
+```math
 \left|K\!\left(\frac{is}{\sqrt V}\right)+\frac{s^2}{2}\right|
 \le\frac{8\delta|s|^3}{1-4\delta|s|}.
-$$
+```
 
 At the cutoff $T=(36\delta)^{-1}$, the denominator is at least $8/9$, and the right side is at most $9\delta|s|^3\le s^2/4$. Thus
 
@@ -224,7 +224,7 @@ $$
 
 The exact normal-reference smoothing inequality used in the note was checked in equation (2.16) of [Lebowitz–Pittel–Ruelle–Speer, arXiv version 2](https://arxiv.org/pdf/1408.4153v2). That equation has the integral coefficient $1/\pi$, integration over $[-T,T]$, and error $24/(\pi\sqrt{2\pi}T)$, as quoted. The same source attributes the smoothing inequality to Feller, Section XVI.4, Lemma 2. This audit checked that precise external inequality, not a general normal-approximation theorem from that paper.
 
-Using $\int_{\mathbb R}s^2e^{-s^2/4}\,ds=4\sqrt\pi$ gives
+Using $`\int_{\mathbb R}s^2e^{-s^2/4}\,ds=4\sqrt\pi`$ gives
 
 $$
 C_*=\frac{36}{\sqrt\pi}
@@ -238,17 +238,17 @@ The theorem uses the simpler, conservative constant **150**. This is consistent 
 
 For $m$ disjoint batches of size $B$, each selected with probability $1/m$, time $t=m\log2$ makes their discovery indicators independent Bernoulli variables of parameter $1/2$. Hence
 
-$$
+```math
 X\stackrel d=B\,\mathrm{Bin}(m,1/2),\qquad V=B^2m/4.
-$$
+```
 
 A jump of size $p$ in a distribution function forces Kolmogorov distance at least $p/2$ from every continuous distribution. The maximal binomial atom is asymptotic to $\sqrt{2/(\pi m)}$. Therefore
 
-$$
+```math
 \liminf_{m\to\infty}\frac{\sqrt V}{B}
 d_{\mathrm K}\!\left(\frac{X-\mathbb EX}{\sqrt V},\mathcal N(0,1)\right)
 \ge\frac1{2\sqrt{2\pi}}.
-$$
+```
 
 This verifies sharpness of the scale $B/\sqrt V$, not of the numerical upper-bound constant. Weighted disjoint singletons of weight $W$ give the same obstruction for the weighted theorem. The example also explains why the result should not be presented as a span-one local limit theorem.
 
@@ -256,10 +256,10 @@ This verifies sharpness of the scale $B/\sqrt V$, not of the numerical upper-bou
 
 An alternative Poisson Stein calculation gives the exact positive factor
 
-$$
+```math
 T=\sum_{i,j}c_{ij}Y_i g_{a_j}(N_j),\quad
 g_a(n)=\int_0^1u^n e^{-au}\,du,\quad \mathbb ET=V,
-$$
+```
 
 where $a_i$ are species incidence means and $c_{ij}$ are pair-overlap means. The new proof does **not** rely on a bound for $\operatorname{Var}T$.
 

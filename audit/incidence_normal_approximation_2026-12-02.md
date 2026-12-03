@@ -6,9 +6,9 @@ Research record for December 2, 2026. The starting revision was [109d9cb](https:
 
 For singleton and pair clocks, set $U=(Y-\mathbb EY)/\sqrt V$ and let $G$ be standard normal. The revised pair paper proves
 
-$$
- d_K(U,G)\le \min\{1,C\sqrt{\log(2+L)/L}\},\qquad L=\log(e+V/W^2).
-$$
+```math
+d_K(U,G)\le \min\{1,C\sqrt{\log(2+L)/L}\},\qquad L=\log(e+V/W^2).
+```
 
 Thus $V/W^2\to\infty$ suffices for a CLT with arbitrary degrees, thresholds, rates, component sizes and changing laws. Previously the bound for arbitrary pair graphs carried a factor of order $r^{1/4}$ and could stay vacuous in this regime. The new rate can be combined by taking the minimum with that earlier estimate. Every fixed standardized moment of order $k\ge3$ differs from its Gaussian counterpart by at most $e^{Ck\log(k+1)}W/\sqrt V$ when $V\ge W^2$. Smoothness or optimal order in Kolmogorov distance cannot be inferred from the rate for a fixed moment. [Pair manuscript, section on the threshold-uniform CLT](../papers/pair_indicator_coupling.tex)
 

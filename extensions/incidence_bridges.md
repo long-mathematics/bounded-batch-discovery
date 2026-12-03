@@ -1,6 +1,6 @@
 # Incidence-preserving Poisson bridges
 
-Date: December 2, 2026.
+December 2, 2026, with the signed-remainder update of December 3.
 
 Original handoff baseline: [52cc9e171edd83554d24e965641203191ee2bcaa](https://github.com/long-mathematics/bounded-batch-discovery/commit/52cc9e171edd83554d24e965641203191ee2bcaa).
 
@@ -154,7 +154,7 @@ The observation schema must retain the incidence set of each event, or an equiva
 
 The [higher-coverage paper](../papers/higher_coverage.tex) already works with independent batch clocks. The [pair-indicator coupling paper](../papers/pair_indicator_coupling.tex), Section “The general coupling remainder”, isolates a more specific unresolved problem than constructing those clocks.
 
-Use that paper's notation. Species $i$ has threshold $r_i$, indicator $I_i=\mathbf 1(X_i\ge r_i)$, weight $h_i\ge0$, mean $p_i$, and variance $v_i=p_i(1-p_i)$. Let $Y=\sum_i h_i I_i$ and $V=\mathrm{Var}(Y)>0$. The total species weight in each positive-rate singleton or pair is at most $W$.
+Use that paper's notation. Species $i$ has threshold $`r_i`$, indicator $I_i=\mathbf 1(X_i\ge r_i)$, weight $h_i\ge0$, mean $p_i$, and variance $v_i=p_i(1-p_i)$. Let $Y=\sum_i h_i I_i$ and $V=\mathrm{Var}(Y)>0$. The total species weight in each positive-rate singleton or pair is at most $W$.
 
 Its monotone conditional switch couples $Y_i^-$ and $Y_i^+$ with the laws given $I_i=0$ and $I_i=1$. Put $D_i=Y_i^+-Y_i^-$ and $\alpha_i=h_iv_i$. Choose the upper or lower environment by an independent coin with probabilities $p_i$ and $1-p_i$; the resulting $\widehat Y_i$ has the original law before weighting by $D_i$. Define
 
@@ -193,24 +193,24 @@ A bridge may provide a useful conditioning level for these functions or for an a
 
 **December 3 continuation.** Retaining the signed crossing correction before taking its absolute value gives the coupling-independent quantity
 
-$$
+```math
 R(t)=B(t)+C_{\rm cross}(t)
 =\mathbb E[(\mathbb EY-Y)(t-Y)_+]-VF_Y(t),
 \qquad d_K\le2\|R\|_\infty/V.
-$$
+```
 
 The [signed-remainder note](signed_zero_bias_remainder.md) proves the exact identity, gives a finite-law audit checking both sides of every atom, and constructs scalar-monotone conditional transports showing that the quadratic displacement budget alone does not imply the separate optimal bounds. These transports are not coordinatewise monotone and do not refute the specified common-mark switch. Conditional on B1's moment theorem, the separate signed criterion already vanishes at its logarithmic scale; its optimal $O(W/\sqrt V)$ normalized scale remains open.
 
 ## 6. A finite-population correction for two prefixes
 
-Index the $M$ occurrences by $e$. Write $a_{ei}=\mathbf1_{\{i\in C_e\}}$,
+Index the $M$ occurrences by $e$. Write $`a_{ei}=\mathbf1_{\{i\in C_e\}}`$,
 $n_i=\sum_e a_{ei}$, and $n_{ij}=\sum_e a_{ei}a_{ej}$. In particular
 $n_{ii}=n_i$. Give each occurrence its own independent continuous uniform
 time $U_e$. Sorting these times gives a uniform permutation of the
 occurrences, independent of the ordered values. Write $H_i(k)$ for the
 count of species $i$ in its first $k$ positions. This construction realizes
 all fixed sizes on one space and gives $X_i(uT)=H_i(K(u))$, where
-$K(u)=\sum_e\mathbf1_{\{U_e\le u\}}$ is independent of the *entire* rank
+$`K(u)=\sum_e\mathbf1_{\{U_e\le u\}}`$ is independent of the *entire* rank
 path $H$. In particular, it specifies the coupling between the two
 experiments.
 
@@ -268,9 +268,9 @@ species frequencies, since each coordinate has its own normalization.
 **Proof.** For the first assertion put $w_{ei}=a_{ei}/\sqrt{n_i}$. For the
 second put $w_{ei}=(a_{ei}-f_i)/c_i$. In either case consider
 
-$$
+```math
 G_i(u)=\sum_e w_{ei}\big(\mathbf1_{\{U_e\le u\}}-u\big).
-$$
+```
 
 The covariance of $G_i(u),G_j(v)$ is $b(u,v)\sum_e w_{ei}w_{ej}$.
 For any fixed collection of times and any Cramér–Wold combination the
@@ -310,8 +310,8 @@ $(K(u)-Mu)/\sqrt M$ gives a jointly independent pooled bridge in the
 limit, since every centered incidence column sums to zero.
 
 **Corollary (threshold arrival times).** Let integers $1\le r_i\le n_i$
-satisfy $r_i/n_i\to t_i\in(0,1)$. Write $L_i$ for the fractional time of
-the $r_i$th incidence of species $i$ in the uniform-time experiment, or
+satisfy $r_i/n_i\to t_i\in(0,1)$. Write $`L_i`$ for the fractional time of
+incidence number $r_i$ of species $i$ in the uniform-time experiment, or
 its fractional rank (position divided by $M$) in the fixed-size experiment.
 Set $s_i=\sqrt{n_i}$ in the first case and $s_i=c_i$ in the second. Under
 the corresponding hypotheses of Proposition 3,
@@ -324,13 +324,13 @@ $$
 where $Z$ is the corresponding Gaussian bridge. Thus the cross covariance
 of the limit is $b(t_i,t_j)R_{ij}$ or $b(t_i,t_j)S_{ij}$, respectively.
 
-**Proof.** Let $G_i^*$ denote the centered, scaled process in the
-appropriate assertion. The count at $L_i$ equals exactly $r_i$, since
+**Proof.** Let $`G_i^*`$ denote the centered, scaled process in the
+appropriate assertion. The count at $`L_i`$ equals exactly $`r_i`$, since
 occurrences have distinct times or distinct ranks and hit each species at
-most once. Hence $(n_i/s_i)(L_i-r_i/n_i)=-G_i^*(L_i)$. Tightness makes
+most once. Hence $`(n_i/s_i)(L_i-r_i/n_i)=-G_i^*(L_i)`$. Tightness makes
 the right side bounded in probability, and $s_i/n_i\to0$ gives
 $L_i\to t_i$ in probability. Asymptotic equicontinuity then gives
-$G_i^*(L_i)-G_i^*(t_i)=o_P(1)$ jointly. This also applies to any fixed
+$`G_i^*(L_i)-G_i^*(t_i)=o_P(1)`$ jointly. This also applies to any fixed
 finite list of thresholds per species by repeating coordinates.
 
 The uniform empirical-process theorem supplies the clock-time limit. For
@@ -353,19 +353,19 @@ the Kolmogorov distance of the fixed-sample discovery statistic.
 ## 8. Additional arrivals and the conditioning field
 
 For a batch clock of positive rate $\alpha_C$, let $S_C$ be the time of
-its $m_C$th arrival for a fixed integer $m_C\ge1$. Conditional on
+its arrival of rank $m_C$ for a fixed integer $m_C\ge1$. Conditional on
 $S_C=s$, the $m_C-1$ earlier times are uniform order statistics on
-$(0,s)$, there is one event at $s$, and the post-$s$ process is a fresh
+$(0,s)$, there is one event at $`s`$, and the post-$`s`$ process is a fresh
 Poisson process. This follows from the constant ordered density before
 the terminal arrival and independent subsequent exponential interarrivals.
 Consequently at deterministic $t\ge0$, writing $x_C=\prod_{i\in C}z_i$
 and $v=\min(t/s,1)$, the conditional PGF contribution is
 
-$$
+```math
 (1-v+v x_C)^{m_C-1}
 \,x_C^{\mathbf1_{\{s\le t\}}}
 \exp\{\alpha_C(t-s)_+(x_C-1)\}.
-$$
+```
 
 For finitely many independent batch clocks these factors multiply after
 conditioning on their own endpoints. The endpoint atom matters. For the
@@ -408,7 +408,7 @@ at_half = pushforward(kernel.grid_law([Fraction(1, 2), 1]),
 ~~~
 
 The grouped grid method enumerates the weak compositions of each type
-count $m_C$ into $q$ intervals and accumulates equal partial paths.
+count $`m_C`$ into $q$ intervals and accumulates equal partial paths.
 Its work at that type is at most $O(dq L\binom{m_C+q-1}{q-1})$ arithmetic
 operations for $L$ incoming paths, treating an exact arithmetic operation
 as a unit and with binomial coefficients and powers precomputed. For

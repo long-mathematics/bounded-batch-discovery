@@ -20,10 +20,10 @@ Keep the completed and open problems separate:
 | Higher coverage on every pair graph | B1 supplies a threshold-uniform CLT with a logarithmic rate and fixed-order moment estimates. |
 | Optimal threshold-uniform higher-coverage rate on every pair graph | Open. This note concerns this gap. |
 | Fixed-sample first discovery for iid nonnegative singleton/pair batches | B1 supplies the optimal order with actual variance. |
-| Iid nonnegative batches with at most b positive-weight species | B1 supplies a rate with a factor log(b+2). Removing this cardinality dependence is separate work. |
+| Iid nonnegative batches with at most $b$ positive-weight species | B1 supplies a rate with a factor $\log(b+2)$. Removing this cardinality dependence is separate work. |
 | Fixed-sample higher thresholds; optimal general signed or nonidentical results | Not supplied by the preceding first-discovery theorem. |
 
-Here “supplies” refers to a proof in a research draft, not external peer review or formal verification. Merging, closure and release decisions are deferred to the subsequent repository review.
+Here “supplies” refers to a proof in a research draft, not external peer review or formal verification. The merged pair manuscript incorporates the signed criterion in Section 7. The three revised papers and their Hexagon receipts are listed in the [submission records](../README.md#hexagon-submissions-and-revisions).
 
 ## 2. Exact signed recombination
 
@@ -45,20 +45,20 @@ $$
 
 Define
 
-$$
+```math
 B(t)=\sum_i\alpha_i\operatorname{Cov}
 \left(d_i,\mathbf1_{\{\widehat Y_i\le t\}}\right),
 \qquad
 J(t)=\sum_i\alpha_i\mathbb E
 \left[d_i\mathbf1_{\{a_i\le t<a_i+d_i\}}\right].
-$$
+```
 
 Retain the signed crossing correction
 
-$$
+```math
 C_{\rm cross}(t)=\sum_i\alpha_i\mathbb E
 \left[(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t<a_i+d_i\}}\right].
-$$
+```
 
 ### Proposition 1: the combined remainder
 
@@ -96,15 +96,15 @@ $$
 
 This is the length of the portion of the interval below $t$. Directly, including the cases $t=a_i$, $t=a_i+d_i$ and $d_i=0$,
 
-$$
+```math
 K_i(t)-d_i\left(q_i\mathbf1_{\{a_i\le t\}}
 +p_i\mathbf1_{\{a_i+d_i\le t\}}\right)
 =(t-a_i-q_i d_i)\mathbf1_{\{a_i\le t<a_i+d_i\}}.
-$$
+```
 
 The probability measure obtained by weighting the ith coupling by $\alpha_i d_i/V$ and then taking a uniform point on its interval is the translated zero-bias law. Zero-length intervals have zero weight. Consequently $\sum_i\alpha_i\mathbb E K_i(t)=VF_{Y^*}(t)$. The anchored endpoint has the ordinary Y marginal before the displacement weighting, so its weighted CDF is $F_Y(t)+B(t)/V$. Summing the displayed pointwise identity proves recombination.
 
-Apply the covariance identity to $f(y)=(t-y)_+$. Since the zero-bias law is absolutely continuous, its probability of the derivative's corner is zero. This gives $VF_{Y^*}(t)=\mathbb E[(\mu-Y)(t-Y)_+]$. Applying the identity to $(y-t)_+$ gives the upper-tail form. These expectations are finite for finite $V$. In the present model, $Y$ is bounded by $W$ times the total Poisson count and has all moments. The nonnegative interval integrals and $\sum_i\alpha_i\mathbb E d_i=V$ justify the countable sums. □
+Apply the covariance identity to $`f(y)=(t-y)_+`$. Since the zero-bias law is absolutely continuous, its probability of the derivative's corner is zero. This gives $`VF_{Y^*}(t)=\mathbb E[(\mu-Y)(t-Y)_+]`$. Applying the identity to $`(y-t)_+`$ gives the upper-tail form. These expectations are finite for finite $V$. In the present model, $Y$ is bounded by $W$ times the total Poisson count and has all moments. The nonnegative interval integrals and $\sum_i\alpha_i\mathbb E d_i=V$ justify the countable sums. □
 
 In particular, $R$ depends only on the law of $Y$. The choice of a valid monotone scalar coupling can change $B$ and the crossing correction separately without changing their sum.
 
@@ -112,10 +112,10 @@ In particular, $R$ depends only on the law of $Y$. The choice of a valid monoton
 
 The pair manuscript's normal Stein argument gives
 
-$$
+```math
 d_K((Y-\mu)/\sqrt V,G)\le\frac{2}{V}\|R\|_\infty,
 \qquad G\sim N(0,1).
-$$
+```
 
 For completeness, the derivative of the Gaussian indicator Stein solution has total variation at most two. The zero-bias identity writes the normal approximation error as the difference of the expectations of that derivative under the standardized ordinary and zero-bias laws. Integration against their CDF difference gives the inequality.
 
@@ -145,13 +145,12 @@ R(y_k)=A_k-V\sum_{j\le k}p_j.
 $$
 
 Between successive atoms, $R$ is affine and nondecreasing: its slope is
-$\mathbb E[(\mu-Y)\mathbf1_{\{Y<t\}}]
-=\operatorname{Cov}(Y,\mathbf1_{\{Y\ge t\}})\ge0$.
+$`\mathbb E[(\mu-Y)\mathbf1_{\{Y<t\}}] =\operatorname{Cov}(Y,\mathbf1_{\{Y\ge t\}})\ge0`$.
 It is zero outside the support, apart from its one-sided value at an endpoint. Therefore
 
-$$
+```math
 \|R\|_\infty=\max_k\max\{|R(y_k^-)|,|R(y_k)|\}.
-$$
+```
 
 Sorting the support and forming prefix sums of $p_j$, $y_jp_j$ and $y_j^2p_j$ evaluates all these quantities in $O(s\log s)$ arithmetic operations, or $O(s)$ after sorting. Indeed
 
@@ -163,10 +162,10 @@ where $P$, $M$ and $Q$ are the three prefix sums. This arithmetic-operation coun
 
 Both sides of each atom are necessary:
 
-$$
+```math
 R(y_k)-R(y_k^-)=-Vp_k,
 \qquad \|R\|_\infty\ge\frac V2\max_k p_k.
-$$
+```
 
 Thus the target includes an atom-concentration requirement. The [new verifier](../scripts/verify_signed_remainder.py) implements this audit using exact rational arithmetic. The existing pair verifier already compares stop-loss and switch-interval formulas; this note does not claim those formulas as new.
 
@@ -252,9 +251,9 @@ $$
 
 At the atoms, $R(k)=-nr_k/8$ and $R(k^-)=nr_{k-1}/8$, with $r$ outside its support taken as zero. Hence
 
-$$
+```math
 \boxed{\|R\|_\infty=\frac n8\max_k r_k=O(\sqrt n).}
-$$
+```
 
 The final order follows, for example, from the elementary central-binomial asymptotic. At $a$ the modified correction cancels the new bias exactly: $B(a)+C_{\rm cross}(a)=-nr_a/8$.
 
@@ -279,12 +278,12 @@ $$
 \le\delta\exp(Cj\log(j+1)),\qquad j\ge3,
 $$
 
-and its read-two moment bound $\|U\|_p\le C(\sqrt p+\delta p)$. Let $U^*=(Y^*-\mu)/\sqrt V$; do not recenter or rescale it by its own moments. Then
+and its read-two moment bound $`\|U\|_p\le C(\sqrt p+\delta p)`$. Let $`U^*=(Y^*-\mu)/\sqrt V`$; do not recenter or rescale it by its own moments. Then
 
-$$
+```math
 d_K(U^*,G)\le C\epsilon_L,\qquad
 d_K(U,U^*)\le C\epsilon_L.
-$$
+```
 
 **Proof.** For integers $j\ge0$, the zero-bias identity with $f(u)=u^{j+1}/(j+1)$ gives
 
@@ -321,21 +320,21 @@ $$
 
 Also $J(t)\le V$, since $J(t)/V$ is the mass of a crossing event in the displacement-weighted probability measure. Optimization therefore gives
 
-$$
+```math
 \frac{\|J\|_\infty}{V}\le\min\{1,\sqrt{6\delta}\}.
-$$
+```
 
 Recombination and $|C_{\rm cross}|\le J$ now imply
 
-$$
+```math
 \frac{\|B\|_\infty}{V}
 \le C\epsilon_L+\min\{1,\sqrt{6\delta}\},
-$$
+```
 
-$$
+```math
 \boxed{\frac{\|B\|_\infty+\|J\|_\infty}{V}
 \le C\epsilon_L+2\min\{1,\sqrt{6\delta}\}.}
-$$
+```
 
 For $0<\delta\le1$ the final square-root term can be absorbed into $C\epsilon_L$. Thus the separated signed criterion already tends to zero at the logarithmic scale, conditional on B1. Its optimal $O(\delta)$ scale remains open. Using this consequence in the switching criterion merely recovers the already supplied CLT.
 
@@ -347,12 +346,9 @@ Run `make check-signed-remainder`, or `python3 scripts/verify_signed_remainder.p
 
 Separate internal review passes checked the recombination and atom conventions, the transport constants and nonnegativity for every even $m\ge2$, and the moment-transfer consequence. In the last argument the Taylor remainder order must be even, and the polynomial comparison must start at degree one because the zero-bias mean and second moment are not exact Gaussian matches. These checks supplement the proof and do not constitute an external review of B1's underlying moment theorem.
 
-The next mathematical tasks are:
+The December proof audits cover the moment and structural estimates and the fixed-sample argument. [Pair and higher-coverage audit](../audit/incidence_normal_approximation_2026-12-02.md) · [Fixed-sample audit](../audit/fixed_sample_incidence_2026-12-02.md)
 
-1. Audit B1's completed moment, structural and fixed-sample proofs before integrating their status into a release. This note audits only its own identities and the stated consequence conditional on those inputs.
-2. Target the single signed R-estimate on arbitrary pair graphs. Use the finite-law supremum audit on small cliques with highly unequal positive intensities, varying thresholds and unequal weights. Track both sides of every atom.
-3. If estimating B and J separately, specify the additional coordinatewise or incidence property used. Neither the scalar budget nor unweighted crossings alone supplies the desired cutoff bound.
-4. Retain the known star tests: their absolute projected Stein-mass and fourth-cumulant obstructions remain valid even though their normal approximation rate is optimal.
-5. Keep fixed-sample first discovery, fixed-sample higher coverage and Poissonized higher coverage as separate proof obligations. No conditioning transfer follows merely from the identities in this note.
-
-This note, its exact checker and the links from the status/interface files are intended to preserve a concrete starting point for the subsequent review. No claim that the arbitrary-pair optimal rate is resolved is made.
+1. Target the single signed $R$ estimate on arbitrary pair graphs. Use the finite-law supremum audit on small cliques with highly unequal positive intensities, varying thresholds and unequal weights. Track both sides of every atom.
+2. If estimating $B$ and $J$ separately, specify the additional coordinatewise or incidence property used. Neither the scalar budget nor unweighted crossings alone supplies the desired cutoff bound.
+3. Retain the known star tests: their absolute projected Stein-mass and fourth-cumulant obstructions remain valid even though their normal approximation rate is optimal.
+4. Keep fixed-sample first discovery, fixed-sample higher coverage and Poissonized higher coverage as separate proof obligations. No conditioning transfer follows merely from the identities in this note.
