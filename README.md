@@ -237,7 +237,7 @@ The optimal rate and relative tails apply to scalar Poissonized first-discovery 
 Hexagon received the following first deposits on December 3, 2026. Each manuscript links to its deposited LaTeX source from [PR #6](https://github.com/long-mathematics/bounded-batch-discovery/pull/6). The table records each version’s status as checked on December 3, 2026. Public versions link to their Hexagon record.
 
 | Manuscript and deposited source | Hexagon work ID | Version | Status |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | [An optimal variance rate for Poissonized higher coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/higher_coverage.tex) | `2612.00340` | [2612.00340v1](https://hexagonmath.org/abs/2612.00340v1) | Published |
 | [Indicator switching for Poissonized pair coverage](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/pair_indicator_coupling.tex) | `2612.00341` | `2612.00341v1` | Under review |
 | [Fixed-sample zero-free bounds for bounded-batch discovery](https://github.com/long-mathematics/bounded-batch-discovery/blob/455bfb2e405768c31052b4ee380fa98dfe48d4cf/papers/fixed_sample_bounds.tex) | `2612.00342` | `2612.00342v1` | Under review |
