@@ -20,6 +20,10 @@ This project studies the number of distinct species discovered through independe
 
 The November 26 optimal-rate paper proves the original target in this repository: a uniform Poissonized Kolmogorov bound of order $B/\sqrt V$, with the explicit constant 150. The follow-up paper proves relative Gaussian tails and a cubic correction with sharp ranges, uniform fixed-sample mean and variance corrections, and sharper bounds for higher coverage. The new fixed-sample paper proves a zero-free MGF disk and the uniform rate $CW\log(n+2)/s_{h,n}$, including signed weights and independent batches with different laws. The November 27 papers prove a higher-coverage rate of $15W\sqrt{\ell_r}/\sqrt V$ for arbitrary overlap and a threshold-uniform $CW/\sqrt V$ for star forests. Removing the higher-coverage threshold factor on arbitrary pair graphs and removing the fixed-sample logarithm remain separate open questions. Internal mathematical audits checked the arguments and their imported estimates; the papers remain research drafts, without independent peer review or formal verification. The linked audit records describe the checks and their limits.
 
+## Incidence bridge research handoff
+
+[Incidence-preserving Poisson bridges](extensions/incidence_bridges.md) records exact multi-time and fixed-size deletion kernels, their connection to partial-population inference, and a focused research task for the remaining signed switching estimates. The overlap structure is retained at the batch-type level. The note does not promote an unproved threshold-uniform bound.
+
 ## Main results
 
 For i.i.d. batches $A_1,A_2,\ldots$ on a countable species space, with a deterministic law and $|A_k|\le B$, write
