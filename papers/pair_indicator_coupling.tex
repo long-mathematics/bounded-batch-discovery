@@ -25,7 +25,7 @@
 \setlength{\emergencystretch}{1em}
 \title{Indicator switching for Poissonized pair coverage}
 \author{Christopher D. Long}
-\date{December 2, 2026}
+\date{December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -896,6 +896,30 @@ In particular the two concrete bounds $\|B\|_\infty,\|J\|_\infty\le CW\sqrt V$
 would suffice. Splitting at a length $l>0$ gives the weaker estimate
 $J(t)\le l\sqrt V/2+3WV/l$ from the two crossing estimates above; optimizing gives
 $\|J\|_\infty/V\le\sqrt{6W/\sqrt V}$.
+
+\paragraph{Cancellation in the signed remainder.}
+Write $a_i=Y_i^-$, $d_i=D_i$, $q_i=1-p_i$ and $\mu=\E Y$. The signed crossing
+correction and the endpoint covariance combine into a quantity determined by the law of $Y$:
+\begin{align*}
+ R(t)&=B(t)+\sum_i\alpha_i\E\big[(t-a_i-q_i d_i)
+                  \ind_{\{a_i\le t<a_i+d_i\}}\big]\\
+     &=V\big(F_*(t)-F_Y(t)\big)
+       =\E[(\mu-Y)(t-Y)_+]-VF_Y(t).
+\end{align*}
+Indeed the length of $[a_i,a_i+d_i]$ below $t$, minus $d_i$ times the
+conditional probability that the anchored endpoint is at most $t$, equals
+the integrand in the first line. Displacement weighting gives the cdf
+identity even at atoms. Applying the zero-bias identity to $(t-y)_+$ gives
+the last equality since the uniform point on each positive-length interval
+has no atom. Thus the Stein bound above gives
+$\dK((Y-\mu)/\sqrt V,\Nlaw)\le 2\|R\|_\infty/V$.
+The optimal order would follow from $\|R\|_\infty\le CW\sqrt V$.
+The \href{https://github.com/long-mathematics/bounded-batch-discovery/blob/main/extensions/signed_zero_bias_remainder.md}{companion calculation}
+constructs scalar couplings of binomial conditional totals with the same marginals
+and quadratic cost below $5WV/4$, for which both $\|B\|_\infty/(W\sqrt V)$
+and $\|J\|_\infty/(W\sqrt V)$ diverge. The construction preserves the signed sum
+and changes the coordinatewise incidence structure. The bound on $R$ for
+arbitrary pair graphs remains open.
 
 \begin{prop}[A fluctuation obstruction for the direct switch]\label{p:obstruct}
 Write $M(\eta)=\sum_i h_i v_i\E[D_i\mid\widehat\eta_i=\eta]$ under the

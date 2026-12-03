@@ -2,7 +2,7 @@
 
 **Normal approximation for Poissonized higher coverage and fixed-sample discovery through overlapping batches.**
 
-Christopher D. Long — research drafts, revised December 2, 2026.
+Christopher D. Long — research drafts, revised December 2–3, 2026.
 
 [Higher coverage (PDF)](papers/higher_coverage.pdf) · [LaTeX source](papers/higher_coverage.tex)
 

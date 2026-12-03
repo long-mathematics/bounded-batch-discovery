@@ -140,7 +140,7 @@
       },
       {
         "key": "p:obstruct",
-        "line": 900
+        "line": 924
       }
     ],
     "references": [
@@ -298,33 +298,33 @@
       },
       {
         "key": "t:block",
-        "line": 929
+        "line": 953
       },
       {
         "key": "e:gap",
-        "line": 933
+        "line": 957
       }
     ],
     "bibliography_entries": [
       {
         "key": "previous",
-        "line": 939
+        "line": 963
       },
       {
         "key": "Finner",
-        "line": 943
+        "line": 967
       },
       {
         "key": "GoldsteinL1",
-        "line": 946
+        "line": 970
       },
       {
         "key": "BC",
-        "line": 949
+        "line": 973
       },
       {
         "key": "MR",
-        "line": 952
+        "line": 976
       }
     ],
     "citations": [
@@ -357,7 +357,7 @@
   "latex_log": {
     "path": "papers/pair_indicator_coupling.log",
     "completed_pdf_output": true,
-    "reported_page_count": 14,
+    "reported_page_count": 15,
     "warning_policy": "Underfull boxes and other nonfatal warnings are recorded for review; undefined references, required reruns, TeX errors, missing glyphs, and overfull boxes fail validation.",
     "counts": {
       "undefined_or_duplicate_references": 0,
@@ -378,7 +378,7 @@
   },
   "pdf": {
     "path": "papers/pair_indicator_coupling.pdf",
-    "page_count": 14,
+    "page_count": 15,
     "metadata": {
       "format": "PDF 1.7",
       "title": "",
@@ -387,8 +387,8 @@
       "keywords": "",
       "creator": "LaTeX with hyperref",
       "producer": "pdfTeX-1.40.28",
-      "creationDate": "D:20261202221740-05'00'",
-      "modDate": "D:20261202221740-05'00'",
+      "creationDate": "D:20261203125444-05'00'",
+      "modDate": "D:20261203125444-05'00'",
       "trapped": "",
       "encryption": null
     },
@@ -521,7 +521,16 @@
         "page": 14,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3571,
+        "text_character_count": 3827,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 15,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 938,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -534,18 +543,18 @@
   "files": [
     {
       "path": "papers/pair_indicator_coupling.tex",
-      "size_bytes": 52029,
-      "sha256": "45ea2171f0568fc160033433581d63259ebdd85e154d813df228bbe9cd94dcf5"
+      "size_bytes": 53466,
+      "sha256": "05856508c006576c4c1c61c79660318ae277ca835f91b00e6e020ea22f7a3653"
     },
     {
       "path": "papers/pair_indicator_coupling.pdf",
-      "size_bytes": 385905,
-      "sha256": "6f14e45efa56249e81c29a877b6644f8afb16b1eaa6ea26a88a359d04b157c62"
+      "size_bytes": 388842,
+      "sha256": "94642b3f64a6905fd17e192e644a00d92d52bf43d0141d2210abcd6e1c310cf2"
     },
     {
       "path": "papers/pair_indicator_coupling.log",
-      "size_bytes": 26367,
-      "sha256": "18e759c42e925fb2e812e495eac7100bd274608e7931d782e9a8ff03b9947f23"
+      "size_bytes": 26372,
+      "sha256": "91f690681618fdf286949852c80c3dd6ffd4a03bba389d0bb3d3020ae74b20c4"
     },
     {
       "path": "scripts/validate_manuscript.py",
@@ -593,9 +602,14 @@
       "sha256": "dd51c14352a6cb1340db2df4410bdb7e5c76a706638f862754269535952b4c61"
     },
     {
+      "path": "scripts/verify_signed_remainder.py",
+      "size_bytes": 18211,
+      "sha256": "be1efbb8f3232d17c125c8dfcf82b1230227e41bd5891cdd5fb3bce0f75d545b"
+    },
+    {
       "path": "Makefile",
-      "size_bytes": 4293,
-      "sha256": "ce48e25e5eb68eb18ae233a50422b65d4d4147cfcd5281d8b20684f1ee069d1e"
+      "size_bytes": 4476,
+      "sha256": "995f04e4254002c8ff9f75cbb1b5a2172491da7d541b16c68bccf8ad6d22ad60"
     },
     {
       "path": "requirements.txt",

@@ -1077,9 +1077,14 @@
       "sha256": "dd51c14352a6cb1340db2df4410bdb7e5c76a706638f862754269535952b4c61"
     },
     {
+      "path": "scripts/verify_signed_remainder.py",
+      "size_bytes": 18211,
+      "sha256": "be1efbb8f3232d17c125c8dfcf82b1230227e41bd5891cdd5fb3bce0f75d545b"
+    },
+    {
       "path": "Makefile",
-      "size_bytes": 4293,
-      "sha256": "ce48e25e5eb68eb18ae233a50422b65d4d4147cfcd5281d8b20684f1ee069d1e"
+      "size_bytes": 4476,
+      "sha256": "995f04e4254002c8ff9f75cbb1b5a2172491da7d541b16c68bccf8ad6d22ad60"
     },
     {
       "path": "requirements.txt",
