@@ -687,6 +687,72 @@ def verify_communities(checks):
     return records
 
 
+def verify_iid_cardinality(checks):
+    """Compare the even diagonal to exact union DP and test the history bound."""
+    models = [
+        ('heterogeneous_star', [1, 2, 3, 4], law([(0, 1), (0, 2), (0, 3), ()], [40, 3, 1, 1])),
+        ('triangle', [1, 2, 1], law([(0, 1), (1, 2), (0, 2)], [1, 7, 2])),
+        ('overlapping_triples', [3, 1, 4, 2], law([(0, 1, 2), (1, 2, 3), (3,)], [3, 5, 1])),
+        ('deterministic_and_rare', [3, 2, 5], law([(0,), (0, 1), (0, 2)], [1, 100, 1])),
+        ('uniform_singleton', [1, 1, 1, 1], law([(i,) for i in range(4)], [1] * 4)),
+    ]
+    records = []
+    for name, weights, draw in models:
+        incidence = [sum((prob for option, prob in draw if option & (1 << i)), Fraction(0))
+                     for i in range(len(weights))]
+        cardinality = max(option.bit_count() for option, prob in draw if prob)
+        count_rows = []
+        for n in (2, 3, 4, 5, 7, 12):
+            distribution = union_distribution([draw] * n)
+            observed = {mask: sum(weights[i] for i in members(mask)) for mask in distribution}
+            mean = sum(prob * observed[mask] for mask, prob in distribution.items())
+            variance = sum(prob * (observed[mask] - mean)**2 for mask, prob in distribution.items())
+            m = 2 * (n // 2)
+            diagonal = Fraction(0)
+            proxy = Fraction(0)
+            for h, p in zip(weights, incidence):
+                q = 1 - p
+                even_sum = q**(n-m) * sum(comb(m, k) * q**(2*(m-k)) * (p*q)**k
+                                           for k in range(2, m+1, 2))
+                closed = q**n * (1 + (1-2*p)**m - 2*q**m) / 2
+                assert even_sum == closed
+                checks.counts['iid_even_diagonal_closed_form_exact'] += 1
+                diagonal += h*h*even_sum
+                proxy += h*h*(n*(n-1)*p*p if p <= Fraction(1, 2) and n*p <= 2 else q**n)
+            assert 0 <= diagonal <= variance
+            # e^{-8}/6 exceeds 1/20000 (and the dense bound is larger).
+            assert 20000*diagonal >= proxy
+            checks.counts['iid_even_diagonal_uniform_lower_bound_exact'] += 1
+            checks.counts['iid_even_diagonal_vs_actual_variance_exact'] += 1
+            count_rows.append({'n': n, 'variance_exact': str(variance),
+                               'even_diagonal_exact': str(diagonal), 'proxy_exact': str(proxy)})
+        # Test functions of individual bit histories need not be monotone.
+        n = 3
+        power = 7 * cardinality
+        lhs = Fraction(0)
+        moments = [Fraction(0)] * len(weights)
+        for outcome in product(draw, repeat=n):
+            prob = Fraction(1)
+            history = [0] * len(weights)
+            for j, (option, mass) in enumerate(outcome):
+                prob *= mass
+                for i in members(option):
+                    history[i] += 1 << j
+            test_product = Fraction(1)
+            for i, bits in enumerate(history):
+                value = Fraction(1 + (bits + 2*i) % 5, 2)
+                test_product *= value
+                moments[i] += prob * value**power
+            lhs += prob * test_product
+        rhs = Fraction(1)
+        for moment in moments:
+            rhs *= moment
+        assert lhs**power <= rhs
+        checks.counts['iid_history_holder_rational_exact'] += 1
+        records.append({'model': name, 'positive_cardinality': cardinality, 'cases': count_rows})
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path,
@@ -700,11 +766,12 @@ def main():
     countable = verify_countable_truncations(checks)
     parameters = verify_analytic_parameters(checks)
     communities = verify_communities(checks)
+    iid_cardinality = verify_iid_cardinality(checks)
     script = Path(__file__).resolve()
     report = {
         'status': 'passed',
         'description': 'Deterministic supplementary checks for the fixed-sample zero-free disk, '
-                       'logarithmic-rate analytic parameters, and global-sector obstruction. '
+                       'logarithmic-rate analytic parameters, global-sector obstruction, and iid incidence-history and variance bounds. '
                        'The manuscript proofs establish the stated results. These checks are '
                        'not formal or interval-certified verification and do not prove the '
                        'optimal fixed-sample Berry--Esseen conjecture.',
@@ -741,6 +808,7 @@ def main():
         'countable_truncation_checks': countable,
         'harnack_and_michelen_sahasrabudhe_parameters': parameters,
         'two_community_coefficient_checks': communities,
+        'iid_cardinality_checks': iid_cardinality,
     }
     destination = args.output.expanduser().resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)

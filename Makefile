@@ -3,7 +3,7 @@ LATEXMK ?= latexmk
 PAPERS := papers/bounded_batch_discovery papers/optimal_berry_esseen papers/quantitative_extensions papers/fixed_sample_bounds papers/higher_coverage papers/pair_indicator_coupling
 CHECK_ENV := OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
-.PHONY: all pdf check check-finite check-revision check-optimal check-extensions check-fixed check-higher-coverage check-pair-coupling validate clean
+.PHONY: all pdf check check-finite check-revision check-optimal check-extensions check-fixed check-higher-coverage check-pair-coupling check-bridges check-signed-remainder validate clean
 
 all: validate
 
@@ -16,7 +16,7 @@ pdf:
 	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error papers/higher_coverage.tex
 	$(LATEXMK) -cd -pdf -interaction=nonstopmode -halt-on-error -file-line-error papers/pair_indicator_coupling.tex
 
-check: check-finite check-revision check-optimal check-extensions check-fixed check-higher-coverage check-pair-coupling
+check: check-finite check-revision check-optimal check-extensions check-fixed check-higher-coverage check-pair-coupling check-bridges check-signed-remainder
 
 check-finite:
 	$(CHECK_ENV) $(PYTHON) scripts/verify_finite_models.py --output reports/verification_results.json
@@ -39,6 +39,12 @@ check-higher-coverage:
 check-pair-coupling:
 	$(CHECK_ENV) $(PYTHON) scripts/verify_pair_coupling.py --output reports/pair_coupling_verification.json
 
+check-bridges:
+	$(CHECK_ENV) $(PYTHON) scripts/verify_incidence_bridges.py --output reports/incidence_bridge_verification.json
+
+check-signed-remainder:
+	$(CHECK_ENV) $(PYTHON) scripts/verify_signed_remainder.py --output reports/signed_remainder_verification.json
+
 # Depend on both steps so validation sees the current PDF and verification scripts.
 validate: pdf check
 	$(PYTHON) scripts/validate_manuscript.py --output reports/manuscript_validation.json
@@ -57,3 +63,4 @@ clean:
 	$(LATEXMK) -cd -c papers/higher_coverage.tex
 	$(LATEXMK) -cd -c papers/pair_indicator_coupling.tex
 	rm -f $(addsuffix .synctex.gz,$(PAPERS))
+

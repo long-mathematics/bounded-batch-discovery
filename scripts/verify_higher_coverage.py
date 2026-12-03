@@ -14,6 +14,7 @@ import platform
 from importlib.metadata import version
 from pathlib import Path
 from functools import cache
+from fractions import Fraction
 
 import mpmath as mp
 import numpy as np
@@ -258,6 +259,87 @@ def check_complex_pins():
             "tilted_deficit_real": probability.real, "tilted_deficit_imag": probability.imag}
 
 
+def check_deletion_columns():
+    """Enumerate the leave-one-out column comparison at unequal rational edge intensities."""
+    rates = [Fraction(1, 1000), Fraction(2, 5), Fraction(3), Fraction(21), Fraction(300)]
+    rows = []
+    for epsilon in (Fraction(1, 11), Fraction(1, 3), Fraction(1, 2)):
+        clipped = comparison = ratio = Fraction(0)
+        for bits in itertools.product((0, 1), repeat=len(rates)):
+            mass = epsilon ** sum(bits) * (1 - epsilon) ** (len(bits) - sum(bits))
+            projected = sum(bit * a for bit, a in zip(bits, rates))
+            clipped += mass * sum(min(1, a / (1 + projected)) for bit, a in zip(bits, rates) if not bit)
+            comparison += mass * sum(a / (1 + projected + a) for bit, a in zip(bits, rates) if not bit)
+            ratio += mass * projected / (1 + projected)
+        require(comparison == (1 - epsilon) * ratio / epsilon, "deletion-bit identity")
+        require(clipped <= 2 * comparison <= 2 / epsilon, "clipped column load")
+        rows.append({"deletion_probability": str(epsilon), "configurations": 2 ** len(rates),
+                     "leave_one_out_identity": "exact", "clipped_bound": "passed"})
+    return rows
+
+
+def check_private_clocks():
+    """Compare integrated private counts and tilted conditional shared-count laws."""
+    cases = [
+        ([(0, 1), (0, 2), (1, 2)], [.15, 1.3, .67], [4.2, .0, .4], [7, 2, 3], [1., .001, .75]),
+        ([(0, 1, 2), (1, 2, 3)], [.8, .06], [.11, 3., .7, .0], [1, 3, 2, 1], [.5, .25, 1., .2]),
+        ([(0, 1), (1, 2), (2, 3)], [.01, 2.5, .18], [0., 0., 0., 0.], [2, 5, 3, 1], [1., 1., 1., 1.]),
+    ]
+    results = []
+    for edges, rates, private, thresholds, weights in cases:
+        rank = len(thresholds)
+        W = max([sum(weights[i] for i in edge) for edge in edges] + weights)
+        modes = [poisson.pmf(math.floor(s), s) for s in private]
+        loads = {(e, i): sum(weights[j] * min(1., modes[j] * math.sqrt(rates[e]))
+                              for j in edge if j != i)
+                 for e, edge in enumerate(edges) for i in edge}
+        L = max([W] + [math.sqrt(sum(loads.get((e, i), 0.) ** 2 for e in range(len(edges))))
+                       for i in range(rank)])
+        z = (.7 + .5j) / (128 * L)
+        u = np.expm1(z * np.array(weights))
+        caps = [max(thresholds[i] for i in edge) for edge in edges]
+        laws = [clipped_poisson(rate, cap) for rate, cap in zip(rates, caps)]
+        all_clocks = list(zip(edges, rates)) + [((i,), rate) for i, rate in enumerate(private)]
+        direct = sum(mass * np.exp(z * sum(w for w, n, r in zip(weights, counts, thresholds) if n >= r))
+                     for counts, mass in threshold_law(all_clocks, thresholds).items())
+        # Marginalize the tilted law with each target omitted. The last bin of
+        # each clock contains its entire tail, which has identical responses.
+        marginal = [{} for _ in thresholds]
+        reduced = 0j
+        incident = [[e for e, edge in enumerate(edges) if i in edge] for i in range(rank)]
+        for counts in itertools.product(*(range(cap + 1) for cap in caps)):
+            mass = math.prod(law[k] for law, k in zip(laws, counts))
+            shared = [sum(counts[e] for e in inc) for inc in incident]
+            q = poisson.sf(np.array(thresholds) - shared - 1, private)
+            factors = 1 + u * q
+            reduced += mass * np.prod(factors)
+            for i, inc in enumerate(incident):
+                tilted = mass * np.prod(np.delete(factors, i))
+                prefix = tuple(counts[e] for e in inc)
+                for length in range(len(inc) + 1):
+                    key = prefix[:length]
+                    marginal[i][key] = marginal[i].get(key, 0j) + tilted
+
+        error = float(abs(direct - reduced))
+        require(error < 2e-12, "integrating all private singleton clocks")
+        max_excess, tested = 0., 0
+        for i, inc in enumerate(incident):
+            for key, mass in marginal[i].items():
+                if len(key) == len(inc):
+                    continue
+                edge = inc[len(key)]
+                density = [marginal[i][key + (k,)] / (mass * pk) for k, pk in enumerate(laws[edge])]
+                excess = sum(pk * abs(value - 1) ** 2 for pk, value in zip(laws[edge], density))
+                budget = 64 * abs(z) ** 2 * loads[edge, i] ** 2
+                require(excess <= budget + 1e-14, "private-clock conditional second-moment bound")
+                max_excess = max(max_excess, float(excess))
+                tested += 1
+        results.append({"shared_types": edges, "shared_means": rates, "private_means": private,
+                        "thresholds": thresholds, "weights": weights, "tested_prefixes": tested,
+                        "complex_mgf_residual": error, "largest_conditional_density_variance": max_excess})
+    return results
+
+
 def check_projected_mass():
     # Lower bound from the single clean atom, with an upper bound on the variance
     # of Y. O(r) scalar operations even though the star has r^4 leaves.
@@ -288,6 +370,7 @@ def main():
                               [2, 2], [.75, .5]),
                   check_stein([((0, 1, 2), .06), ((0, 1), .05), ((0, 2), .04),
                                ((0,), .85)], [3, 2, 1], [1, .5, .25])],
+              "private_clocks": check_private_clocks(), "deletion_columns": check_deletion_columns(),
               "complex_pins": check_complex_pins(), "star": check_stars(),
               "projected_mass": check_projected_mass()}
     report["status"] = "passed"

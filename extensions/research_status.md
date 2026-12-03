@@ -1,6 +1,6 @@
 # Research status and remaining questions
 
-**Updated November 27, 2026.**
+**Updated December 3, 2026.**
 
 The uniform Poissonized first-discovery Berry–Esseen target is proved in the
 optimal-rate manuscript. The quantitative-extensions manuscript adds relative
@@ -10,14 +10,15 @@ MGF disk and the rate $CW\log(n+2)/s_{h,n}$, with a signed-weight extension.
 The optimal fixed-sample rate is proved in the regime
 $s_{h,n}^2\ge\eta nW^2$ with a constant depending on $\eta>0$.
 For Poissonized higher coverage the rate $15W\sqrt{\ell_r}/\sqrt V$ holds
-under arbitrary overlap. On star forests the rate is $CW/\sqrt V$ uniformly in all
-integer thresholds. Arbitrary pair graphs and fixed-sample logarithm removal remain open.
+under arbitrary overlap. The December revision proves the threshold-uniform optimal order on pair graphs of bounded tree-depth and under a separate shared-intensity condition. It gives a threshold-uniform CLT on **every** pair graph under $V/W^2\to\infty$, with error $C\sqrt{\log(2+L)/L}$ with $L=\log(e+V/W^2)$. On bounded-treewidth graphs the rate is within a logarithmic factor of the optimal order. For iid nonnegative fixed samples with batch cardinality at most $B$, S replaces $\log(n+2)$ by $\log(B+2)$. The full arbitrary-pair higher-coverage rate and the cardinality-independent fixed-sample rate remain open. [Proofs, scope and continuation tasks](../audit/incidence_normal_approximation_2026-12-02.md)
 
 Here, **proved** means that a proof is supplied in the cited research draft.
 The internal proof audits and deterministic calculations do not constitute
 independent peer review or formal verification. **Open here** describes the
 scope of these manuscripts; it does not assert the absence of results for
 special cases elsewhere in the literature.
+
+The [December 3 signed-remainder note](signed_zero_bias_remainder.md) records the exact combined zero-bias CDF discrepancy, a scalar-coupling obstruction to deriving separated bounds from the quadratic budget alone, and a logarithmic remainder bound conditional on B1's moment theorem. The counterexample does not use the incidence-preserving switch. The arbitrary-pair optimal higher-coverage rate remains open.
 
 ## Manuscripts and notation
 
@@ -28,10 +29,10 @@ special cases elsewhere in the literature.
 | **Q** | [Further quantitative bounds for bounded-batch discovery](../papers/quantitative_extensions.tex) · [PDF](../papers/quantitative_extensions.pdf) | Relative tails and their sharp windows; uniform fixed-sample mean and variance corrections; improved threshold envelopes. |
 | **S** | [Fixed-sample zero-free bounds for bounded-batch discovery](../papers/fixed_sample_bounds.tex) · [PDF](../papers/fixed_sample_bounds.pdf) | Fixed-sample zero-free disk, rate with a logarithmic factor, Hoeffding-kernel operator bounds, and a sector counterexample. |
 | **H** | [An optimal variance rate for Poissonized higher coverage](../papers/higher_coverage.tex) · [PDF](../papers/higher_coverage.pdf) | Aggregate Stein-mass bound, capacity polynomial and sharp power for the all-orders cumulant scale. |
-| **P** | [Indicator switching for Poissonized pair coverage](../papers/pair_indicator_coupling.tex) · [PDF](../papers/pair_indicator_coupling.pdf) | Quadratic displacement and cubic cumulants on arbitrary pair graphs, threshold-uniform Kolmogorov bound on star forests. |
+| **P** | [Indicator switching for Poissonized pair coverage](../papers/pair_indicator_coupling.tex) · [PDF](../papers/pair_indicator_coupling.pdf) | Quadratic displacement and cubic cumulants on arbitrary pair graphs, CLT on every pair graph via signed moment expansions, and threshold-uniform Kolmogorov bounds via recursive separators. |
 
 The original foundation draft is dated November 12, 2026, with its repository
-revision dated November 26. O, Q, and S are dated November 26, 2026. H and P are dated November 27. Historical source bundles and audit records retain their own dates.
+revision dated November 26. O, Q, and S are dated November 26, 2026. H and P were first dated November 27. S, H and P were revised December 2. Historical source bundles and audit records retain their own dates.
 
 Let $D_n$ be the number of species discovered after $n$ independent batches,
 and let $X(t)=D_{N(t)}$, where $N$ is an independent rate-one Poisson process.
@@ -58,15 +59,16 @@ overlap is arbitrary.
 | Fixed-law, fixed-sample CLT | **Proved in F.** | Bounded batches and diverging actual fixed-sample variance; this is not a uniform changing-law Berry–Esseen theorem. |
 | Uniform fixed-sample mean and corrected variance | **Proved in Q.** | Absolute errors $O(W)$ and $O(W^2)$ for every law and $n$; these error orders are sharp. |
 | Fixed-sample zero-free MGF and rate $CW\log(n+2)/s_{h,n}$ | **Proved in S.** | Arbitrary overlap, independent nonidentical laws, countable species; signed weights with per-batch absolute total at most $W$. |
-| Fixed-sample rate $CW/s_{h,n}$ under arbitrary overlap | **Open in full generality.** | Proved in S when $s_{h,n}^2\ge\eta nW^2$, with constant $C_\eta$. Removing the logarithm uniformly as the variance ratio decreases remains unresolved. |
+| Fixed-sample rate $CW/s_{h,n}$ under arbitrary overlap | **Open in full generality.** | Proved in S when $s_{h,n}^2\ge\eta nW^2$, with constant $C_\eta$. S also proves $CW/s$ for iid nonnegative pair batches at all positive variances and a $\log(B+2)$ factor at general cardinality. |
 | Fixed-sample Hoeffding-kernel flattening bounds | **Proved in S.** | Iid nonnegative weights; bounds are summable across orders with any fixed polynomial weight. Mixed-contraction control remains open. |
 | Universal full zero-free PGF sector | **False, already for $B=2$.** | Two-community construction in S; the untilted variance tends to zero, so this does not disprove the optimal rate. |
 | Higher-coverage bracket, CLT, and concentration bounds | **Improved in Q.** | The threshold parameter decreases from order $r$ to order $\sqrt r$. |
 | Higher-coverage rate $15W\sqrt{\ell_r}/\sqrt{V_r}$ | **Proved in H.** | Arbitrary overlap, bounded total nonnegative batch weight, and thresholds bounded by $r$. |
-| Higher-coverage rate $CW/\sqrt{V_r}$, uniform in thresholds | **Proved in P for star forests.** | Open for unrestricted pair graphs. The aggregate switch cost and the third cumulant have threshold-uniform bounds on every pair graph. |
+| Higher-coverage CLT on arbitrary pair graphs | **Proved in P.** | $V_r/W^2\to\infty$ suffices uniformly in the thresholds and the degrees. |
+| Higher-coverage rate $CW/\sqrt{V_r}$, uniform in thresholds | **Proved under separator or intensity hypotheses in P and H.** | Open for unrestricted pair graphs. The aggregate switch cost and the third cumulant have threshold-uniform bounds on every pair graph. |
 | Signed weights and exact-frequency CLTs under variance divergence alone | **Open here.** | S supplies a fixed-sample signed-weight rate with a logarithmic factor. It does not settle the variance-only criterion or exact-frequency counts. |
 | Unrestricted span-one local limits | **False in general.** | Disjoint pairs give even-valued counts. A suitable arithmetic version remains open here. |
-| Joint occupancy-spectrum and functional CLTs | **Open here.** | Scalar limits, temporal covariances, and increment bounds are inputs, not joint or process convergence. |
+| Joint occupancy-spectrum and functional CLTs | **Finite-dimensional pair-score limits and fixed-projection bridges proved.** | P permits growing species sets at a fixed number of thresholds and times under marginal variance divergence and correlation convergence. The bridge note gives functional limits for high-multiplicity terminal records on fixed species projections. |
 | Finite second moment alone for unbounded batches | **Insufficient.** | F constructs a fixed-law non-Gaussian subsequential limit despite variance divergence. Additional Lindeberg or weight control is supplied for positive results. |
 
 ## 1. What the optimal first-discovery result establishes
@@ -255,7 +257,7 @@ sector. This yields $\log(n+2)$, independently of cardinality, lattice
 mesh, or the smallest weight. Signed weights follow by translation of
 $D/W\in[-n,n]$ into $[0,2n]$.
 
-### The remaining optimal-rate argument
+### Iid cardinality bounds and the remaining optimal-rate argument
 
 The target is a uniform bound of order $CW/s_{h,n}$ for
 $(D_{h,n}-b_{h,n})/s_{h,n}$, with no logarithm. S, Proposition 7.1,
@@ -273,6 +275,8 @@ The estimate has not been proved for the full class. Bounded differences
 does prove it when $s_{h,n}^2\ge\eta nW^2$; S, Corollary 7.2, gives
 $C_\eta W/s_{h,n}$ in that regime. Its dependence on $\eta$ cannot be
 discarded.
+
+S, Section 8, proves the local MGF bound with $A=CB$ for iid nonnegative batches with at most $B$ positive-weight species. Conditioning on zero or one initial draws leaves an even number of iid draws. Keeping the diagonal contribution at even Hoeffding orders then controls both rare repeats and common absences. The incidence-history entropy comparison controls both signs of their sum. The resulting rate $CW\log(B+2)/s$ gives the conjectured order for pairs. The section also gives a weighted variance criterion for batches of unbounded cardinality. [Detailed audit](../audit/fixed_sample_incidence_2026-12-02.md)
 
 For iid nonnegative weights, write $p_i=\Pr(i\in A)$,
 $q_i=1-p_i$, and $\xi_i(A)=1_{\{i\in A\}}-p_i$. S, Proposition 5.1,
@@ -389,7 +393,7 @@ $\sum_i h_i v_i\mathbb E D_i=V_r$ and $\sum_i h_i v_i\mathbb E D_i^2\le3WV_r$,
 improving to $2WV_r$ on triangle-free graphs. It also proves
 $|\kappa_3(Y_r)|\le4WV_r$. P removes the threshold factor on star forests and
 gives $C\max(W,H)/\sqrt{V_r}$ when deleting weight at most $H$ per component
-leaves independent indicators in each component.
+leaves independent indicators in each component. Recursive deletion now gives a bound in terms of the total weight removed along a single branch. H integrates singleton clocks before revealing shared counts and obtains a separate threshold-uniform intensity criterion. [December research note](../audit/incidence_normal_approximation_2026-12-02.md)
 
 ### Why the first-discovery proof does not settle higher coverage
 
@@ -456,8 +460,7 @@ weight, the zero-free activity estimates can still be bounded using
 $|h_i|$; the missing step is variance-linear control in terms of the
 possibly much smaller variance of the signed sum. In particular,
 $K_r-K_{r+1}$ counts species of frequency exactly $r$, but separate CLTs
-for $K_r$ and $K_{r+1}$ do not prove a CLT for their difference. A signed
-fluctuation theorem or a joint theorem with cancellation control is needed.
+for $K_r$ and $K_{r+1}$ do not prove a CLT for their difference. P supplies such a signed theorem for pair batches when the sum of individual species variances is at most a fixed multiple of the actual score variance. Cancellation outside that regime remains open.
 
 **Local limits.** A distribution supported on even integers cannot satisfy
 a span-one local Gaussian approximation at odd integers. Disjoint pairs
@@ -469,13 +472,13 @@ in Q do not supply that analysis. [Hwang–Janson][HJ] give local-limit
 results for the singleton occupancy benchmark, not for arbitrary
 overlapping batches.
 
-**Joint occupancy spectra.** A vector CLT requires control of every
+**Joint occupancy spectra.** P now proves finite-dimensional limits for pair threshold scores with converging correlations, including a singular limit. For individual signed exact-frequency scores it supplies a variance-comparability criterion. For more general batch types a vector CLT requires control of every
 Cramér–Wold linear combination, including signed combinations with small
 residual variance. Positive scalar results alone do not provide that
 control. Mixed cumulants or a suitable multivariate coupling must be
 established with the correct covariance normalization.
 
-**Functional limits.** F supplies temporal covariance formulas and bounds
+**Functional limits.** Conditional on deterministic terminal incidence, the bridge note proves joint clock-time and permutation-prefix limits on fixed species projections. For the unconditional aggregate, F supplies temporal covariance formulas and bounds
 such as $\operatorname{Var}(X(t)-X(s))\le B[m(t)-m(s)]$. A process limit
 still requires finite-dimensional Gaussianity under the chosen rescaling
 and a tightness argument in a stated function space. Covariance
@@ -500,7 +503,13 @@ questions from the proved deterministic-law results.
    $J(t)$ satisfy $d_K\le 2(\|B\|_\infty+\|J\|_\infty)/V_r$ and
    $\int J\le3WV_r$. Bounds of order $W\sqrt{V_r}$ on both suprema
    would suffice. P exhibits star forests where absolute conditional-mass
-   control loses a power of the threshold.
+   control loses a power of the threshold. The less demanding combined
+   target is $\|R\|_\infty\le CW\sqrt{V_r}$, where
+   $R(t)=\mathbb E[(\mathbb EY_r-Y_r)(t-Y_r)_+]-V_rF_{Y_r}(t)$.
+   The [signed-remainder note](signed_zero_bias_remainder.md) retains
+   cancellation between endpoint bias and the signed crossing correction.
+   B1's moment theorem already gives a weaker logarithmic bound for these
+   signed remainders; their optimal scale is the unresolved question.
 3. **Signed variance and mixed cumulants.** Control cancellation before
    claiming exact-frequency, joint-spectrum, or time-indexed Gaussian
    limits.
@@ -529,3 +538,4 @@ the manuscripts remain the source of the mathematical claims.
 
 [DJS]: https://arxiv.org/abs/2102.01459
 [HJ]: https://arxiv.org/abs/math/0604397
+

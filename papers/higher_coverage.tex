@@ -25,7 +25,7 @@
 \setlength{\emergencystretch}{1em}
 \title{An optimal variance rate for Poissonized higher coverage}
 \author{Christopher D. Long}
-\date{November 27, 2026}
+\date{November 27, 2026, revised December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,6 +37,11 @@ The proof estimates the variance of the Poisson Stein mass by revealing whole
 clocks and grouping their contributions by species. A separate capacity-polynomial argument gives
 a zero-free disk of radius $1/(64W\sqrt r)$. A pair-batch star proves that
 the exponent $1/2$ in the resulting all-orders cumulant scale cannot be decreased.
+Two threshold-uniform estimates cover graphs with sufficiently strong private clocks
+and graphs with bounded neighborhood independence and comparable pair intensities.
+The latter includes cliques with no singleton clocks.
+Random deletion gives a CLT on all pair graphs with comparable marginal
+indicator variances whenever $V/W^2$ diverges.
 The star itself satisfies a threshold-uniform Berry--Esseen bound. Whether
 that bound holds for general overlap remains open.
 \end{abstract}
@@ -337,6 +342,378 @@ Here that number can be arbitrarily large at threshold two. The pinning argument
 uses the Poisson lower tail when the incident mean is large, and the second
 moment of the normalized conditional density when it is small.
 
+\section{Private singleton clocks and shared-clock intensities}\label{sec:private}
+
+Here each $r_i$ can be any positive integer. A private singleton clock smooths
+a vertex's response to changes in a shared count. The amount of smoothing
+needed at $j$ enters the estimate for each of its neighbors $i$.
+Let $s_j=a_{\{j\}}$ (zero if absent), and put
+$b_j=\max_{k\ge0}\Prb(\Poi(s_j)=k)$, including $b_j=1$ at $s_j=0$.
+Write $\mathcal C$ for the positive-mean shared types, of size at least two. Define
+\begin{align}
+ d_{Ci}&=\sum_{j\in C\setminus\{i\}}h_j\min(1,b_j\sqrt{a_C}),&
+ L&=\max\left(W,\sup_i\sqrt{\sum_{C\in\mathcal C:i\in C}d_{Ci}^2}\right).
+ \label{eq:private-load}
+\end{align}
+\begin{theorem}\label{thm:private}
+Suppose $0<L<\infty$. For arbitrary finite batch cardinalities, $\E e^{zY}$ is zero-free for
+$|z|<1/(128L)$. For batches of cardinality at most $D$, with $V>0$,
+\[
+ \dK((Y-\E Y)/\sqrt V,\Nlaw)\le\min(1,CL\log(D+2)/\sqrt V)
+\]
+for a numerical $C$. In particular arbitrary pair graphs with
+$\sup_i\sum_{j\sim i} h_j^2\min(1,a_{ij} b_j^2)\le K^2 W^2$ have the
+threshold-uniform rate $C\max(1,K)W/\sqrt V$.
+\end{theorem}
+
+For example, let a clique on $m$ unit-weight vertices have pair means $a$
+and singleton means $(m-1)a$. The elementary Poisson mode estimate
+$b_j\le C/\sqrt{1+s_j}$ (by Stirling's bound at $\lfloor s_j\rfloor$)
+gives $L=O(W)$ uniformly in $m,a$ and all thresholds. With $a=1$ and thresholds
+$2(m-1)$, the marginal variances stay bounded below, so $V\ge c m$.
+Both the dependency degrees and the thresholds grow in this example.
+Conversely a unit-rate star with no singleton clocks gives $L$ of order the
+square root of its degree. The separate star argument is stronger there.
+
+\begin{proof}
+First use finitely many factors and clocks. Integrating out all singleton
+counts gives the partition function
+\[
+ Z=\E\prod_j(1+u_j q_j(H_j)),\qquad
+ u_j=e^{zh_j}-1,\quad q_j(x)=\Prb(\Poi(s_j)+x\ge r_j),
+\]
+where $H_j$ sums the shared counts touching $j$. The private clocks are
+independent conditional on these shared counts. All integer translates
+of $q_j$ take values in $[0,1]$ and satisfy
+$|q_j(x+k)-q_j(x+l)|\le\min(1,b_j|k-l|)$.
+
+Fix $x=|z|<1/(128L)$. Allow every subset $S$ of active factors, a separate
+integer shift at every vertex, and arbitrary pinned shared counts. We prove
+two statements by induction on $|S|$. The partition function is nonzero.
+For each target $i\notin S$, integration in the normalized complex measure
+of the active factors satisfies
+$|\E_S g|\le2\|g\|_\infty$ for any bounded function of the free shared
+counts incident to $i$. Both hold for $S=\varnothing$. Adding one factor
+$j$ multiplies the smaller partition function by $1+u_j\E_{S\setminus\{j\}}q_j$.
+Its modulus is at least $1-2|u_j|>0$, since $|u_j|\le2xh_j$.
+
+For the second assertion reveal the free counts incident to the absent target
+$i$ in succession. Given earlier pins, let $Z(k)$ be the active partition
+function when the next count, of type $C$, is pinned at $k$. Compare $Z(k)$
+and $Z(l)$ by changing the shift separately for each $j\in S\cap C$.
+With $j$ removed, both shifts use the same normalized measure. The ratio
+on reinserting $j$ differs from one by at most
+\[
+ \frac{2|u_j|\min(1,b_j|k-l|)}{1-2|u_j|}
+ \le 5xh_j\min(1,b_j|k-l|).
+\]
+The lower-order integration bound applies also to the difference of the two
+local functions. Multiplying the ratios and using $5xW<5/128$ yields
+\begin{equation}\label{eq:private-ratio}
+ |Z(k)/Z(l)-1|\le 6x\sum_{j\in C\setminus\{i\}} h_j\min(1,b_j|k-l|).
+\end{equation}
+In particular $R(k)=Z(k)/Z(0)$ satisfies $|R(k)-1|\le6xW<1/16$.
+
+Let $K,K'$ be independent $\Poi(a_C)$ variables. The conditional density
+for this reveal relative to the original Poisson law is $R(K)/\E R(K)$.
+From $\E|R-\E R|^2=\tfrac12\E|R(K)-R(K')|^2$, Minkowski's inequality
+and $\E|K-K'|^2=2a_C$ give
+\[
+ \E\left|\frac{R(K)}{\E R(K)}\right|^2
+ \le 1+ 64x^2d_{Ci}^2 .
+\]
+Indeed the relative factor from $|R(K')|/|\E R(K)|$ is at most $17/15$ and
+$\|\min(1,b_j|K-K'|)\|_2\le\sqrt2\min(1,b_j\sqrt{a_C})$.
+Successive densities multiply to the marginal density on these incident
+counts. Iterating the squared bounds under the original product measure
+gives squared norm at most $\exp(64x^2L^2)<4$. Cauchy--Schwarz proves
+the test-function assertion, completing the induction.
+
+For the real-axis estimate let $v_j=\Var(\ind_{\{N_j\ge r_j\}})$.
+More generally, choose positive fractions $c_j\le1$ with
+$\sum_{j\in C} c_j\le1$ on each positive-rate batch, singletons included.
+Put $P=\sum_j h_j^2v_j/c_j$ and $U=\sup_j h_j/c_j$, ignoring zero weights.
+Product-space generalized H\"older applied to the original independent clocks
+gives, for $M=Y-\E Y$,
+\[
+ \log\E e^{\theta M}\le
+ \sum_j c_j \log\E e^{\theta h_j(I_j-\E I_j)/c_j}
+ \le \tfrac12 e^{|\theta|U} P\theta^2 ,
+ \qquad I_j=\ind_{\{N_j\ge r_j\}} .
+\]
+The last inequality follows by the centered exponential Taylor bound and
+$\log(1+y)\le y$. With $D$ fixed take $c_j=\max(1/D,h_j/W)/2$. Then
+$U\le2W$ and $P\le2D V$ by positive association. Scale $M$ by $L$. Its MGF is zero-free on the fixed disk of radius $1/128$,
+and its centered real log MGF is bounded by $2D\Var(M/L)\theta^2$ for
+$|\theta|\le1/128$. The harmonic transfer lemma in \cite{Fsample}
+applies with proxy factor $2D$ and gives the logarithmic dependence on $D$.
+This step uses approximate angular monotonicity of the harmonic log potential.
+Direct Taylor coefficient estimates would give a factor $D$.
+
+For countably many species and finite total mean, exhaust the species and
+shared clock labels separately, keeping the original private means at every
+retained vertex. A shared label meeting one retained vertex can still be
+revealed as a shared count. This truncation only reduces the loads in
+\eqref{eq:private-load}. The scores converge almost surely and are dominated
+by $W$ times the total Poisson count. This gives convergence in $L^2$ and
+locally uniform convergence of the MGFs. Hurwitz's theorem preserves the
+disk since the limiting MGF is one at zero. The same bounds pass to the
+limit for positive limiting variance.
+\end{proof}
+
+The fractional estimate also applies with unbounded batch cardinalities.
+If some admissible fractions give $U\le cW$, $P\le cV$ and $L\le cW$,
+the same transfer lemma gives $C_c W/\sqrt V$.
+The weighted zero-free disk itself requires no fractions. Barvinok's
+product-space theorem \cite{Bar} uses the maximum number of coordinates in
+a local function, and the biased Boolean theorem \cite{BarBias} incorporates
+a common field. Splitting Poisson clocks into rare Bernoulli trials can
+account for small intensities. The estimate here also uses the other
+vertices' private Poisson point masses after conditioning, which can tend to
+zero even for dense shared clocks of unit mean.
+
+\subsection{Shared clocks on graphs with dense neighborhoods}
+
+\begin{theorem}[Graphs with bounded neighborhood independence]\label{thm:neighborhood}
+Suppose every vertex neighborhood has independence number at most $q\ge1$.
+Within each nonsingleton component, suppose all positive pair means
+belong to $[\lambda,\kappa\lambda]$, where $\lambda>0$ may depend on the
+component and $\kappa\ge1$ is common. Singleton means, thresholds and
+nonnegative weights are arbitrary subject to the batch weight bound
+$W>0$. Set $H=(q+\sqrt{\kappa q})W$. The MGF of $Y$ has no zero for
+$|z|<c/H$, and for $V>0$,
+\[
+ \dK((Y-\E Y)/\sqrt V,\Nlaw)\le\min\{1,CH/\sqrt V\}
+\]
+with absolute constants $c,C$. In particular $q=1$ covers disjoint
+cliques, and $q=2$ covers all claw-free graphs. No private clocks are
+required.
+\end{theorem}
+\begin{proof}
+Work first in one finite component, retaining all singleton and pair
+clocks as independent coordinates. For an active vertex set $S$ weight
+a configuration by $\prod_{j\in S}(1+u_j\ind_{\{N_j\ge r_j\}})$,
+where $u_j=e^{zh_j}-1$. Allow arbitrary integer shifts of the thresholds
+and arbitrary pins of clock counts except on edges with both endpoints in
+$S$. Put $\eta=|z|W$, so $|u_j|\le2\eta$ for $\eta\le1/4$. Write
+$Z_S$ for the partition function and $\E_S$ for normalized complex
+expectation. For a fixed large absolute $K$ we prove by induction on
+$|S|$ that
+\begin{enumerate}
+\item $Z_S\ne0$, and for $i\notin S$ the marginal density on its free
+incident clocks, relative to their original product law, has $L^2$ norm
+at most two;
+\item if in addition every edge from $i\notin S$ to $S$ is free, then
+$\sup_t|\E_S\ind_{\{N_i=t\}}|\le K/\sqrt{1+\lambda d}$, with
+$d=|S\cap N(i)|$ and $N(i)$ the neighbors of $i$.
+\end{enumerate}
+The base $S=\varnothing$ holds for $K\ge1$. Inserting $j\in S$ multiplies
+the partition function on $S\setminus\{j\}$ by a factor of modulus at
+least $1-2|u_j|$, using assertion 1 there, so nonvanishing holds under
+every allowed pin.
+
+Reveal the free edges from a target $i\notin S$ to $T=S\cap N(i)$.
+Its other incident clocks touch no active factor. Given earlier pins,
+let $Z(k)$ be the partition function with the next edge $ij$ pinned at
+$k$. Remove $j$ to compare $Z(k)$ with $Z(l)$. Both values use the same
+smaller measure. All edges from $j$ to $S\setminus\{j\}$ remain free
+because they were internal to $S$. With $m_j$ the degree of $j$ in
+the graph induced by $T$, there are at least $m_j$ such edges. The
+threshold tests differ, up to sign, by the indicator of $|k-l|$
+consecutive integer levels. Its expectation in modulus is at most two
+by assertion 1 on the smaller set, and at most
+$K|k-l|/\sqrt{1+\lambda m_j}$ by assertion 2 there. Dividing by
+the factor for $l$ gives
+\begin{equation}\label{eq:neighbor-ratio}
+ |Z(k)/Z(l)-1|
+ \le C_0\eta\min\{1,K|k-l|/\sqrt{1+\lambda m_j}\}.
+\end{equation}
+This bound permits the other edges incident to $i$ to be pinned.
+
+If $\eta$ is small enough, $R(k)=Z(k)/Z(0)$ lies within $1/4$ of one.
+Let $P,P'$ be independent Poisson variables of mean $a_{ij}$. The
+conditional density of this reveal is $R(P)/\E R(P)$ and its squared
+norm is $1+\E|R(P)-R(P')|^2/(2|\E R(P)|^2)$. Using
+\eqref{eq:neighbor-ratio} and $\E(P-P')^2=2a_{ij}$, the excess over
+one is at most
+\[
+ C_1\eta^2\min\{1,K^2a_{ij}/(1+\lambda m_j)\}
+ \le 2 C_1 K^2\kappa\eta^2/(1+m_j).
+\]
+The last bound uses $a_{ij}\le\kappa\lambda$ for $m_j\ge1$ and the
+cap one for $m_j=0$. In a random ordering of $T$ the vertices preceding
+all their neighbors form an independent set, with expected size
+$\sum_{j\in T}(1+m_j)^{-1}$. Hence this sum is at most $q$.
+Iterated conditional integration under the product law now bounds the
+squared marginal norm by $\exp(2C_1K^2\kappa q\eta^2)$. This proves
+assertion 1 when $K\sqrt{\kappa q}\,\eta$ is sufficiently small.
+
+For assertion 2 all $i$--$T$ edges are free. Other $i$-incident counts
+are fixed or independent of the active weight and of those edges, so
+they can be absorbed into a shift of $t$ and averaged last. If
+$d\le4q$, the joint marginal density has supremum norm at most
+$(1+C_2\eta)^d$: each successive normalized density is within $C_2\eta$
+of one by the uniform ratio estimate. For $q\eta$ sufficiently small
+this norm is at most two. Under the original law the total is Poisson
+of mean $\mu=\sum_{j\in T}a_{ij}\ge\lambda d$; its largest atom is at
+most $C/\sqrt{1+\mu}$, also valid at $d=0$.
+
+Suppose $d>4q$. At least $d/2$ vertices of $T$ satisfy
+$1+m_j\ge d/(2q)$ by the preceding reciprocal-degree sum. Call these
+vertices good; they have $m_j\ge d/(4q)$. Pin the $i$-edges to all other
+vertices of $T$ at arbitrary counts. Let $\mu$ be the sum of the
+means on the good edges, so $\lambda d/2\le\mu\le\kappa\lambda d$.
+Let $F(\boldsymbol k)$ be the partition function with the good edges
+also pinned at $\boldsymbol k$, divided by its expectation over their
+original product law. Assertion 1, already proved at size $|S|$ with
+the other edges pinned, bounds the $L^2$ norm of $F$ by two.
+
+Let $\boldsymbol k_n$ count the first $n$ marks in an iid list on the
+good edges with probabilities $a_{ij}/\mu$. Take $P\sim\Poi(\mu)$
+independently of the list. Then $\boldsymbol k_P$ has the original
+product law, and $\boldsymbol k_n$ has its law conditional on total $n$.
+For consecutive vectors \eqref{eq:neighbor-ratio} gives a ratio bound in
+both directions. Therefore
+\[
+ |F(\boldsymbol k_n)|\le |F(\boldsymbol k_P)|e^{\gamma|P-n|},
+ \qquad \gamma=C_0K\eta/\sqrt{1+\lambda d/(4q)}.
+\]
+For any integer $n\ge0$ the conditional complex mass of its level
+has modulus at most
+\[
+ p_n(\mu)\E |F(\boldsymbol k_n)|
+ \le 2p_n(\mu)e^{\gamma|n-\mu|}
+          (\E e^{2\gamma|P-\mu|})^{1/2}.
+\]
+Cauchy--Schwarz uses the original mark list and $P$ here. Both
+$\gamma\le1/4$ and $\mu\gamma^2\le1$ hold if
+$K\sqrt{\kappa q}\,\eta$ is sufficiently small. Summing the two
+centered Poisson MGFs bounds the last expectation by an absolute
+constant. For either sign of $v=\pm\gamma$,
+\[
+ p_n(\mu)e^{v(n-\mu)}
+ =e^{\mu(e^v-1-v)}p_n(\mu e^v)\le C/\sqrt{1+\mu}
+\]
+by the Poisson mode bound. This controls the desired level for every
+pinning of the other $i$-edges. To integrate those pins, their normalized
+complex marginal has $L^1$ norm at most two by assertion 1 and conditional
+expectation under the product law. Since $\mu\ge\lambda d/2$, the result
+is bounded by an absolute constant times $(1+\lambda d)^{-1/2}$.
+Choose $K$ larger than that constant and the small-$d$ constant, and then
+choose the absolute disk constant to meet the restrictions. The induction
+is complete.
+
+Independent components have multiplying MGFs; an isolated vertex is a
+single factor of modulus at least $1-|u_j|$. The real-axis variance estimate for $D=2$ in the
+proof of Theorem~\ref{thm:private}, applied after scaling by $H\ge W$,
+and the harmonic transfer lemma of \cite{Fsample} give the Kolmogorov bound. Under finite total mean, a component with
+a positive lower bound on its pair means has finitely many edges.
+Exhaust by entire components; domination by $W$ times the total Poisson
+count gives the same locally uniform MGF and $L^2$ limit as before.
+\end{proof}
+
+\paragraph{Why arbitrary rates on cliques are the full problem.}
+A universal pair-graph Kolmogorov bound follows from the same bound on
+finite complete graphs with arbitrary positive pair means and no singleton
+clocks, up to a factor of two in the constant. For a finite original graph
+encode every singleton at $i$ by an edge to one common vertex of weight
+zero. Give each missing pair an independent clock of mean $\epsilon$.
+The enlarged batch bound is at most $2W$, including edges joining two
+previously nonadjacent vertices. The two scores agree unless a filler
+clock rings, an event of probability at most $\epsilon$ times the number
+of missing pairs. At fixed graph size the scores are bounded, so their
+means and variances converge. Compare to Gaussians on the original score
+scale and let $\epsilon\downarrow0$, then exhaust a countable model.
+
+In particular a disk $|z|<c/W$ uniform over complete graphs with arbitrary
+rates is impossible. At fixed size the same filling argument gives locally
+uniform MGF convergence. Hurwitz would give that disk with $2W$ in place
+of $W$ on every star. This contradicts Theorem~\ref{thm:star} and its
+zero-free consequence below. The conclusion concerns the analytic disk.
+The complete-graph normal approximation with unrestricted means is still
+equivalent to the distributional conjecture.
+
+\subsection{Creating private clocks by deleting vertices}
+
+On an arbitrary pair graph let $v_i=\Var(\ind_{\{N_i\ge r_i\}})$,
+$m_i=h_i^2v_i$, $m=\sum_i m_i$, and
+\[
+ R=\frac{(\sup_i v_i)\sum_i h_i^2}{m},\qquad
+ \eta=\frac{W\sqrt R}{\sqrt V}.
+\]
+Omit species of zero weight or variance in defining $R$. Assume $R<\infty$.
+
+\begin{cor}\label{cor:prune}
+For $0<\eta\le1$ the Kolmogorov distance of the standardized count to
+$\Nlaw$ is at most $C[\eta\log(e/\eta)]^{1/3}$. In particular if the
+marginal indicator variances are comparable by a fixed factor and
+$V/W^2\to\infty$, the CLT holds uniformly in graph, rates and
+thresholds. No singleton clocks in the original graph are required.
+\end{cor}
+\begin{proof}
+First take a finite graph. Delete vertices independently with probability
+$\epsilon\in(0,1/2]$, using coins independent of the observations.
+Choose a fixed retained vertex $j$. Conditional on its retention,
+the deletion bits $D_i$ at its neighbors are still independent. Write
+$a_i=a_{ij}$ and $T=\sum_i D_i a_i$. The deleted edges supply singleton
+intensity $T$ to $j$ upon projection. Since $\min(1,x)\le 2x/(1+x)$,
+\[
+ \E\sum_i(1-D_i)\min\!\left(1,\frac{a_i}{1+T}\right)
+ \le 2\E\sum_i\frac{(1-D_i)a_i}{1+T+a_i}
+ =\frac{2(1-\epsilon)}{\epsilon}\E\frac{T}{1+T}\le\frac2\epsilon .
+\]
+The equality replaces $D_i=0$ by $D_i=1$ keeping all other bits fixed.
+
+Let $s'_j$ be the projected singleton mean at vertex $j$. For a retained vertex $i$ put
+\[
+ K_i=\sum_{j\sim i\ {\rm retained}}h_j^2\min(1,a_{ij}/(1+s'_j)).
+\]
+Upon interchanging the sums, use
+$m_i\le W^2\sup_k v_k$ for the receiving row and retain the factor
+$h_j^2$ on the column. The preceding estimate and $s'_j\ge T$ give
+\[
+ \E\sum_{i\ {\rm retained}}m_iK_i
+ \le \frac{2W^2\sup_k v_k}{\epsilon}\sum_j h_j^2
+ = \frac{2W^2Rm}{\epsilon}.
+\]
+Delete also every retained row with $K_i>2W^2R/\epsilon^2$.
+The expected total discarded $m_i$ is at most $2\epsilon m$,
+including the first deletion. Fix a realization attaining this bound.
+Further deletions decrease the surviving $K_i$ because they increase
+the relevant singleton means. Using $b_j^2\le C/(1+s'_j)$ in
+\eqref{eq:private-load}, the final induced model has
+$L\le C W\sqrt R/\epsilon$, since $R\ge1$.
+
+Write $Z=Y-\E Y=S+D$, the centered retained and discarded scores.
+All variances and laws now concern the original clocks for this fixed
+choice of vertices. By read-two H\"older, $\Var D\le2\sum_{i\ {\rm discarded}}m_i
+\le4\epsilon V$. More generally the same inequality and the bounded
+centered Bernoulli Taylor estimate give
+$\log\E e^{\theta D}\le C\epsilon V\theta^2$ for $|\theta|\le1/(2W)$.
+Exponential Markov bounds at both signs, optimizing over this interval,
+therefore give for every $y\ge1$
+\[
+ \Prb\bigl(|D|>C[\sqrt{\epsilon Vy}+Wy]\bigr)\le2e^{-y}.
+\]
+When $\epsilon\le1/16$, $|\sd S-\sqrt V|\le2\sqrt{\epsilon V}$
+implies $\sd S\ge\sqrt V/2$. Apply Theorem~\ref{thm:private} to $S$.
+A cdf sandwich using the last tail bound, the Gaussian density bound,
+and a Gaussian scale change of order $\sqrt\epsilon$ gives
+\[
+ \dK(Z/\sqrt V,\Nlaw)
+ \le C\left(\frac{\eta}{\epsilon}
+      +\sqrt{\epsilon y}+\frac{Wy}{\sqrt V}+e^{-y}\right).
+\]
+For sufficiently small $\eta$ take $y=\log(e/\eta)$ and
+$\epsilon=\eta^{2/3}y^{-1/3}$. As $W/\sqrt V\le\eta$ this gives
+the claim, and for larger $\eta\le1$ use the trivial bound. In the
+countable case exhaust the active species, projecting every incident
+edge as above. All retained $v_i$ are preserved, so the three terms
+defining $R$ converge to their full values. The score converges in
+$L^2$ by Poisson domination, which gives the stated extension
+(at $\eta=1$ the bound is trivial).
+\end{proof}
+
 \section{Conditional replacement and a star obstruction}
 Let $p_i=\Prb(F_i=1)$ and $q_i=1-p_i$. To couple the environments on either side
 of the threshold, keep the nonincident clocks and draw $K^+,K^-$ from
@@ -482,8 +859,14 @@ research manuscript, November 26, 2026, Section~8. Repository
 \href{https://github.com/long-mathematics/bounded-batch-discovery}{bounded-batch-discovery},
 revision \texttt{8e80e42}. See also \emph{Optimal Berry--Esseen bounds for bounded-batch
 discovery} in the same repository for the first-discovery result.
-\bibitem{Bar} A. Barvinok, \emph{On the zeros of partition functions with multi-spin
-interactions}, \href{https://doi.org/10.4171/AIHPD/228}{doi:10.4171/AIHPD/228}.
+\bibitem{Bar} A. Barvinok,
+\href{https://doi.org/10.4171/AIHPD/228}{\emph{On the zeros of partition functions
+with multi-spin interactions}}, Theorem~2.1.
+\bibitem{Fsample} C. D. Long, \emph{Fixed-sample zero-free bounds for bounded-batch
+discovery}, lemma on harmonic transfer with a variance proxy, December 2 revision.
+\href{https://github.com/long-mathematics/bounded-batch-discovery/blob/main/papers/fixed_sample_bounds.tex}{Manuscript}.
+\bibitem{BarBias} A. Barvinok, \emph{On the dependence of the zero-free region of a
+partition function on the external field}, \href{https://arxiv.org/abs/2608.03687}{arXiv:2608.03687}.
 \bibitem{BGI} J. Bartroff, L. Goldstein, and \"U. I\c{s}lak,
 \emph{Bounded size biased couplings, log concave distributions and concentration of
 measure for occupancy models}, \href{https://arxiv.org/abs/1402.6769}{arXiv:1402.6769}.

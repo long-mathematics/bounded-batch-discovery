@@ -1,8 +1,8 @@
 # Bounded-batch species discovery
 
-**Optimal Poissonized Berry–Esseen bounds, fixed-sample bounds with a logarithmic factor, and sharp relative-tail windows for discovery through random batches.**
+**Normal approximation for Poissonized higher coverage and fixed-sample discovery through overlapping batches.**
 
-Christopher D. Long — research drafts, November 2026.
+Christopher D. Long — research drafts, revised December 2–3, 2026.
 
 [Higher coverage (PDF)](papers/higher_coverage.pdf) · [LaTeX source](papers/higher_coverage.tex)
 
@@ -18,11 +18,15 @@ Christopher D. Long — research drafts, November 2026.
 
 This project studies the number of distinct species discovered through independent random batches. Species within a batch may be dependent. A batch may be a graph edge, a bounded hyperedge, or another finite set of observations.
 
-The November 26 optimal-rate paper proves the original target in this repository: a uniform Poissonized Kolmogorov bound of order $B/\sqrt V$, with the explicit constant 150. The follow-up paper proves relative Gaussian tails and a cubic correction with sharp ranges, uniform fixed-sample mean and variance corrections, and sharper bounds for higher coverage. The new fixed-sample paper proves a zero-free MGF disk and the uniform rate $CW\log(n+2)/s_{h,n}$, including signed weights and independent batches with different laws. The November 27 papers prove a higher-coverage rate of $15W\sqrt{\ell_r}/\sqrt V$ for arbitrary overlap and a threshold-uniform $CW/\sqrt V$ for star forests. Removing the higher-coverage threshold factor on arbitrary pair graphs and removing the fixed-sample logarithm remain separate open questions. Internal mathematical audits checked the arguments and their imported estimates; the papers remain research drafts, without independent peer review or formal verification. The linked audit records describe the checks and their limits.
+For Poissonized first discovery, the optimal-rate paper proves $d_K\le150W/\sqrt V$ for arbitrary overlap. The December 2 revision gives the optimal **fixed-sample** rate $CW/s$ for iid singleton and pair batches with nonnegative weights and actual standard deviation $s$. In both experiments the pair graph, rates and vertex weights can vary across instances. [Fixed-sample proof](papers/fixed_sample_bounds.pdf) · [Fixed-sample audit](audit/fixed_sample_incidence_2026-12-02.md)
 
-## Incidence bridge research handoff
+For **Poissonized higher coverage**, $V/W^2\to\infty$ implies a CLT on every pair graph, uniformly in the thresholds. The new distribution-function bound is $C\sqrt{\log(2+L)/L}$ with $L=\log(e+V/W^2)$. The optimal order holds on graphs of bounded tree-depth, on claw-free graphs with comparable pair intensities within components, and under a separate condition on private and shared clock intensities. The universal $CW/\sqrt V$ bound on arbitrary pair graphs remains open. [December research note and proof audit](audit/incidence_normal_approximation_2026-12-02.md)
 
-[Incidence-preserving Poisson bridges](extensions/incidence_bridges.md) records exact multi-time and fixed-size deletion kernels, their connection to partial-population inference, and a focused research task for the remaining signed switching estimates. The overlap structure is retained at the batch-type level. The note does not promote an unproved threshold-uniform bound.
+## Conditional incidence bridges
+
+Conditional on the terminal batch record, one uniform time per indexed occurrence gives the exact multi-time law. Uniform sampling without replacement gives the fixed-size law. A functional limit on fixed species projections identifies how fixing sample size changes the covariance of threshold arrival times. The research drafts have internal proof reviews and deterministic checks. External peer review and formal verification remain outstanding. [Bridge proof and interface](extensions/incidence_bridges.md) · [Exact checks](reports/incidence_bridge_verification.json)
+
+The [December 3 signed-remainder note](extensions/signed_zero_bias_remainder.md) makes the combined target $R(t)=V(F_{Y^*}(t)-F_Y(t))$ explicit. It proves that a scalar coupling's quadratic displacement budget alone cannot bound its separate endpoint and crossing terms, and derives a weaker signed-remainder bound from B1's moment theorem. The counterexample does not use the incidence-preserving switch. The optimal arbitrary-pair higher-coverage rate remains open. An [exact rational verifier](scripts/verify_signed_remainder.py) checks the identities and both sides of every atom.
 
 ## Main results
 
@@ -42,12 +46,15 @@ where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_
 | Relative Gaussian tails for $x=o(\delta^{-1/3})$; cubic correction for $x=o(\delta^{-1/2})$ | Poissonized first discovery, $\delta=W/\sqrt V$; both ranges are sharp. Full Cramér correction has relative error $O(\delta(1+x))$ for $x\le c/\delta$. Follow-up Sections 1–6. |
 | Uniform $O(W)$ mean and $O(W^2)$ variance corrections | Fixed sample size, including changing laws; residual variance $V_w(n)-nf_w(n)^2$. The error orders are sharp. Follow-up Section 7. |
 | Fixed-sample zero-free MGF on $\lvert z\rvert<1/(4W)$ and rate $CW\log(n+2)/s_{h,n}$ | Independent batches with possibly different laws; countable species, arbitrary overlap, signed weights with absolute batch total at most $W$. Fixed-sample paper, Theorems 1.1–1.2. |
-| Uniform, summable bounds for Hoeffding-kernel flattenings | Iid nonnegative-weight batches. Fixed-sample paper, Proposition 5.1 and Corollary 5.2. Mixed-contraction control needed for the optimal rate remains open. |
+| Fixed-sample $CW\log(B+2)/s$ | Iid nonnegative weights, at most $B$ positive-weight species per batch. This gives $CW/s$ for pairs at every positive variance. |
+| Uniform, summable bounds for Hoeffding-kernel flattenings | Iid nonnegative-weight batches. Fixed-sample paper, Proposition 5.1 and Corollary 5.2. Variance-sensitive mixed-contraction estimates remain open. |
 | Optimal fixed-sample order when $s_{h,n}^2\ge\eta nW^2$ | Constant $C_\eta$ depends on the positive variance ratio. Fixed-sample paper, Corollary 7.2. |
 | No universal zero-free PGF sector about the positive real axis | A two-community construction with $B=2$. Fixed-sample paper, Theorem 6.1. This does not refute the optimal Berry–Esseen conjecture. |
 | Threshold bracket load $2\ell_rW^2$, where $\ell_r\sim\sqrt{2r/\pi}$ | Nonnegative weights and heterogeneous integer thresholds at most $r$; improves generic normal approximation and actual-variance concentration. Follow-up Section 8. |
 | Higher-coverage Kolmogorov error $\le 15W\sqrt{\ell_r}/\sqrt V$ | Nonnegative weights, arbitrary overlap, integer thresholds at most $r$. The variance exponent is sharp for each fixed threshold. |
 | Threshold-uniform error $\le CW/\sqrt V$ on star forests | Pair and singleton batches, heterogeneous thresholds and component sizes. On arbitrary pair graphs the aggregate squared switching cost is at most $3WV$ and $\lvert\kappa_3(Y)\rvert\le4WV$. |
+| Threshold-uniform CLT on every pair graph | $d_K\le C\sqrt{\log(2+L)/L}$ where $L=\log(e+V/W^2)$. Every fixed standardized moment has error $O_k(W/\sqrt V)$ for $V\ge W^2$. |
+| Threshold-uniform separator and shared-intensity estimates | For tree-depth $d$ the error is at most $C(d+1)W/\sqrt V$. For treewidth $k$ it is at most $C(k+1)W\log(2+V/W^2)/\sqrt V$. Bounded private-clock load gives $CW/\sqrt V$ on a separate class, including dense graphs. |
 | Variance-normalized central limit theorem whenever $\operatorname{Var}(D_n)\to\infty$ | Fixed law; no connectivity, regular variation, or within-batch independence assumption. Foundation Theorem 1.1 and Section 7. |
 | Sharp variance comparison $v_0(t)\le V(t)\le Bv_0(t)$ | Poissonized discoveries. Foundation Section 3. |
 | Actual-variance Bernstein concentration and Gaussian moderate deviations | Poissonized counts. Foundation Section 9. |
@@ -95,7 +102,7 @@ Esseen's smoothing inequality then gives the stated Kolmogorov rate. The same ar
 
 The [follow-up paper](papers/quantitative_extensions.pdf) develops three consequences and extensions. The [research-status note](extensions/research_status.md) gives precise hypotheses, remaining proof obligations, and unsuccessful routes.
 
-### A fixed-sample rate, with the logarithm still to remove
+### Fixed-sample rates for iid and nonidentical draws
 
 For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $s_{h,n}^2=\operatorname{Var}D_{h,n}>0$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
 
@@ -109,7 +116,7 @@ Each draw is represented by a clique of mutually exclusive batch choices. A new 
 
 For iid nonnegative weights, every flattening of the canonical Hoeffding kernel obeys $\sqrt{\binom nk}\|H_k\|_{\mathrm{op}}\le W$. A refinement makes these bounds summable over the orders, even with any fixed polynomial weight. This does not yet control their mixed contractions. The paper also proves that a global zero-free PGF sector fails even for $B=2$. Its roots approach the positive axis near zero, while the variance tends to zero; this is an obstruction to that analytic shortcut, not to the desired rate.
 
-The uniform target $CW/s_{h,n}$ remains open here. The order is necessary by a disjoint-block lattice example. A local bound $\log\mathbb E e^{\theta(D-\mathbb ED)}\le A s_{h,n}^2\theta^2$ for $|\theta|\le a/W$, with universal $A,a>0$, would remove the logarithm using the proved disk. Bounded differences supplies it when $s_{h,n}^2\ge\eta nW^2$, proving the optimal order with a constant $C_\eta$. The full variance-sensitive estimate, without that restriction, has not been established.
+For iid nonnegative batches with at most $B$ positive-weight species per draw, the real log MGF satisfies $\log\mathbb E e^{\theta(D-\mathbb ED)}\le CBs^2\theta^2$ on $|\theta|\le1/(28W)$. Even Hoeffding orders control the variance cost of repeated rare species and absent common species. An entropy inequality for hit histories and the zero-free disk give $CW\log(B+2)/s$. The constant is absolute for singleton and pair batches. The rate $CW/s$ with an absolute constant independent of growing $B$, or throughout the signed and nonidentical classes, remains open.
 
 ### Relative tails, including lattice endpoints
 
@@ -154,7 +161,7 @@ $$
 
 This gives $15\sqrt{1+e^{-1}}\,W/\sqrt{V_r}$ at threshold two and $O(r^{1/4}W/\sqrt{V_r})$ for growing thresholds. Disjoint batches with a common threshold give a binomial example attaining the variance order. A star with one high-threshold hub has a fourth cumulant of order $V^{3/2}$ and excludes a threshold-independent variance-linear bound at that order.
 
-The pair paper removes the threshold factor on disjoint unions of stars. More generally, if removing species of total weight at most $H$ in each component leaves independent indicators there, the bound is $C\max(W,H)/\sqrt{V_r}$. On arbitrary pair graphs the proof gives a switch with aggregate quadratic cost at most $3WV_r$ ($2WV_r$ on triangle-free graphs). The open step is to control the signed endpoint bias and the length-weighted crossing probability uniformly in the cutoff. The stars that obstruct the cumulant method satisfy the threshold-uniform Kolmogorov estimate.
+The pair paper removes the threshold factor on disjoint unions of stars. More generally, if removing species of total weight at most $H$ in each component leaves independent indicators there, the bound is $C\max(W,H)/\sqrt{V_r}$. On arbitrary pair graphs the proof gives a switch with aggregate quadratic cost at most $3WV_r$ ($2WV_r$ on triangle-free graphs). For the optimal rate via this switch, the open step is to control the signed endpoint bias and the length-weighted crossing probability uniformly in the cutoff. The general CLT uses a signed expansion in shared-edge projections. The stars that obstruct the cumulant method satisfy the threshold-uniform Kolmogorov estimate.
 
 ## Build and reproduce
 
@@ -177,17 +184,19 @@ Individual targets:
 
 ```sh
 make pdf              # Compile all six papers
-make check            # Rerun all seven verification suites
+make check            # Rerun all nine verification suites
 make check-optimal    # Check partition, ratio, and cumulant calculations
 make check-extensions # Check tails, fixed-sample corrections, and threshold envelopes
 make check-fixed      # Check categorical identities, ratios, and sector construction
 make check-higher-coverage # Check the threshold-two identity, Stein mass, and capacity calculations
 make check-pair-coupling   # Check conditional switches, cumulants, and star forests
+make check-bridges    # Enumerate exact time grids, subsets, and threshold ranks
+make check-signed-remainder # Check signed recombination, atom limits, and scalar transports
 make validate         # Build and check labels, citations, logs, PDF text, and margins
 make clean            # Remove auxiliary TeX files; preserve PDFs and reports
 ```
 
-All seven verification scripts accept `--output PATH`. The first five refuse Python optimization mode. The two higher-coverage scripts use explicit checks that remain active in that mode. Each JSON report records the parameters, package versions, and generating script's SHA-256. The checks use deterministic enumeration, finite-state equations, high-precision quadrature, or exact identities; they do not use Monte Carlo estimates of probabilities.
+All nine verification scripts accept `--output PATH`. The first five and the incidence verifier refuse Python optimization mode. The two higher-coverage scripts and the signed-remainder verifier use explicit checks in their verification paths; run all suites without optimization. Reports record the cases and generating script's SHA-256. The checks use deterministic enumeration, finite-state equations, high-precision quadrature, or exact identities; they do not use Monte Carlo estimates of probabilities.
 
 | Foundation checks | Count |
 |---|---:|
@@ -203,24 +212,27 @@ The optimal-rate suite checks the exact absence/independence-polynomial identity
 
 The follow-up suite checks exponential-tilt identities, fixed-sample moments against exact union-state enumeration, the residual-variance projection, threshold envelopes and coefficient loads, proof constants, and binomial boundary examples. Its [report](reports/quantitative_extensions_verification.json) records precision and numerical limitations. These checks supplement the analytic proofs; finite calculations do not establish countable-space or asymptotic theorems.
 
-The fixed-sample suite checks the categorical partition identity against union-state enumeration, induced-subgraph occupation ratios, harmonic parameters, and the two-community coefficient limit. Its [report](reports/fixed_sample_verification.json) distinguishes exact rational identities from finite-precision evaluations; it does not certify the conjectured optimal rate.
+The fixed-sample suite checks the categorical partition identity against union-state enumeration, induced-subgraph occupation ratios, harmonic parameters, and the two-community coefficient limit. Its [report](reports/fixed_sample_verification.json) distinguishes exact rational identities from finite-precision evaluations; it includes exact tests of the even-order variance lower bound and the history product inequality.
 
 The [higher-coverage checks](reports/higher_coverage_verification.json) compare the matching formula with direct threshold enumeration, check two Stein masses, and calculate star cumulants. The [pair-switch checks](reports/pair_coupling_verification.json) compare the zero-bias CDF from switch intervals with the stop-loss formula and account for the omitted Poisson tail.
+
+The [signed-remainder checks](reports/signed_remainder_verification.json) verify exact prefix-sum CDF formulas, one-sided atom values, zero-bias moments, and modified scalar binomial transports. These finite checks do not prove an optimal higher-coverage rate or refute the incidence-preserving switch.
 
 [Finite-state report](reports/verification_results.json) · [Revision report](reports/revision_verification_results.json) · [Optimal-rate report](reports/optimal_rate_verification.json) · [Follow-up report](reports/quantitative_extensions_verification.json) · [Fixed-sample report](reports/fixed_sample_verification.json)
 
 [Foundation PDF validation](reports/manuscript_validation.json) · [Optimal-rate PDF validation](reports/optimal_manuscript_validation.json) · [Follow-up PDF validation](reports/quantitative_extensions_validation.json) · [Fixed-sample PDF validation](reports/fixed_sample_validation.json) · [Higher-coverage PDF validation](reports/higher_coverage_validation.json) · [Pair-switch PDF validation](reports/pair_indicator_coupling_validation.json)
 
-The [GitHub Actions workflow](.github/workflows/verify.yml) builds all six papers, runs all seven suites and the document checks, and uploads the PDFs and reports as workflow artifacts. Visual page review remains a separate manual check.
+The [GitHub Actions workflow](.github/workflows/verify.yml) builds all six papers, runs all nine suites and the document checks, and uploads the PDFs and reports as workflow artifacts. Visual page review remains a separate manual check.
 
 ## Provenance and scope
 
 The complete November 12 revised bundle is preserved byte-for-byte in [the archive](archive/2026-11-12/README.md), including its original source, PDF, scripts, audit notes, and reports. The foundation source changes are documented in the [initial November 26 audit](audit/2026-11-26.md). The companion theorem and subsequent results are recorded separately in the [optimal-rate audit](audit/optimal_rate_2026-11-26.md), [quantitative-extensions audit](audit/quantitative_extensions_2026-11-26.md), [fixed-sample audit](audit/fixed_sample_2026-11-26.md), and [higher-coverage audit](audit/higher_coverage_and_pairs_2026-11-27.md). Earlier manuscripts and audit records retain their historical scope statements; the current status is given above and in the [research-status note](extensions/research_status.md).
 
-The optimal rate and relative tails apply to scalar Poissonized first-discovery counts and their nonnegative weighted versions. The fixed-sample paper supplies a rate with a logarithmic factor, also for signed weights, and leaves its removal open. A variance-only signed-weight CLT, uniform fixed-sample moderate deviations and relative tails, joint occupancy-spectrum and functional limits, local limits with appropriate arithmetic hypotheses, and unknown-law prediction intervals require further work. The threshold-uniform higher-coverage rate for unrestricted pair graphs remains open. A finite second moment alone remains insufficient for the unbounded-batch CLT, as shown by the foundation counterexample.
+The optimal rate and relative tails apply to scalar Poissonized first-discovery counts and their nonnegative weighted versions. The fixed-sample paper removes the sample-size logarithm for iid nonnegative batches of fixed cardinality bound. The signed and nonidentical models retain the general logarithmic estimate. A variance-only signed-weight CLT, uniform fixed-sample moderate deviations and relative tails, unconditional joint occupancy-spectrum and functional limits, local limits with appropriate arithmetic hypotheses, and unknown-law prediction intervals require further work. The threshold-uniform higher-coverage rate for unrestricted pair graphs remains open. A finite second moment alone remains insufficient for the unbounded-batch CLT, as shown by the foundation counterexample.
 
 ## Citation and licensing
 
 Use each manuscript's author, title, and revision date when citing these working drafts; [BibTeX entries](CITATION.bib) are provided. No journal publication or DOI is claimed for these drafts.
 
 The [MIT License](LICENSE) applies to the verification scripts and repository build/CI infrastructure. The mathematical manuscripts, compiled PDFs, research notes, and archived research materials are excluded from that grant; this setup makes no change to their licensing. Authorship of the manuscripts remains Christopher D. Long.
+
