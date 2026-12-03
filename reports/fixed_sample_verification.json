@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "description": "Deterministic supplementary checks for the fixed-sample zero-free disk, logarithmic-rate analytic parameters, and global-sector obstruction. The manuscript proofs establish the stated results. These checks are not formal or interval-certified verification and do not prove the optimal fixed-sample Berry--Esseen conjecture.",
+  "description": "Deterministic supplementary checks for the fixed-sample zero-free disk, logarithmic-rate analytic parameters, global-sector obstruction, and iid incidence-history and variance bounds. The manuscript proofs establish the stated results. These checks are not formal or interval-certified verification and do not prove the optimal fixed-sample Berry--Esseen conjecture.",
   "metadata": {
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "python_implementation": "CPython",
-    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
     "mpmath_version": "1.3.0",
     "mpmath_decimal_precision": 90,
     "high_precision_relative_or_absolute_tolerance": "1e-65",
-    "script_sha256": "d7c2d255985cb090635696ba99aa328e6bab23b7f09d3e4b963462b4b7eb0e18",
+    "script_sha256": "07835c8d18724ea24ec26fb9c2a8b55e94985ea4fd0d483041f1f773a77b7f76",
     "manuscript_source_path": "papers/fixed_sample_bounds.tex",
     "model_parameter_seed": null,
     "model_selection": "Explicit rational laws and specified real weights; no random generator.",
@@ -56,6 +56,10 @@
     "hoeffding_flattening_operator_bound": 18,
     "hoeffding_kernel_canonicality": 253,
     "hoeffding_kernel_variance_identity": 18,
+    "iid_even_diagonal_closed_form_exact": 108,
+    "iid_even_diagonal_uniform_lower_bound_exact": 30,
+    "iid_even_diagonal_vs_actual_variance_exact": 30,
+    "iid_history_holder_rational_exact": 5,
     "induced_partition_nonzero_finite_evaluation": 4416,
     "left_activity_radius": 28,
     "left_occupation_radius": 6528,
@@ -1645,6 +1649,218 @@
             "3.23170060713110073007148766886699519604441027e-23",
             "1.0"
           ]
+        }
+      ]
+    }
+  ],
+  "iid_cardinality_checks": [
+    {
+      "model": "heterogeneous_star",
+      "positive_cardinality": 2,
+      "cases": [
+        {
+          "n": 2,
+          "variance_exact": "6158906/4100625",
+          "even_diagonal_exact": "111932/1366875",
+          "proxy_exact": "59/405"
+        },
+        {
+          "n": 3,
+          "variance_exact": "18587584874/8303765625",
+          "even_diagonal_exact": "8166008/184528125",
+          "proxy_exact": "8897/30375"
+        },
+        {
+          "n": 4,
+          "variance_exact": "46990083208646/16815125390625",
+          "even_diagonal_exact": "374845301488/1868347265625",
+          "proxy_exact": "2359601/4100625"
+        },
+        {
+          "n": 5,
+          "variance_exact": "110880427964677226/34050628916015625",
+          "even_diagonal_exact": "142825702013696/756680642578125",
+          "proxy_exact": "6547963/6834375"
+        },
+        {
+          "n": 7,
+          "variance_exact": "554853530022702235635074/139628860198736572265625",
+          "even_diagonal_exact": "1163405044854614513648/3102863559971923828125",
+          "proxy_exact": "250589297917/124556484375"
+        },
+        {
+          "n": 12,
+          "variance_exact": "23523203350755953239005999477706617384566/4754450504593402735195219516754150390625",
+          "even_diagonal_exact": "1458511378180738547050972805320516780384/1584816834864467578398406505584716796875",
+          "proxy_exact": "435984252641640625001/68952523554931640625"
+        }
+      ]
+    },
+    {
+      "model": "triangle",
+      "positive_cardinality": 2,
+      "cases": [
+        {
+          "n": 2,
+          "variance_exact": "809/2500",
+          "even_diagonal_exact": "773/5000",
+          "proxy_exact": "7/20"
+        },
+        {
+          "n": 3,
+          "variance_exact": "154/625",
+          "even_diagonal_exact": "163/3125",
+          "proxy_exact": "573/1000"
+        },
+        {
+          "n": 4,
+          "variance_exact": "4683911/25000000",
+          "even_diagonal_exact": "3457511/50000000",
+          "proxy_exact": "2173/2000"
+        },
+        {
+          "n": 5,
+          "variance_exact": "22014619/156250000",
+          "even_diagonal_exact": "5820079/125000000",
+          "proxy_exact": "180129/100000"
+        },
+        {
+          "n": 7,
+          "variance_exact": "189047839/2500000000",
+          "even_diagonal_exact": "39604705987/1250000000000",
+          "proxy_exact": "103007/1250000"
+        },
+        {
+          "n": 12,
+          "variance_exact": "3412430531954008596191/250000000000000000000000",
+          "even_diagonal_exact": "3364593344309235858911/500000000000000000000000",
+          "proxy_exact": "6920651793/500000000000"
+        }
+      ]
+    },
+    {
+      "model": "overlapping_triples",
+      "positive_cardinality": 3,
+      "cases": [
+        {
+          "n": 2,
+          "variance_exact": "16454/6561",
+          "even_diagonal_exact": "5300/6561",
+          "proxy_exact": "215/81"
+        },
+        {
+          "n": 3,
+          "variance_exact": "1036154/531441",
+          "even_diagonal_exact": "22472/59049",
+          "proxy_exact": "4499/729"
+        },
+        {
+          "n": 4,
+          "variance_exact": "62571098/43046721",
+          "even_diagonal_exact": "24745520/43046721",
+          "proxy_exact": "79073/6561"
+        },
+        {
+          "n": 5,
+          "variance_exact": "3625783778/3486784401",
+          "even_diagonal_exact": "144943040/387420489",
+          "proxy_exact": "1181969/59049"
+        },
+        {
+          "n": 7,
+          "variance_exact": "11379779674994/22876792454961",
+          "even_diagonal_exact": "555161540432/2541865828329",
+          "proxy_exact": "2528189/4782969"
+        },
+        {
+          "n": 12,
+          "variance_exact": "5491029714446884188458/79766443076872509863361",
+          "even_diagonal_exact": "2724204282714646590560/79766443076872509863361",
+          "proxy_exact": "19593166805/282429536481"
+        }
+      ]
+    },
+    {
+      "model": "deterministic_and_rare",
+      "positive_cardinality": 2,
+      "cases": [
+        {
+          "n": 2,
+          "variance_exact": "51328475/108243216",
+          "even_diagonal_exact": "415025/108243216",
+          "proxy_exact": "11/1734"
+        },
+        {
+          "n": 3,
+          "variance_exact": "795978159575/1126162419264",
+          "even_diagonal_exact": "26077525/11040808032",
+          "proxy_exact": "3833/265302"
+        },
+        {
+          "n": 4,
+          "variance_exact": "10881610948321175/11716593810022656",
+          "even_diagonal_exact": "159237039460175/11716593810022656",
+          "proxy_exact": "195079/6765201"
+        },
+        {
+          "n": 5,
+          "variance_exact": "139444732093764589775/121899441999475713024",
+          "even_diagonal_exact": "946017992049275/70299562860135936",
+          "proxy_exact": "16581379/345025251"
+        },
+        {
+          "n": 7,
+          "variance_exact": "20518074876740235076184059775/13194787630628721491610845184",
+          "even_diagonal_exact": "4184166435167605326068275/129360663045379622466772992",
+          "proxy_exact": "181138256783/1794821355702"
+        },
+        {
+          "n": 12,
+          "variance_exact": "3983798746016225290609310599618588072557111688775/1608437249475225403694945171708404468609676476416",
+          "even_diagonal_exact": "205529143008803292325802263858196596149289711175/1608437249475225403694945171708404468609676476416",
+          "proxy_exact": "98209999657780725829/309629344375621415601"
+        }
+      ]
+    },
+    {
+      "model": "uniform_singleton",
+      "positive_cardinality": 1,
+      "cases": [
+        {
+          "n": 2,
+          "variance_exact": "3/16",
+          "even_diagonal_exact": "9/64",
+          "proxy_exact": "1/2"
+        },
+        {
+          "n": 3,
+          "variance_exact": "87/256",
+          "even_diagonal_exact": "27/256",
+          "proxy_exact": "3/2"
+        },
+        {
+          "n": 4,
+          "variance_exact": "1695/4096",
+          "even_diagonal_exact": "4455/16384",
+          "proxy_exact": "3"
+        },
+        {
+          "n": 5,
+          "variance_exact": "27735/65536",
+          "even_diagonal_exact": "13365/65536",
+          "proxy_exact": "5"
+        },
+        {
+          "n": 7,
+          "variance_exact": "5747847/16777216",
+          "even_diagonal_exact": "2954637/16777216",
+          "proxy_exact": "21/2"
+        },
+        {
+          "n": 12,
+          "variance_exact": "1998135183135/17592186044416",
+          "even_diagonal_exact": "4176709078815/70368744177664",
+          "proxy_exact": "531441/4194304"
         }
       ]
     }

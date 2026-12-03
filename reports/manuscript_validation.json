@@ -2,7 +2,7 @@
   "schema_version": 1,
   "description": "Automated manuscript integrity and text-geometry checks; not mathematical proof or visual review.",
   "environment": {
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "pymupdf_version": "1.26.6"
   },
   "source": {
@@ -1653,8 +1653,8 @@
     },
     {
       "path": "papers/bounded_batch_discovery.log",
-      "size_bytes": 29912,
-      "sha256": "3a1013018e378eb95e0ee0587135014dfc6a8712b20e27e3d8315b7ff91daabc"
+      "size_bytes": 29566,
+      "sha256": "966cc6bf392a2ee25d640220d550da40ad7e2a42f46fee3c5a97265fe24bd068"
     },
     {
       "path": "scripts/validate_manuscript.py",
@@ -1667,9 +1667,34 @@
       "sha256": "973701f3b8c1b20dca5b356860f5464c0c051c1a56151cae0a81f5cc6201a70a"
     },
     {
+      "path": "scripts/verify_fixed_sample.py",
+      "size_bytes": 42221,
+      "sha256": "07835c8d18724ea24ec26fb9c2a8b55e94985ea4fd0d483041f1f773a77b7f76"
+    },
+    {
+      "path": "scripts/verify_higher_coverage.py",
+      "size_bytes": 18433,
+      "sha256": "80ba7d76a3896f240305b850cd4e97a33a73c26f8c33a66e33fd442007f4aa8d"
+    },
+    {
+      "path": "scripts/verify_incidence_bridges.py",
+      "size_bytes": 19132,
+      "sha256": "3d4830a87ea6bbedbf2305f8c7146bdf42f5e3c2e9f8f5b09e329292460c4ab4"
+    },
+    {
       "path": "scripts/verify_optimal_rate.py",
       "size_bytes": 17922,
       "sha256": "9be1fd7aab842656847f45c7ce55942342cda8d9c10acb0f22ab846fc978e6ac"
+    },
+    {
+      "path": "scripts/verify_pair_coupling.py",
+      "size_bytes": 22881,
+      "sha256": "c9067650f47f5cc1151d072ece2e19c88e2f107f8b486baed32e2ec5e366725d"
+    },
+    {
+      "path": "scripts/verify_quantitative_extensions.py",
+      "size_bytes": 38431,
+      "sha256": "2c3b8c8c2782380cc7102e856ebf583c90a6adfd9ab03129a0263712d95fb1d4"
     },
     {
       "path": "scripts/verify_revision.py",
@@ -1678,8 +1703,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 1660,
-      "sha256": "603cf91ee8973f8a2c20b6e179a42d09a4055f7b8ed967d69c9804b800ff44ab"
+      "size_bytes": 4293,
+      "sha256": "ce48e25e5eb68eb18ae233a50422b65d4d4147cfcd5281d8b20684f1ee069d1e"
     },
     {
       "path": "requirements.txt",

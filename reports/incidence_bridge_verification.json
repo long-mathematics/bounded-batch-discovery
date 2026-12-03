@@ -1,0 +1,278 @@
+{
+  "status": "passed",
+  "arithmetic": "exact integer and rational enumeration",
+  "scope": "terminal-record bridges and explicit clique mark fibers; sampler support checks only",
+  "marginal_count_counterexample": true,
+  "one_shared_event": true,
+  "pooled_time_change_at_thresholds": {
+    "indexed_orders": 120,
+    "threshold_rank_vectors": 17,
+    "threshold_grid_vectors": 14
+  },
+  "clique_mark_fibers_at_rational_complex_tilt": [
+    {
+      "fixed_present_edges": 0,
+      "fixed_absent_edges": 0,
+      "active_vertices": 4,
+      "free_incident_edges": 4,
+      "checked_mark_totals": 9,
+      "density_L2_squared_at_most_four": true
+    },
+    {
+      "fixed_present_edges": 1,
+      "fixed_absent_edges": 1,
+      "active_vertices": 4,
+      "free_incident_edges": 2,
+      "checked_mark_totals": 9,
+      "density_L2_squared_at_most_four": true
+    }
+  ],
+  "line_graph_neighborhood_loads": {
+    "active_neighborhoods_and_rate_scales": 210,
+    "large_neighborhood_splits": 84,
+    "neighborhood_independence_bound": 2
+  },
+  "cases": [
+    {
+      "record": "empty record",
+      "multiplicity": 0,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 1,
+      "fixed_sizes": 1,
+      "two_time_moments_checked": 36,
+      "two_prefix_moments_checked": 0,
+      "thresholds": [
+        1,
+        1
+      ],
+      "first_time_score_mean": "0"
+    },
+    {
+      "record": "marginal record A",
+      "multiplicity": 2,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 9,
+      "fixed_sizes": 3,
+      "two_time_moments_checked": 81,
+      "two_prefix_moments_checked": 18,
+      "thresholds": [
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "25/98"
+    },
+    {
+      "record": "marginal record B",
+      "multiplicity": 2,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 9,
+      "fixed_sizes": 3,
+      "two_time_moments_checked": 81,
+      "two_prefix_moments_checked": 18,
+      "thresholds": [
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "25/98"
+    },
+    {
+      "record": "overlapping hyperedges",
+      "multiplicity": 5,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 108,
+      "fixed_sizes": 6,
+      "two_time_moments_checked": 144,
+      "two_prefix_moments_checked": 48,
+      "thresholds": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "first_time_score_mean": "2091/12544"
+    },
+    {
+      "record": "repeated triangle",
+      "multiplicity": 5,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 108,
+      "fixed_sizes": 6,
+      "two_time_moments_checked": 81,
+      "two_prefix_moments_checked": 27,
+      "thresholds": [
+        2,
+        3,
+        2
+      ],
+      "first_time_score_mean": "3351/12544"
+    },
+    {
+      "record": "path",
+      "multiplicity": 4,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 81,
+      "fixed_sizes": 5,
+      "two_time_moments_checked": 225,
+      "two_prefix_moments_checked": 75,
+      "thresholds": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "10301/38416"
+    },
+    {
+      "record": "cycle",
+      "multiplicity": 5,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 243,
+      "fixed_sizes": 6,
+      "two_time_moments_checked": 225,
+      "two_prefix_moments_checked": 75,
+      "thresholds": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "2501/5488"
+    },
+    {
+      "record": "branching tree",
+      "multiplicity": 5,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 243,
+      "fixed_sizes": 6,
+      "two_time_moments_checked": 324,
+      "two_prefix_moments_checked": 108,
+      "thresholds": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "first_time_score_mean": "25153/153664"
+    },
+    {
+      "record": "complete graph",
+      "multiplicity": 6,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 658,
+      "fixed_sizes": 7,
+      "two_time_moments_checked": 144,
+      "two_prefix_moments_checked": 48,
+      "thresholds": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "first_time_score_mean": "1775/10976"
+    },
+    {
+      "record": "complete bipartite",
+      "multiplicity": 6,
+      "time_grid": [
+        "1/4",
+        "2/3",
+        "1"
+      ],
+      "grid_support": 648,
+      "fixed_sizes": 7,
+      "two_time_moments_checked": 225,
+      "two_prefix_moments_checked": 75,
+      "thresholds": [
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "3683/21952"
+    },
+    {
+      "record": "near-empty high-threshold hub",
+      "multiplicity": 10,
+      "time_grid": [
+        "1/1000",
+        "1"
+      ],
+      "grid_support": 64,
+      "fixed_sizes": 11,
+      "two_time_moments_checked": 100,
+      "two_prefix_moments_checked": 75,
+      "thresholds": [
+        5,
+        5,
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "25000000304863134082552698737/1200500000000000000000000000000000"
+    },
+    {
+      "record": "near-full high-threshold hub",
+      "multiplicity": 10,
+      "time_grid": [
+        "999/1000",
+        "1"
+      ],
+      "grid_support": 64,
+      "fixed_sizes": 11,
+      "two_time_moments_checked": 100,
+      "two_prefix_moments_checked": 75,
+      "thresholds": [
+        5,
+        5,
+        1,
+        2,
+        1
+      ],
+      "first_time_score_mean": "1396974994015485651760653699628737/1200500000000000000000000000000000"
+    }
+  ],
+  "script_sha256": "3d4830a87ea6bbedbf2305f8c7146bdf42f5e3c2e9f8f5b09e329292460c4ab4"
+}

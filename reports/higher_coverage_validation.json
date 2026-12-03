@@ -2,215 +2,298 @@
   "schema_version": 1,
   "description": "Automated manuscript integrity and text-geometry checks; not mathematical proof or visual review.",
   "environment": {
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "pymupdf_version": "1.26.6"
   },
   "source": {
     "path": "papers/higher_coverage.tex",
     "scope": "Literal label/reference/citation/bibitem commands after masking comments.",
-    "label_count": 16,
-    "reference_count": 20,
-    "bibliography_entry_count": 3,
-    "citation_count": 5,
+    "label_count": 23,
+    "reference_count": 27,
+    "bibliography_entry_count": 5,
+    "citation_count": 9,
     "duplicate_labels": [],
     "duplicate_bibliography_keys": [],
     "missing_reference_targets": [],
     "missing_citation_targets": [],
     "unused_labels": [
+      "cor:prune",
+      "eq:private-ratio",
       "prop:projected",
+      "sec:private",
       "sec:variance",
-      "thm:star"
+      "thm:neighborhood"
     ],
     "uncited_bibliography_keys": [],
     "labels": [
       {
         "key": "thm:main",
-        "line": 56
+        "line": 61
       },
       {
         "key": "eq:matching",
-        "line": 79
+        "line": 84
       },
       {
         "key": "eq:cov",
-        "line": 109
+        "line": 114
       },
       {
         "key": "eq:energy",
-        "line": 110
+        "line": 115
       },
       {
         "key": "eq:envelope",
-        "line": 111
+        "line": 116
       },
       {
         "key": "eq:xmode",
-        "line": 134
+        "line": 139
       },
       {
         "key": "lem:stein",
-        "line": 141
+        "line": 146
       },
       {
         "key": "sec:variance",
-        "line": 165
+        "line": 170
       },
       {
         "key": "prop:mass",
-        "line": 166
+        "line": 171
       },
       {
         "key": "eq:read",
-        "line": 184
+        "line": 189
       },
       {
         "key": "sec:complex",
-        "line": 263
+        "line": 268
       },
       {
         "key": "thm:disk",
-        "line": 266
+        "line": 271
       },
       {
-        "key": "prop:star",
+        "key": "sec:private",
+        "line": 345
+      },
+      {
+        "key": "eq:private-load",
+        "line": 356
+      },
+      {
+        "key": "thm:private",
         "line": 358
       },
       {
+        "key": "eq:private-ratio",
+        "line": 412
+      },
+      {
+        "key": "thm:neighborhood",
+        "line": 477
+      },
+      {
+        "key": "eq:neighbor-ratio",
+        "line": 527
+      },
+      {
+        "key": "cor:prune",
+        "line": 646
+      },
+      {
+        "key": "prop:star",
+        "line": 735
+      },
+      {
         "key": "thm:star",
-        "line": 377
+        "line": 754
       },
       {
         "key": "eq:star",
-        "line": 385
+        "line": 762
       },
       {
         "key": "prop:projected",
-        "line": 430
+        "line": 807
       }
     ],
     "references": [
       {
         "key": "sec:complex",
-        "line": 96
+        "line": 101
       },
       {
         "key": "eq:cov",
-        "line": 119
+        "line": 124
       },
       {
         "key": "eq:energy",
-        "line": 128
-      },
-      {
-        "key": "eq:envelope",
         "line": 133
       },
       {
-        "key": "eq:cov",
-        "line": 147
-      },
-      {
-        "key": "eq:read",
-        "line": 196
+        "key": "eq:envelope",
+        "line": 138
       },
       {
         "key": "eq:cov",
-        "line": 196
+        "line": 152
       },
       {
         "key": "eq:read",
-        "line": 217
+        "line": 201
+      },
+      {
+        "key": "eq:cov",
+        "line": 201
+      },
+      {
+        "key": "eq:read",
+        "line": 222
       },
       {
         "key": "eq:xmode",
-        "line": 223
+        "line": 228
       },
       {
         "key": "eq:energy",
-        "line": 234
+        "line": 239
       },
       {
         "key": "thm:main",
-        "line": 243
+        "line": 248
       },
       {
         "key": "lem:stein",
-        "line": 244
+        "line": 249
       },
       {
         "key": "prop:mass",
-        "line": 244
+        "line": 249
       },
       {
         "key": "prop:mass",
-        "line": 259
+        "line": 264
+      },
+      {
+        "key": "eq:private-load",
+        "line": 457
+      },
+      {
+        "key": "eq:neighbor-ratio",
+        "line": 537
+      },
+      {
+        "key": "eq:neighbor-ratio",
+        "line": 575
+      },
+      {
+        "key": "thm:private",
+        "line": 608
+      },
+      {
+        "key": "thm:star",
+        "line": 631
+      },
+      {
+        "key": "eq:private-load",
+        "line": 684
+      },
+      {
+        "key": "thm:private",
+        "line": 699
       },
       {
         "key": "eq:star",
-        "line": 409
+        "line": 786
       },
       {
         "key": "thm:disk",
-        "line": 417
+        "line": 794
       },
       {
         "key": "prop:star",
-        "line": 423
+        "line": 800
       },
       {
         "key": "lem:stein",
-        "line": 429
+        "line": 806
       },
       {
         "key": "eq:matching",
-        "line": 473
+        "line": 850
       },
       {
         "key": "eq:star",
-        "line": 475
+        "line": 852
       }
     ],
     "bibliography_entries": [
       {
         "key": "Q",
-        "line": 480
+        "line": 857
       },
       {
         "key": "Bar",
-        "line": 485
+        "line": 862
+      },
+      {
+        "key": "Fsample",
+        "line": 865
+      },
+      {
+        "key": "BarBias",
+        "line": 868
       },
       {
         "key": "BGI",
-        "line": 487
+        "line": 870
       }
     ],
     "citations": [
       {
         "key": "Q",
-        "line": 55
+        "line": 60
       },
       {
         "key": "Q",
-        "line": 72
+        "line": 77
       },
       {
         "key": "Q",
-        "line": 325
+        "line": 330
       },
       {
         "key": "Bar",
-        "line": 334
+        "line": 339
+      },
+      {
+        "key": "Fsample",
+        "line": 448
+      },
+      {
+        "key": "Bar",
+        "line": 468
+      },
+      {
+        "key": "BarBias",
+        "line": 469
+      },
+      {
+        "key": "Fsample",
+        "line": 609
       },
       {
         "key": "BGI",
-        "line": 356
+        "line": 733
       }
     ]
   },
   "latex_log": {
     "path": "papers/higher_coverage.log",
     "completed_pdf_output": true,
-    "reported_page_count": 8,
+    "reported_page_count": 13,
     "warning_policy": "Underfull boxes and other nonfatal warnings are recorded for review; undefined references, required reruns, TeX errors, missing glyphs, and overfull boxes fail validation.",
     "counts": {
       "undefined_or_duplicate_references": 0,
@@ -218,7 +301,7 @@
       "tex_errors": 0,
       "missing_characters": 0,
       "overfull_boxes": 0,
-      "underfull_boxes": 1,
+      "underfull_boxes": 0,
       "other_warnings": 0
     },
     "undefined_or_duplicate_references": [],
@@ -226,17 +309,12 @@
     "tex_errors": [],
     "missing_characters": [],
     "overfull_boxes": [],
-    "underfull_boxes": [
-      {
-        "line": 661,
-        "text": "Underfull \\hbox (badness 10000) in paragraph at lines 485--487"
-      }
-    ],
+    "underfull_boxes": [],
     "other_warnings": []
   },
   "pdf": {
     "path": "papers/higher_coverage.pdf",
-    "page_count": 8,
+    "page_count": 13,
     "metadata": {
       "format": "PDF 1.7",
       "title": "",
@@ -244,9 +322,9 @@
       "subject": "",
       "keywords": "",
       "creator": "LaTeX with hyperref",
-      "producer": "pdfTeX-1.40.26",
-      "creationDate": "D:20261127041003-05'00'",
-      "modDate": "D:20261127041003-05'00'",
+      "producer": "pdfTeX-1.40.28",
+      "creationDate": "D:20261202221219-05'00'",
+      "modDate": "D:20261202221219-05'00'",
       "trapped": "",
       "encryption": null
     },
@@ -262,7 +340,7 @@
         "page": 1,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 2085,
+        "text_character_count": 2450,
         "running_header_expected": false,
         "running_header_present": false,
         "margin_outlier_count": 0
@@ -307,7 +385,7 @@
         "page": 6,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3012,
+        "text_character_count": 3083,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -316,7 +394,7 @@
         "page": 7,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3669,
+        "text_character_count": 3329,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -325,7 +403,52 @@
         "page": 8,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 1212,
+        "text_character_count": 3310,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 9,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3670,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 10,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 2816,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 11,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3067,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 12,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3674,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 13,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 1760,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -338,18 +461,18 @@
   "files": [
     {
       "path": "papers/higher_coverage.tex",
-      "size_bytes": 25682,
-      "sha256": "52b0e35753b2634b6c2023494824c29262404dbaee7e01fb99282579d12964ba"
+      "size_bytes": 45486,
+      "sha256": "137b4f1781bf1050873a93b8ed29fa84b6ff2022f278eed8c8930b44b62bac11"
     },
     {
       "path": "papers/higher_coverage.pdf",
-      "size_bytes": 341989,
-      "sha256": "100786019acf74f1d57ceb1864811654aaf0f35ede9a15fcf65a159d0825d4c9"
+      "size_bytes": 399520,
+      "sha256": "b940458f528ae550f0632a76d6e83029a8b8b04abd32e63ef0f4207fd1d5b9c8"
     },
     {
       "path": "papers/higher_coverage.log",
-      "size_bytes": 27399,
-      "sha256": "29057fdc61a50f1232603b998419104dd540b5e4623652c0a952fea3264b0caa"
+      "size_bytes": 26889,
+      "sha256": "17eb84f611c7f9e9fb2bf28d3d5a284840ae37e0c18aa407b8ae8424d4470b83"
     },
     {
       "path": "scripts/validate_manuscript.py",
@@ -363,13 +486,18 @@
     },
     {
       "path": "scripts/verify_fixed_sample.py",
-      "size_bytes": 38653,
-      "sha256": "d7c2d255985cb090635696ba99aa328e6bab23b7f09d3e4b963462b4b7eb0e18"
+      "size_bytes": 42221,
+      "sha256": "07835c8d18724ea24ec26fb9c2a8b55e94985ea4fd0d483041f1f773a77b7f76"
     },
     {
       "path": "scripts/verify_higher_coverage.py",
-      "size_bytes": 13432,
-      "sha256": "a960d299a14d6bbf882a9d3c2866eb6e7c67e1315b79117fea256b24876c6a08"
+      "size_bytes": 18433,
+      "sha256": "80ba7d76a3896f240305b850cd4e97a33a73c26f8c33a66e33fd442007f4aa8d"
+    },
+    {
+      "path": "scripts/verify_incidence_bridges.py",
+      "size_bytes": 19132,
+      "sha256": "3d4830a87ea6bbedbf2305f8c7146bdf42f5e3c2e9f8f5b09e329292460c4ab4"
     },
     {
       "path": "scripts/verify_optimal_rate.py",
@@ -378,8 +506,8 @@
     },
     {
       "path": "scripts/verify_pair_coupling.py",
-      "size_bytes": 13940,
-      "sha256": "f6adc7d090be559c3485711aff80155622ee834119e2085aca0b2fc35d5089ab"
+      "size_bytes": 22881,
+      "sha256": "c9067650f47f5cc1151d072ece2e19c88e2f107f8b486baed32e2ec5e366725d"
     },
     {
       "path": "scripts/verify_quantitative_extensions.py",
@@ -393,8 +521,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 4137,
-      "sha256": "c63b35f81826ebd9c069d10852f379655399505d0fc7003644fc7ce3442631c5"
+      "size_bytes": 4293,
+      "sha256": "ce48e25e5eb68eb18ae233a50422b65d4d4147cfcd5281d8b20684f1ee069d1e"
     },
     {
       "path": "requirements.txt",

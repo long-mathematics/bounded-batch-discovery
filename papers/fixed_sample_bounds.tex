@@ -25,7 +25,7 @@
 \newcommand{\Normal}{\mathcal N(0,1)}
 \title{Fixed-sample zero-free bounds for bounded-batch discovery}
 \author{Christopher D. Long}
-\date{November 26, 2026\\[3pt]\small Research draft}
+\date{December 2, 2026\\[3pt]\small Research draft}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -38,15 +38,19 @@ Michelen and Sahasrabudhe then gives a uniform Kolmogorov bound
 $CW\log(n+2)/s_n$, where $s_n^2$ is the actual fixed-sample variance.
 The statements allow a countable species space, arbitrary overlap,
 independent batches with different laws, and signed weights under an
-absolute-weight bound. For iid nonnegative-weight models we also prove
-uniform operator bounds for the canonical Hoeffding kernels. The optimal
+absolute-weight bound. For iid batches, nonnegative weights, and at most $B$ positive-weight
+species per batch, an entropy inequality for incidence histories and an even-order
+Hoeffding variance bound improve the rate to $CW\log(B+2)/s_n$. In
+particular iid singleton and pair batches have the optimal order at all
+variance scales. We also prove uniform operator bounds for the canonical
+Hoeffding kernels. For the larger signed and nonidentical class the optimal
 order follows when $s_n^2\ge\eta nW^2$, with a constant depending on
 $\eta>0$. A
 two-community construction with batches of size two rules out any
 universal zero-free sector about the entire positive real axis for the
 probability generating function. This obstruction does not disprove the
-conjectured optimal rate $CW/s_n$. Removing the logarithm remains open
-here; a precise sufficient actual-variance moment estimate is identified.
+conjectured optimal rate $CW/s_n$. A cardinality-independent constant for iid batches with nonnegative weights and an
+optimal bound for the full signed, nonidentical class remain open.
 \end{abstract}
 
 \section{Results and scope}\label{sec:results}
@@ -102,15 +106,18 @@ normal approximation. The iid mean and residual-variance corrections in
 \cite[Section~7]{LongQuantitative} are compatible with this result, but
 do not by themselves prove \eqref{eq:lograte} or remove its logarithm.
 
-\subsection*{The optimal target remains open}
-Even for iid nonnegative-weight batches, we have not proved the uniform
+\subsection*{Fixed cardinality and the remaining uniform target}
+For iid nonnegative-weight batches with unrestricted cardinality, we have
+not proved the uniform
 bound
 \begin{equation}\label{eq:target}
  \dK\left(\frac{D_{h,n}-\E D_{h,n}}{s_{h,n}},Z\right)
  \le\min\{1,CW/s_{h,n}\}.
 \end{equation}
 Section~\ref{sec:criterion} gives an explicit sufficient analytic estimate
-for this target. Section~\ref{sec:hoeffding} proves an additional
+for this target. Theorem~\ref{thm:card} below establishes it for iid
+nonnegative weights and any fixed bound on positive-weight cardinality,
+including pairs, with a constant depending only on that bound. Section~\ref{sec:hoeffding} proves an additional
 operator bound, but does not assert that separate bounds on individual
 Hoeffding orders control all their mixed cumulants. Section~\ref{sec:sector}
 disproves a full-sector strengthening of \eqref{eq:disk}; it supplies no
@@ -615,6 +622,197 @@ Michelen--Sahasrabudhe \cite[Theorem~11.4]{MS} show that a disk hypothesis
 alone can require a logarithm for general distributions; removing it here
 requires additional batch structure.
 
+\begin{lemma}[Harmonic transfer with a variance proxy]\label{lem:variance-proxy}
+Let $X$ be centered with $\sigma^2=\Var X>0$. Suppose its MGF is
+analytic and nonzero on $|z|<r_0$ and
+$\log\E e^{\theta X}\le A\sigma^2\theta^2$ on $|\theta|\le a$.
+Then for an absolute $C$, writing $\rho=\min\{a,r_0/2\}$,
+\[
+ \dK(X/\sigma,Z)\le
+ \min\{1,C\log(A+2)/(\rho\sigma)\}.
+\]
+\end{lemma}
+\begin{proof}
+Scale $Y=\rho X$ and $\tau^2=\rho^2\sigma^2$.
+Let $K$ denote the analytic logarithm of the MGF of $Y$, with $K(0)=0$.
+The modulus inequality gives $\operatorname{Re}K\le A\tau^2$ on
+$|z|\le1$. Harnack's inequality for $A\tau^2-\operatorname{Re}K$
+gives $|\operatorname{Re}K|\le 2A\tau^2$ on $|z|\le1/2$.
+Use \eqref{eq:MS-boundary}--\eqref{eq:MS-cumulants} with the symmetric,
+weakly positive $u(q)=\operatorname{Re}K(\log q)$, $R=e^{1/4}$,
+$r=e^{1/8}$, $\delta=d/\log(A+2)$, $\epsilon=\delta/4$, and
+$b=\tau^2\epsilon^2/4096$. A sufficiently small absolute $d>0$
+puts $S_R(\delta)$ inside $|\log q|<1/2$ and
+$B(1,\epsilon)$ inside $S_r(\delta/2)$, and ensures
+\[
+ (r/R)^{1/\delta}\,2A\tau^2
+ = 2A(A+2)^{-1/(8d)}\tau^2\le3b/8.
+\]
+Indeed $A+2\ge2$, and $\log^2(A+2)\le(A+2)^2$, while
+$2^{3-1/(8d)}/d^2\to0$ as $d\downarrow0$. The variance term in
+\eqref{eq:MS-cumulants} equals $\tau^2\epsilon^2/2048>b$.
+The cited harmonic bound gives $C/(\epsilon\tau)$.
+\end{proof}
+
+\section{An iid bound in terms of batch cardinality}\label{sec:iid-card}
+
+\begin{theorem}\label{thm:card}
+Suppose the draws are iid, $h_i\ge0$, and at most $B\ge1$ positive-weight
+species occur in any supported batch. With $D=D_{h,n}$ and $s^2=\Var D$,
+there are absolute $c,C>0$ such that
+\begin{align}
+ \log\E e^{\theta(D-\E D)}&\le CBs^2\theta^2
+                         &&(|\theta|\le c/W),\label{eq:card-mgf}\\
+ \dK((D-\E D)/s,Z)&\le \min\{1,CW\log(B+2)/s\}
+                         &&(s>0).\label{eq:card-rate}
+\end{align}
+Thus iid weighted singleton and pair discovery has rate $CW/s$ at every
+positive variance, with no restriction on the pair graph or the draw law.
+The statistic here counts first discoveries after exactly $n$ draws.
+\end{theorem}
+
+\begin{lemma}[Product bound for incidence histories]\label{lem:incidence-entropy}
+For independent batches on finitely many species let $H_i$ denote the
+binary hit history of species $i$ across all draws. Suppose $b_i>0$ and
+$\sum_{i\in C}b_i\le1$ for each supported option of each draw. For real
+functions $g_i$ of the individual histories,
+\begin{equation}\label{eq:history-holder}
+ \log\E\exp\Big(\sum_i g_i(H_i)\Big)
+ \le \sum_i \frac{b_i}{7}\log\E\exp\Big(\frac7{b_i}g_i(H_i)\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $K(Q\mid P)$ for relative entropy and
+$d(x,y)=x\log(x/y)-x+y$, with the usual endpoint limits. For
+one batch let $p_i$ and $x_i$ be hit probabilities under the reference
+law $P$ and an arbitrary $Q\ll P$. Given option $C$, output $i\in C$
+with probability $b_i$, assigning remaining probability to a dummy.
+Data processing and $d\ge0$ give
+$\sum_i b_i d(x_i,p_i)\le K(Q\mid P)$. When $p_i\le1/2$,
+\[
+ d(1-x_i,1-p_i)\le (x_i-p_i)^2/(1-p_i)\le 4d(x_i,p_i).
+\]
+The first bound follows from $\log u\le u-1$, the second from
+$\partial_x^2d(x,p)=1/x\ge1$ on $(0,1]$.
+For $p_i>1/2$ use data processing separately on each hit bit and
+$\sum_{p_i>1/2} b_i\le 2\sum_i b_i p_i\le2$.
+Adding the two bounds proves
+$\sum_i b_i K(\mathrm{Ber}(x_i)\mid\mathrm{Ber}(p_i))\le7K(Q\mid P)$.
+
+For an arbitrary joint law $Q$ absolutely continuous with respect to
+the independent draw law $P$, apply this last inequality to each next
+batch conditional on the full past under $Q$. Conditioning only on the
+past of species $i$ mixes the corresponding Bernoulli laws, decreasing
+their average relative entropy by convexity. The chain rule now gives
+$\sum_i b_i K(Q_{H_i}\mid P_{H_i})\le7K(Q\mid P)$.
+The variational formula for the log MGF applied to each marginal and
+then to the full law proves \eqref{eq:history-holder}. This is the
+entropy duality underlying Brascamp--Lieb inequalities \cite{CCE};
+the one-batch channel supplies the incidence-specific hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:card}]
+Start with finitely many species, discarding zero weights and zero hit
+probabilities. For $n=1$ the statistic is a single variable in $[0,W]$,
+and the ordinary bounded-variable MGF estimate proves \eqref{eq:card-mgf}.
+Assume $n\ge2$. Write $p_i=\Pp(i\in A_1)$, $q_i=1-p_i$, and
+$X_i=\sum_{j=1}^n\ind_{\{i\in A_j\}}$. Put
+$L=\{i:p_i\le1/2,\ np_i\le2\}$ and set
+\[
+ u_i=\begin{cases}n(n-1)p_i^2,&i\in L,\\ q_i^n,&i\notin L.\end{cases}
+\]
+First we show that for an absolute $c_1>0$,
+\begin{equation}\label{eq:even-diagonal}
+ s^2\ge c_1\sum_i h_i^2u_i.
+\end{equation}
+Put $m=2\lfloor n/2\rfloor$. Condition on the first $n-m$ draws, and
+apply \eqref{eq:Hoeffding} to the remaining $m$ draws with weights of
+already discovered species set to zero. At every even order the cross
+terms in the squared kernel norm are nonnegative, since they contain
+even powers of single-draw covariances and nonnegative weights. Keep
+the diagonal terms of even order $k\ge2$ and average over the initial
+draws. As $\|\xi_i\|_2^2=p_iq_i$, their total lower bound is
+\begin{align}
+ s^2&\ge\sum_i h_i^2 q_i^{n-m}
+   \sum_{\substack{2\le k\le m\\k\ {\rm even}}}
+        \binom mk q_i^{2(m-k)}(p_iq_i)^k\notag\\
+ &=\frac12\sum_i h_i^2q_i^n[1+(1-2p_i)^m-2q_i^m].
+ \label{eq:even-diagonal-exact}
+\end{align}
+On $L$ the $k=2$ term equals $h_i^2\binom m2p_i^2q_i^{n+m-2}$.
+Here $q_i^{2n}\ge e^{-4np_i}\ge e^{-8}$ and
+$\binom m2\ge n(n-1)/6$. On the complementary set,
+$q_i^m\le\max(1/4,e^{-4/3})$ since $m\ge2n/3$, and
+$(1-2p_i)^m\ge0$. These estimates prove \eqref{eq:even-diagonal}.
+
+Define $R_i=(X_i-1)_+$ on $L$ and $R_i=\ind_{\{X_i=0\}}$ off $L$.
+There is an absolute $K$ with
+\begin{equation}\label{eq:one-remainder}
+ \log\E e^{t(R_i-\E R_i)}\le K u_i t^2\qquad(|t|\le1).
+\end{equation}
+Indeed the left side is at most
+$t^2\E[R_i^2e^{R_i}]/2$ by Taylor's inequality and $\log v\le v-1$.
+On $L$, $R_i^2\le X_i(X_i-1)$ and the binomial factorial moment gives
+\[
+ \E[X_i(X_i-1)e^{X_i}]
+ =n(n-1)p_i^2 e^2(1+p_i(e-1))^{n-2}\le u_i e^{2+2(e-1)}.
+\]
+Off $L$ the required expectation is $e q_i^n$.
+
+Let $R=\sum_i h_iR_i$ and
+$b_i=\tfrac12\max\{h_i/W,1/B\}$. Every batch has $b$-weight at most one.
+Also $7h_i/b_i\le14W$ and $7/b_i\le14B$. Applying
+\eqref{eq:history-holder} to $g_i=\theta h_i(R_i-\E R_i)$ and then
+\eqref{eq:one-remainder} and \eqref{eq:even-diagonal} yields
+\[
+ \log\E e^{\theta(R-\E R)}\le C B s^2\theta^2
+ \qquad(|\theta|\le1/(14W)).
+\]
+Taking $\theta\to0$ shows $\Var R\le C B s^2$.
+Now $D=T+\sum_{i\notin L}h_i-R$, where
+$T=\sum_{j=1}^n\sum_{i\in A_j\cap L} h_i$ is a sum of independent
+variables in $[0,W]$. Thus $\Var T\le 2s^2+2\Var R\le C B s^2$.
+For each centered summand $U$ the scalar Taylor bound gives
+$\log\E e^{tU}\le e t^2\E U^2/2$ when $|t|W\le1$.
+Independence for $T$ and Cauchy--Schwarz for the two centered factors
+$T,-R$ give \eqref{eq:card-mgf}, for example with $c=1/28$.
+For countably many species apply this finite conclusion to an exhaustion;
+$0\le D^{(J)}\le nW$ ensures convergence of variances and MGFs.
+
+Applying Lemma~\ref{lem:variance-proxy} to the centered statistic,
+with $r_0=1/(4W)$, $a=c/W$ and $A=CB$, proves \eqref{eq:card-rate}.
+\end{proof}
+
+\begin{corollary}[An unrestricted-cardinality variance condition]\label{cor:effective-proxy}
+For iid batches with nonnegative weights, $n\ge2$, and no cardinality bound,
+use $u_i$ from the proof of Theorem~\ref{thm:card}. Write $U=W\sum_i h_i u_i$.
+Then for absolute $c,C>0$,
+\begin{align*}
+ \log\E e^{\theta(D-\E D)}&\le C(s^2+U)\theta^2 &&(|\theta|\le c/W),\\
+ \dK((D-\E D)/s,Z)&\le\min\{1,CW\log(2+U/s^2)/s\} &&(s>0).
+\end{align*}
+In particular, $U\le K s^2$ gives the rate $C\log(2+K)W/s$.
+\end{corollary}
+\begin{proof}
+Choose $b_i=h_i/W$ for positive weights in \eqref{eq:history-holder}.
+Then $7h_i/b_i=7W$, and \eqref{eq:one-remainder} bounds the log MGF
+of the centered $R$ by $CU\theta^2$. The same independent-sum argument
+for $T$ and Lemma~\ref{lem:variance-proxy} give the result.
+Here $u_i\le 2np_i$ on $L$ and also off $L$ because there $np_i\ge1$.
+Thus $U\le 2nW^2$ and finite-species exhaustion is justified.
+\end{proof}
+
+For singleton, unweighted urns, Hwang and Janson \cite{HJ} previously
+proved a uniform local limit theorem. Theorem~\ref{thm:card} allows
+overlap within a draw and unequal weights. The loss in
+\eqref{eq:card-mgf} comes from comparing the entropy estimate, which
+charges each marginal a reciprocal incidence weight, with the even-order
+diagonal variance. Keeping positive off-diagonal terms in
+\eqref{eq:even-diagonal-exact}'s lower-bound argument may improve this
+comparison. Signed weights can reverse those cross terms; nonidentical
+laws can introduce products of covariances with different signs even at
+even orders. The proof gives neither extension.
+
 \begin{proposition}[The target order cannot be improved uniformly]
 \label{prop:lower}
 There are iid models with batch bound $B$, $s_n/B\to\infty$, and
@@ -644,14 +842,25 @@ continuous distribution. For $s_n\ge B$, the asserted bound follows.
 \section*{Verification and research status}
 The repository includes deterministic finite calculations for the
 categorical partition identity, induced-subgraph ratios, harmonic
-parameters, and the two-community coefficient limit. They supplement
+parameters, and the two-community coefficient limit. Exact rational tests
+also compare the even-order variance lower bound with union-state
+enumeration and check the product inequality for nonmonotone histories. They supplement
 the proofs and do not certify nonvanishing on a continuum, infinite-space
 limits, or universal normal-approximation inequalities. The separate
-internal proof audit records the hypotheses and the unresolved optimal
-step. No peer-review, formal-verification, or exhaustive priority claim
+internal proof audit records the iid theorem and the unresolved
+cardinality-independent, signed, and nonidentical cases. No peer-review, formal-verification, or exhaustive priority claim
 is made for this research draft.
 
 \begin{thebibliography}{9}
+\bibitem{CCE}
+E.~A.~Carlen and D.~Cordero-Erausquin,
+\emph{Subadditivity of the entropy and its relation to Brascamp--Lieb
+type inequalities}, Geom. Funct. Anal. \textbf{19} (2009), 373--405.
+\url{https://arxiv.org/abs/0710.0870}.
+\bibitem{HJ}
+H.-K.~Hwang and S.~Janson, \emph{Local limit theorems for finite and
+infinite urn models}, Ann. Probab. \textbf{36} (2008), 992--1022.
+\href{https://doi.org/10.1214/07-AOP350}{doi:10.1214/07-AOP350}.
 \bibitem{MS}
 M.~Michelen and J.~Sahasrabudhe,
 \emph{Central limit theorems and the geometry of polynomials},

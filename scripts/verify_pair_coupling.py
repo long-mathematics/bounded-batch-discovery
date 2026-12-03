@@ -8,6 +8,7 @@ import itertools
 import json
 import math
 import platform
+from fractions import Fraction
 from importlib.metadata import version
 from pathlib import Path
 from collections import defaultdict
@@ -250,6 +251,163 @@ def forest_checks():
     return rows
 
 
+def mask_checks():
+    """Integer counting-measure Hölder, including the missing center's edge flags."""
+    rows = []
+    for n in (3, 4, 5):
+        edges = list(itertools.combinations(range(n), 2))
+        incident = [sum(1 << e for e, pair in enumerate(edges) if i in pair) for i in range(n)]
+        choices = range(1 << len(edges))
+        for constant in (True, False):
+            factors = [{m: 1 if constant else 1 + (3 * i + m.bit_count() + m) % 5
+                        for m in choices if not m & ~row} for i, row in enumerate(incident)]
+            for dropped in (None, 0):
+                positions = [i for i in range(n) if i != dropped]
+                flag_sum = sum(math.prod(factors[i][m & incident[i]] for i in positions) for m in choices)
+                bound_squared = math.prod(sum(x ** 2 for x in factors[i].values()) for i in positions)
+                if dropped is not None:
+                    bound_squared *= 2 ** (n - 1)
+                ensure(flag_sum ** 2 <= bound_squared, "binary edge-flag Holder inequality")
+                if constant:
+                    ensure(flag_sum ** 2 == bound_squared, "sharp missing-flag counting factor")
+        rows.append({"positions": n, "flag_assignments": len(choices), "integer_comparisons": 4})
+    return rows
+
+
+def diagram_checks():
+    """Exact fourth-moment expansion on a four-vertex conditional Poisson bridge."""
+    edges = list(itertools.combinations(range(4), 2))
+    incident = [sum(1 << e for e, pair in enumerate(edges) if i in pair) for i in range(4)]
+    thresholds = [1, 2, 2, 3]
+    weights = [Fraction(i, 4) for i in (1, 2, 3, 4)]
+    # One terminal occurrence on each edge, independently placed before fraction p.
+    p = Fraction(2, 5)
+    bit_variance = p * (1 - p)
+    states = range(1 << len(edges))
+    probability = [p ** state.bit_count() * (1 - p) ** (len(edges) - state.bit_count())
+                   for state in states]
+    scores = [[h * ((state & mask).bit_count() >= r)
+               for h, mask, r in zip(weights, incident, thresholds)] for state in states]
+    means = [sum(mass * row[i] for mass, row in zip(probability, scores)) for i in range(4)]
+    centered = [[x - mean for x, mean in zip(row, means)] for row in scores]
+    basis = [[math.prod(int(bool(state & (1 << e))) - p for e in range(len(edges))
+                        if mask & (1 << e)) for mask in states] for state in states]
+    coefficient = {}
+    for i, neighborhood in enumerate(incident):
+        for q in range(1, 5):
+            for mask in states:
+                if mask & ~neighborhood:
+                    continue
+                coefficient[i, q, mask] = sum(
+                    mass * row[i] ** q * values[mask]
+                    for mass, row, values in zip(probability, centered, basis)
+                ) / bit_variance ** mask.bit_count()
+
+    total = matching = Fraction(0)
+    signs = set()
+    for powers in itertools.product(range(5), repeat=4):
+        if sum(powers) != 4:
+            continue
+        labels = [i for i, q in enumerate(powers) if q]
+        available = sum(1 << e for e, (i, j) in enumerate(edges) if powers[i] and powers[j])
+        subtotal = Fraction(0)
+        multiplicity = math.factorial(4) // math.prod(math.factorial(q) for q in powers)
+        for mask in states:
+            if mask & ~available:
+                continue
+            degree = [(mask & incident[i]).bit_count() for i in labels]
+            term = bit_variance ** mask.bit_count() * math.prod(
+                coefficient[i, powers[i], mask & incident[i]] for i in labels)
+            subtotal += term
+            if all((powers[i], d) in ((1, 1), (2, 0)) for i, d in zip(labels, degree)):
+                matching += multiplicity * term
+            if len(labels) == 4 and mask.bit_count() >= 3 and min(degree) > 0 and term:
+                signs.add(1 if term > 0 else -1)
+        direct = sum(mass * math.prod(row[i] ** powers[i] for i in labels)
+                     for mass, row in zip(probability, centered))
+        ensure(subtotal == direct, "exact fourth-moment diagram sum at each multiplicity")
+        total += multiplicity * subtotal
+    ensure(signs == {-1, 1}, "nonzero diagrams of both signs")
+    covariance = [[sum(mass * row[i] * row[j] for mass, row in zip(probability, centered))
+                   for j in range(4)] for i in range(4)]
+    disjoint = sum(covariance[i][j] * covariance[a][b]
+                   for i, j, a, b in itertools.product(range(4), repeat=4) if {i, j}.isdisjoint({a, b}))
+    ensure(matching == 3 * disjoint, "Wick terms with disjoint labels across pairs")
+    ensure(total == sum(mass * sum(row) ** 4 for mass, row in zip(probability, centered)),
+           "full exact fourth moment")
+    # Signed exact-frequency scores exercise the absolute-covariance estimates
+    # used in the Wick collision bound, including negative off-diagonal terms.
+    signed = [[(-1) ** i * weights[i] * ((state & incident[i]).bit_count() == thresholds[i])
+               for i in range(4)] for state in states]
+    means = [sum(p * row[i] for p, row in zip(probability, signed)) for i in range(4)]
+    signed_covariance = [
+        [sum(p * (row[i] - means[i]) * (row[j] - means[j]) for p, row in zip(probability, signed))
+         for j in range(4)] for i in range(4)]
+    row_sums = [sum(map(abs, row)) for row in signed_covariance]
+    m = sum(row[i] for i, row in enumerate(signed_covariance))
+    ensure(min(min(row) for row in signed_covariance) < 0, "signed example has negative covariance")
+    ensure(sum(row_sums) <= 2 * m, "absolute covariance budget")
+    ensure(sum(x ** 2 for x in row_sums) <= 4 * max(weights) ** 2 * m, "signed collision budget")
+    return {"method": "Fraction arithmetic, K4 bridge with one occurrence per pair",
+            "signed_absolute_covariance_bound": "exact",
+            "thresholds": thresholds, "configurations": len(states), "multiplicity_vectors": 35,
+            "connected_diagram_signs": sorted(signs), "fourth_moment": str(total),
+            "disjoint_pairing_contribution": str(matching)}
+
+
+def separator_checks():
+    """Exact first-discovery law on a subdivided star with rational void probabilities."""
+    weights = (3, 2, 1, 4, 2, 1, 3)
+    arms = [(1, 2), (3, 4), (5, 6)]
+    edges = [edge for middle, leaf in arms for edge in [(0, middle), (middle, leaf)]]
+    void = [Fraction(a, b) for a, b in [(1, 2), (2, 3), (3, 4), (1, 3), (4, 5), (2, 5)]]
+    arms_law = [defaultdict(Fraction) for _ in arms]
+    full_law = defaultdict(Fraction)
+    residual_law = defaultdict(Fraction)
+    for hits in itertools.product((False, True), repeat=len(edges)):
+        probability = math.prod(1 - q if hit else q for hit, q in zip(hits, void))
+        discovered = set().union(*(edge for edge, hit in zip(edges, hits) if hit))
+        full = sum(weights[i] for i in discovered)
+        residual = full - weights[0] * (0 in discovered)
+        residual_law[residual] += probability
+        full_law[full] += probability
+        for j, arm in enumerate(arms):
+            arms_law[j][sum(weights[i] for i in arm if i in discovered)] += probability
+
+    def convolve(laws):
+        result = {0: Fraction(1)}
+        for law in laws:
+            updated = defaultdict(Fraction)
+            for x, p in result.items():
+                for y, q in law.items():
+                    updated[x + y] += p * q
+            result = updated
+        return result
+
+    def moments(law):
+        mean = sum(x * p for x, p in law.items())
+        return mean, sum((x - mean) ** 2 * p for x, p in law.items())
+
+    def zero_bias_cdf(law, t):
+        mean, variance = moments(law)
+        return -sum((x - mean) * max(t - x, 0) * p for x, p in law.items()) / variance
+
+    ensure(convolve(arms_law) == residual_law, "exact independent arms after root deletion")
+    full_variance = moments(full_law)[1]
+    residual_variance = moments(residual_law)[1]
+    variances = [moments(law)[1] for law in arms_law]
+    ensure(sum(variances) == residual_variance <= full_variance, "exact removal variance")
+    outside_laws = [convolve(arms_law[:j] + arms_law[j + 1:]) for j in range(len(arms))]
+    for t in residual_law:
+        replaced = sum(v * p * zero_bias_cdf(law, t - x)
+                       for v, law, outside in zip(variances, arms_law, outside_laws)
+                       for x, p in outside.items()) / residual_variance
+        ensure(replaced == zero_bias_cdf(residual_law, t), "exact component zero bias at each knot")
+    return {"method": "Fraction enumeration of six Poisson-clock presence indicators",
+            "clock_configurations": 2 ** len(edges), "zero_bias_cdf_knots": len(residual_law),
+            "variance_after_deletion": str(residual_variance), "full_variance": str(full_variance)}
+
+
 def projected_mass_check():
     rows = []
     for r in (16, 64, 256, 1024):
@@ -282,6 +440,8 @@ def main():
         "short_cutoff": check_switch([((0, 1), 1.6), ((0, 2), .9)],
                                      [3, 1, 2], [.5, 1, .25], limit=5),
         "cubic": check_cubic(), "heterogeneous_forest": forest_checks(),
+        "recursive_separator": separator_checks(), "moment_diagrams": diagram_checks(),
+        "binary_diagram_masks": mask_checks(),
         "projected_switch_mass": projected_mass_check()}
     report["status"] = "passed"
     report["metadata"] = {

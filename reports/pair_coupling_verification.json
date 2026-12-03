@@ -6,29 +6,29 @@
       "dK": 0.26722267108284087,
       "cdf_criterion_upper": 1.6534053412604093,
       "truncated_crossing_sup": 0.39673500958818786,
-      "truncated_signed_anchor_sup": 0.020256617406732347,
+      "truncated_signed_anchor_sup": 0.020256617406732375,
       "omitted_length_weight_upper": 6.2839963068113795e-15,
       "uniform_point_cdf_error": 1.0547118733938987e-14,
       "variance": 0.504403386863448,
       "first_cost": 0.5044033868634428,
       "step_test_error": 2.4980018054066022e-15,
-      "second_cost": 0.705402692901895,
+      "second_cost": 0.7054026929018952,
       "second_cost_upper_bound": 1.6236030295109736,
       "second_cost_truncation_error_upper": 1.570999076702845e-14
     },
     {
       "contains_triangle": true,
       "upper_poisson_cutoff": 19,
-      "dK": 0.15580658768159344,
-      "cdf_criterion_upper": 1.616692757145914,
-      "truncated_crossing_sup": 0.5645733037115013,
-      "truncated_signed_anchor_sup": 0.02843791337154014,
+      "dK": 0.1558065876815935,
+      "cdf_criterion_upper": 1.6166927571459142,
+      "truncated_crossing_sup": 0.5645733037115014,
+      "truncated_signed_anchor_sup": 0.028437913371540086,
       "omitted_length_weight_upper": 4.439307451730562e-16,
-      "uniform_point_cdf_error": 5.551115123125783e-16,
-      "variance": 0.7336102849003118,
+      "uniform_point_cdf_error": 4.440892098500626e-16,
+      "variance": 0.7336102849003119,
       "first_cost": 0.7336102849003108,
-      "step_test_error": 2.220446049250313e-16,
-      "second_cost": 1.0590857403317355,
+      "step_test_error": 2.7755575615628914e-16,
+      "second_cost": 1.0590857403317357,
       "second_cost_upper_bound": 3.1221476336598957,
       "second_cost_truncation_error_upper": 1.1098268629326404e-15
     }
@@ -38,14 +38,14 @@
     "upper_poisson_cutoff": 85,
     "dK": 0.355355539943532,
     "cdf_criterion_upper": 2.00000000000003,
-    "truncated_crossing_sup": 0.9970514493026652,
+    "truncated_crossing_sup": 0.9970514493026653,
     "truncated_signed_anchor_sup": 7.438494264988549e-15,
     "omitted_length_weight_upper": 2.0279541892815957e-22,
     "uniform_point_cdf_error": 7.549516567451064e-15,
     "variance": 0.9970514493026577,
-    "first_cost": 0.9970514493026652,
-    "step_test_error": 0.0,
-    "second_cost": 1.9941028986053304,
+    "first_cost": 0.9970514493026653,
+    "step_test_error": 5.551115123125783e-17,
+    "second_cost": 1.9941028986053306,
     "second_cost_upper_bound": 3.5208379303500097,
     "second_cost_truncation_error_upper": 4.0559083785631914e-22
   },
@@ -66,11 +66,11 @@
     "second_cost_truncation_error_upper": 0.03892941446516993
   },
   "cubic": {
-    "cubic": 0.07153631657289142,
+    "cubic": 0.07153631657289143,
     "repeated": 0.11896431541966407,
     "paths": -0.041008519582432804,
-    "triangles": -0.0064194792643401995,
-    "error": 3.5214886562329184e-16
+    "triangles": -0.006419479264340201,
+    "error": 3.677613769070831e-16
   },
   "heterogeneous_forest": [
     {
@@ -87,21 +87,63 @@
     },
     {
       "components": 12,
-      "variance": 16.589674803992096,
-      "dK": 0.04943726917975899,
-      "dK_sqrtV_over_W": 0.10068004800424235
+      "variance": 16.589674803992104,
+      "dK": 0.04943726917975855,
+      "dK_sqrtV_over_W": 0.10068004800424146
     },
     {
       "components": 30,
-      "variance": 41.4741870099802,
-      "dK": 0.03133980208963483,
-      "dK_sqrtV_over_W": 0.10091487688667959
+      "variance": 41.47418700998024,
+      "dK": 0.0313398020896315,
+      "dK_sqrtV_over_W": 0.10091487688666892
     },
     {
       "components": 60,
-      "variance": 82.94837401996028,
-      "dK": 0.022153089133284287,
-      "dK_sqrtV_over_W": 0.10088073502085615
+      "variance": 82.94837401996041,
+      "dK": 0.02215308913327596,
+      "dK_sqrtV_over_W": 0.10088073502081832
+    }
+  ],
+  "recursive_separator": {
+    "method": "Fraction enumeration of six Poisson-clock presence indicators",
+    "clock_configurations": 64,
+    "zero_bias_cdf_knots": 14,
+    "variance_after_deletion": "65479/5625",
+    "full_variance": "348181/22500"
+  },
+  "moment_diagrams": {
+    "method": "Fraction arithmetic, K4 bridge with one occurrence per pair",
+    "signed_absolute_covariance_bound": "exact",
+    "thresholds": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "configurations": 64,
+    "multiplicity_vectors": 35,
+    "connected_diagram_signs": [
+      -1,
+      1
+    ],
+    "fourth_moment": "4801311/10000000",
+    "disjoint_pairing_contribution": "160673787/781250000"
+  },
+  "binary_diagram_masks": [
+    {
+      "positions": 3,
+      "flag_assignments": 8,
+      "integer_comparisons": 4
+    },
+    {
+      "positions": 4,
+      "flag_assignments": 64,
+      "integer_comparisons": 4
+    },
+    {
+      "positions": 5,
+      "flag_assignments": 1024,
+      "integer_comparisons": 4
     }
   ],
   "projected_switch_mass": [
@@ -124,8 +166,8 @@
   ],
   "status": "passed",
   "metadata": {
-    "script_sha256": "f6adc7d090be559c3485711aff80155622ee834119e2085aca0b2fc35d5089ab",
-    "python_version": "3.12.14",
+    "script_sha256": "c9067650f47f5cc1151d072ece2e19c88e2f107f8b486baed32e2ec5e366725d",
+    "python_version": "3.12.16",
     "package_versions": {
       "numpy": "2.3.5",
       "scipy": "1.17.0"

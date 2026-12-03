@@ -2,226 +2,362 @@
   "schema_version": 1,
   "description": "Automated manuscript integrity and text-geometry checks; not mathematical proof or visual review.",
   "environment": {
-    "python_version": "3.12.14",
+    "python_version": "3.12.16",
     "pymupdf_version": "1.26.6"
   },
   "source": {
     "path": "papers/pair_indicator_coupling.tex",
     "scope": "Literal label/reference/citation/bibitem commands after masking comments.",
-    "label_count": 15,
-    "reference_count": 25,
-    "bibliography_entry_count": 3,
-    "citation_count": 4,
+    "label_count": 29,
+    "reference_count": 40,
+    "bibliography_entry_count": 5,
+    "citation_count": 6,
     "duplicate_labels": [],
     "duplicate_bibliography_keys": [],
     "missing_reference_targets": [],
     "missing_citation_targets": [],
     "unused_labels": [
+      "c:hyperseparators",
+      "c:joint-pair",
       "p:obstruct",
-      "sec:blocks"
+      "sec:blocks",
+      "sec:moment-clt",
+      "sec:separators"
     ],
     "uncited_bibliography_keys": [],
     "labels": [
       {
         "key": "t:cost",
-        "line": 52
-      },
-      {
-        "key": "e:identity",
-        "line": 57
-      },
-      {
-        "key": "e:cost",
         "line": 58
       },
       {
+        "key": "e:identity",
+        "line": 63
+      },
+      {
+        "key": "e:cost",
+        "line": 64
+      },
+      {
         "key": "t:block",
-        "line": 70
+        "line": 76
       },
       {
         "key": "e:sym",
-        "line": 92
+        "line": 98
       },
       {
         "key": "e:bessel",
-        "line": 105
+        "line": 111
       },
       {
         "key": "t:cubic",
-        "line": 171
+        "line": 177
       },
       {
         "key": "sec:blocks",
-        "line": 205
+        "line": 211
       },
       {
         "key": "e:moments",
-        "line": 218
+        "line": 224
       },
       {
         "key": "e:smooth",
-        "line": 229
+        "line": 235
       },
       {
         "key": "e:concentration",
-        "line": 243
+        "line": 249
       },
       {
         "key": "e:steinvariation",
-        "line": 271
+        "line": 277
+      },
+      {
+        "key": "sec:separators",
+        "line": 327
+      },
+      {
+        "key": "t:separators",
+        "line": 343
+      },
+      {
+        "key": "c:hyperseparators",
+        "line": 368
+      },
+      {
+        "key": "e:sep-moments",
+        "line": 388
+      },
+      {
+        "key": "e:sep-tensor",
+        "line": 404
+      },
+      {
+        "key": "e:sep-step",
+        "line": 417
+      },
+      {
+        "key": "e:sep-collision",
+        "line": 447
+      },
+      {
+        "key": "e:sep-ac",
+        "line": 457
+      },
+      {
+        "key": "sec:moment-clt",
+        "line": 522
+      },
+      {
+        "key": "t:allgraphs",
+        "line": 524
+      },
+      {
+        "key": "e:all-moments",
+        "line": 534
+      },
+      {
+        "key": "c:signed-moments",
+        "line": 752
+      },
+      {
+        "key": "c:joint-pair",
+        "line": 799
+      },
+      {
+        "key": "sec:remainder",
+        "line": 850
       },
       {
         "key": "e:gap",
-        "line": 329
+        "line": 858
       },
       {
         "key": "e:criterion",
-        "line": 347
+        "line": 876
       },
       {
         "key": "p:obstruct",
-        "line": 371
+        "line": 900
       }
     ],
     "references": [
       {
         "key": "e:cost",
-        "line": 60
-      },
-      {
-        "key": "e:cost",
         "line": 66
       },
       {
+        "key": "e:cost",
+        "line": 72
+      },
+      {
         "key": "t:block",
-        "line": 81
+        "line": 87
       },
       {
         "key": "e:identity",
-        "line": 95
+        "line": 101
       },
       {
         "key": "t:cost",
-        "line": 110
+        "line": 116
       },
       {
         "key": "e:sym",
-        "line": 147
+        "line": 153
       },
       {
         "key": "e:bessel",
-        "line": 149
+        "line": 155
       },
       {
         "key": "t:cost",
-        "line": 167
+        "line": 173
       },
       {
         "key": "e:bessel",
-        "line": 199
+        "line": 205
       },
       {
         "key": "t:cubic",
-        "line": 203
+        "line": 209
       },
       {
         "key": "t:block",
-        "line": 206
+        "line": 212
       },
       {
         "key": "e:smooth",
-        "line": 239
+        "line": 245
       },
       {
         "key": "e:moments",
-        "line": 253
+        "line": 259
       },
       {
         "key": "t:block",
-        "line": 257
-      },
-      {
-        "key": "e:smooth",
         "line": 263
       },
       {
+        "key": "e:smooth",
+        "line": 269
+      },
+      {
         "key": "e:concentration",
-        "line": 268
+        "line": 274
       },
       {
         "key": "e:steinvariation",
-        "line": 292
+        "line": 298
       },
       {
         "key": "e:steinvariation",
-        "line": 297
+        "line": 303
       },
       {
         "key": "e:moments",
-        "line": 305
+        "line": 311
+      },
+      {
+        "key": "t:separators",
+        "line": 372
+      },
+      {
+        "key": "e:sep-moments",
+        "line": 402
+      },
+      {
+        "key": "e:sep-step",
+        "line": 431
+      },
+      {
+        "key": "e:sep-tensor",
+        "line": 436
+      },
+      {
+        "key": "e:sep-step",
+        "line": 436
+      },
+      {
+        "key": "e:sep-collision",
+        "line": 463
+      },
+      {
+        "key": "e:sep-ac",
+        "line": 463
+      },
+      {
+        "key": "e:sep-tensor",
+        "line": 486
+      },
+      {
+        "key": "e:sep-ac",
+        "line": 489
+      },
+      {
+        "key": "sec:remainder",
+        "line": 494
+      },
+      {
+        "key": "e:all-moments",
+        "line": 717
+      },
+      {
+        "key": "e:sep-moments",
+        "line": 722
+      },
+      {
+        "key": "e:all-moments",
+        "line": 737
+      },
+      {
+        "key": "t:allgraphs",
+        "line": 759
+      },
+      {
+        "key": "c:signed-moments",
+        "line": 836
       },
       {
         "key": "e:identity",
-        "line": 325
+        "line": 854
       },
       {
         "key": "e:identity",
-        "line": 356
+        "line": 885
       },
       {
         "key": "t:cost",
-        "line": 364
+        "line": 893
       },
       {
         "key": "e:criterion",
-        "line": 365
+        "line": 894
       },
       {
         "key": "t:block",
-        "line": 400
+        "line": 929
       },
       {
         "key": "e:gap",
-        "line": 404
+        "line": 933
       }
     ],
     "bibliography_entries": [
       {
         "key": "previous",
-        "line": 408
+        "line": 939
+      },
+      {
+        "key": "Finner",
+        "line": 943
+      },
+      {
+        "key": "GoldsteinL1",
+        "line": 946
       },
       {
         "key": "BC",
-        "line": 412
+        "line": 949
       },
       {
         "key": "MR",
-        "line": 415
+        "line": 952
       }
     ],
     "citations": [
       {
         "key": "previous",
-        "line": 65
+        "line": 71
       },
       {
         "key": "previous",
-        "line": 202
+        "line": 208
       },
       {
         "key": "MR",
-        "line": 246
+        "line": 252
       },
       {
         "key": "BC",
-        "line": 247
+        "line": 253
+      },
+      {
+        "key": "Finner",
+        "line": 380
+      },
+      {
+        "key": "GoldsteinL1",
+        "line": 440
       }
     ]
   },
   "latex_log": {
     "path": "papers/pair_indicator_coupling.log",
     "completed_pdf_output": true,
-    "reported_page_count": 7,
+    "reported_page_count": 14,
     "warning_policy": "Underfull boxes and other nonfatal warnings are recorded for review; undefined references, required reruns, TeX errors, missing glyphs, and overfull boxes fail validation.",
     "counts": {
       "undefined_or_duplicate_references": 0,
@@ -242,7 +378,7 @@
   },
   "pdf": {
     "path": "papers/pair_indicator_coupling.pdf",
-    "page_count": 7,
+    "page_count": 14,
     "metadata": {
       "format": "PDF 1.7",
       "title": "",
@@ -250,9 +386,9 @@
       "subject": "",
       "keywords": "",
       "creator": "LaTeX with hyperref",
-      "producer": "pdfTeX-1.40.26",
-      "creationDate": "D:20261127041010-05'00'",
-      "modDate": "D:20261127041010-05'00'",
+      "producer": "pdfTeX-1.40.28",
+      "creationDate": "D:20261202221740-05'00'",
+      "modDate": "D:20261202221740-05'00'",
       "trapped": "",
       "encryption": null
     },
@@ -268,7 +404,7 @@
         "page": 1,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 2421,
+        "text_character_count": 2640,
         "running_header_expected": false,
         "running_header_present": false,
         "margin_outlier_count": 0
@@ -277,7 +413,7 @@
         "page": 2,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 2813,
+        "text_character_count": 2752,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -286,7 +422,7 @@
         "page": 3,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3578,
+        "text_character_count": 3622,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -295,7 +431,7 @@
         "page": 4,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 2873,
+        "text_character_count": 2719,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -304,7 +440,7 @@
         "page": 5,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3197,
+        "text_character_count": 3258,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -313,7 +449,7 @@
         "page": 6,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 3214,
+        "text_character_count": 2946,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -322,7 +458,70 @@
         "page": 7,
         "width_pt": 612.0,
         "height_pt": 792.0,
-        "text_character_count": 1474,
+        "text_character_count": 2865,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 8,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3186,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 9,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3901,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 10,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3081,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 11,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3812,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 12,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3849,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 13,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 2618,
+        "running_header_expected": true,
+        "running_header_present": true,
+        "margin_outlier_count": 0
+      },
+      {
+        "page": 14,
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "text_character_count": 3571,
         "running_header_expected": true,
         "running_header_present": true,
         "margin_outlier_count": 0
@@ -335,18 +534,18 @@
   "files": [
     {
       "path": "papers/pair_indicator_coupling.tex",
-      "size_bytes": 23741,
-      "sha256": "71503182aeb43a8ba2aeac6a5a9b9c637371525fa4c104f9924ab719d59c26c3"
+      "size_bytes": 52029,
+      "sha256": "45ea2171f0568fc160033433581d63259ebdd85e154d813df228bbe9cd94dcf5"
     },
     {
       "path": "papers/pair_indicator_coupling.pdf",
-      "size_bytes": 318006,
-      "sha256": "c714cf2dc45cc596f87cd379d965efb2ed3ede674993bc85832c962aa5f6f4f9"
+      "size_bytes": 385905,
+      "sha256": "6f14e45efa56249e81c29a877b6644f8afb16b1eaa6ea26a88a359d04b157c62"
     },
     {
       "path": "papers/pair_indicator_coupling.log",
-      "size_bytes": 26737,
-      "sha256": "f9fb8513063edf613077c29134d8979d187350ade7b1c192c1c53e1b0d5ae780"
+      "size_bytes": 26367,
+      "sha256": "18e759c42e925fb2e812e495eac7100bd274608e7931d782e9a8ff03b9947f23"
     },
     {
       "path": "scripts/validate_manuscript.py",
@@ -360,13 +559,18 @@
     },
     {
       "path": "scripts/verify_fixed_sample.py",
-      "size_bytes": 38653,
-      "sha256": "d7c2d255985cb090635696ba99aa328e6bab23b7f09d3e4b963462b4b7eb0e18"
+      "size_bytes": 42221,
+      "sha256": "07835c8d18724ea24ec26fb9c2a8b55e94985ea4fd0d483041f1f773a77b7f76"
     },
     {
       "path": "scripts/verify_higher_coverage.py",
-      "size_bytes": 13432,
-      "sha256": "a960d299a14d6bbf882a9d3c2866eb6e7c67e1315b79117fea256b24876c6a08"
+      "size_bytes": 18433,
+      "sha256": "80ba7d76a3896f240305b850cd4e97a33a73c26f8c33a66e33fd442007f4aa8d"
+    },
+    {
+      "path": "scripts/verify_incidence_bridges.py",
+      "size_bytes": 19132,
+      "sha256": "3d4830a87ea6bbedbf2305f8c7146bdf42f5e3c2e9f8f5b09e329292460c4ab4"
     },
     {
       "path": "scripts/verify_optimal_rate.py",
@@ -375,8 +579,8 @@
     },
     {
       "path": "scripts/verify_pair_coupling.py",
-      "size_bytes": 13940,
-      "sha256": "f6adc7d090be559c3485711aff80155622ee834119e2085aca0b2fc35d5089ab"
+      "size_bytes": 22881,
+      "sha256": "c9067650f47f5cc1151d072ece2e19c88e2f107f8b486baed32e2ec5e366725d"
     },
     {
       "path": "scripts/verify_quantitative_extensions.py",
@@ -390,8 +594,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 4137,
-      "sha256": "c63b35f81826ebd9c069d10852f379655399505d0fc7003644fc7ce3442631c5"
+      "size_bytes": 4293,
+      "sha256": "ce48e25e5eb68eb18ae233a50422b65d4d4147cfcd5281d8b20684f1ee069d1e"
     },
     {
       "path": "requirements.txt",

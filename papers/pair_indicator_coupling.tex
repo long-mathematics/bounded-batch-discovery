@@ -25,7 +25,7 @@
 \setlength{\emergencystretch}{1em}
 \title{Indicator switching for Poissonized pair coverage}
 \author{Christopher D. Long}
-\date{November 27, 2026}
+\date{December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,7 +35,13 @@ bound $3W V$. This bound includes the fluctuations of every affected neighbor.
 It decreases to $2WV$ on triangle-free graphs. A separate expansion gives
 $|\kappa_3(Y)|\le4WV$ on the full class. We prove the threshold-uniform Kolmogorov bound
 $CW/\sqrt V$ on arbitrary unions of stars, allowing heterogeneous component sizes,
-variances and thresholds. The full pair-graph Kolmogorov problem remains open.
+variances and thresholds. Recursive vertex separators extend the optimal rate to
+bounded tree-depth and give $C(k+1)W\log(2+V/W^2)/\sqrt V$ on graphs of
+treewidth $k$, uniformly in all thresholds. A signed expansion of moments
+then proves a threshold-uniform CLT on every pair graph whenever $V/W^2$
+diverges, with error $C\sqrt{\log(2+L)/L}$ for $L=\log(e+V/W^2)$.
+The optimal Kolmogorov
+rate on unrestricted graphs remains open.
 \end{abstract}
 
 \section{Setting and statements}
@@ -318,7 +324,530 @@ independent component groups. Domination by the total Poisson count gives the
 countable extension.
 \end{proof}
 
-\section{The general coupling remainder}
+\section{Recursive separators and threshold-uniform approximation}\label{sec:separators}
+
+For a set of retained vertices $U$ put $m(U)=\sum_{i\in U}h_i^2v_i$.
+Deleting vertices means omitting their score terms. The clocks themselves
+are retained with their original laws. In particular an edge from a
+deleted vertex to a retained one becomes a singleton clock for the latter.
+
+Fix $a\ge W$. Start with the connected components as separate roots.
+At each nonterminal node $U$, remove a vertex set of total weight $b_U$
+and take the connected components left inside $U$ as its children.
+A node can be terminal when $m(U)\le a^2$. Let $A$ bound the sum of
+the removal weights on each root-to-terminal path, including any final
+removal that leaves an empty graph. For a finite graph the construction
+ends after finitely many removals. The allowance for terminal components
+of small variance can be omitted by continuing down to the empty graph.
+
+\begin{theorem}[Recursive separators]\label{t:separators}
+In the pair model with the preceding decomposition,
+\[
+ \dK\big((Y-\E Y)/\sqrt V,\Nlaw\big)
+ \le \min\{1,C(a+A)/\sqrt V\}
+\]
+with an absolute constant. In particular, if the graph has tree-depth
+$d$, one may take $a=W$, $A\le dW$. If it has treewidth $k$, then
+\[
+ \dK\big((Y-\E Y)/\sqrt V,\Nlaw\big)
+ \le \min\!\left\{1,\frac{C(k+1)W}{\sqrt V}
+                   \log(2+V/W^2)\right\}.
+\]
+Both bounds allow unbounded degrees and heterogeneous thresholds.
+\end{theorem}
+
+For example, join a root to $n$ intermediate vertices and give each
+intermediate vertex $n$ private leaves, all of unit weight. Deleting
+the root leaves $n$ stars, and deleting one center in each star leaves
+isolated vertices. The path budget is at most three, although a matching
+of $n$ center--leaf edges forces vertex-cover weight at least $n$ in
+the original component. On all forests the treewidth bound gives a CLT
+as soon as $V/W^2\to\infty$, without any threshold restriction. Its
+logarithmic factor for unrestricted forest depth remains open.
+
+\begin{cor}[Bounded hyperedge size]\label{c:hyperseparators}
+For independent Poisson clocks of finite total mean with at most $B$
+species per batch, join two species whenever they share a positive-rate
+batch. Apply the same decomposition to this graph. Both conclusions of
+Theorem~\ref{t:separators} hold with a constant $C_B$ depending only
+on $B$. The weights are nonnegative and sum to at most $W$ on each batch.
+\end{cor}
+
+\paragraph{Variance and moments on every retained set.}
+We prove the statements together, taking $B=2$ in the theorem.
+For the centered score $Z$ on $U$, write $s^2=\Var Z$ and $m=m(U)$.
+Association gives $m\le s^2$. The product-space H\"older inequality
+of Finner~\cite{Finner} gives
+$\E e^{\theta Z}\le\prod_{i\in U}(\E e^{B\theta X_i})^{1/B}$,
+since each independent clock appears in at most $B$ factors. Comparing
+quadratic coefficients gives $s^2\le Bm$. For $|B\theta|W\le1$,
+Taylor's formula and centering give
+$\log\E e^{\theta Z}\le C B\theta^2m$. Applying this to both signs
+at $\theta=1/(B\max(W,s))$ and using
+$\cosh(x)-1\ge x^4/24$ gives
+\begin{equation}\label{e:sep-moments}
+  \E Z^4\le C_B s^2(s^2+W^2),\qquad
+  \E |Z|^3\le C_B s^2(s+W).
+\end{equation}
+Indeed $B\theta^2m\le1$, so the upper bound on
+$\E[\cosh(\theta Z)-1]$ is at most $C B\theta^2m$.
+The second estimate follows by Cauchy--Schwarz.
+
+\paragraph{Zero bias under independent sums and bounded deletions.}
+For centered $Z$ of positive variance $s^2$, write $Z^*$ for the
+zero-bias law defined by $s^2\E g'(Z^*)=\E[Zg(Z)]$ and put
+$\delta(Z)=d_1(Z,Z^*)$, where $d_1$ is the $1$-Wasserstein distance.
+Give constants zero discrepancy. Choosing $g'(x)=|x|$ gives
+$\E|Z^*|=\E|Z|^3/(2s^2)$, hence
+$\delta(Z)\le C_B(s+W)$ by \eqref{e:sep-moments}.
+For independent centered $Z_j$ with $u_j=\Var Z_j$,
+\begin{equation}\label{e:sep-tensor}
+ \delta\!\left(\sum_j Z_j\right)
+ \le\sum_j\frac{u_j}{\sum_i u_i}\delta(Z_j).
+\end{equation}
+Indeed choose $j$ with the indicated probabilities and replace that term
+using a coupling with its zero-bias version independent of the outside
+sum. Conditioning on the latter verifies the defining identity.
+
+After one deletion let $Z=S+R$ be the centered score before deletion,
+where $S$ is the centered score after deletion and $|R|\le b_U$.
+Write $s=\sd S$, $t=\sd Z$, $b=b_U$. Association and the triangle
+inequality give $s\le t\le s+b$. If $s<W$, then
+$\delta(Z)\le C_B(W+b)$. If $s\ge W$, we claim
+\begin{equation}\label{e:sep-step}
+ \delta(Z)\le \delta(S)+C_B b.
+\end{equation}
+For any $1$-Lipschitz $f$ subtract $f(0)$ and let
+$g(x)=\int_0^x f(y)\,dy$. The derivative of $xg(x)$ has absolute
+value at most $3x^2/2$, giving
+$|\E[Zg(Z)-Sg(S)]|\le (3b/2)(s^2+t^2)$.
+Also $|\E[Sg(S)]|\le \E|S|^3/2\le C_Bs^3$.
+Consequently
+\[
+ |\E f(Z^*)-\E f(S^*)|
+ \le \frac{3b(s^2+t^2)}{2t^2}
+     + C_Bs\frac{t^2-s^2}{t^2}\le C_B b .
+\]
+Wasserstein duality and $d_1(Z,S)\le b$ prove \eqref{e:sep-step}.
+
+At each terminal node $\delta(Z)\le C_B a$ since $s^2\le B a^2$.
+The surviving child scores are independent: a clock meeting two
+surviving children would give them an edge. Iterating
+\eqref{e:sep-tensor} and \eqref{e:sep-step}, with the small-$s$ bound
+above, gives $\delta(Z)\le C_B(a+A)$ on every node and on independent
+sums of disjoint component scores. The unit coefficient of $\delta(S)$
+is essential here. Goldstein's zero-bias Wasserstein bound
+\cite[Theorem 1.1]{GoldsteinL1}, rescaled, gives
+$d_1(Z,N(0,\Var Z))\le 2\delta(Z)$.
+
+\paragraph{Concentration from two independent Gaussian approximations.}
+Suppose $X$ has $d_1$ distance $e$ to a law with density at most $1/s_0$.
+Partition the line into half-open bins of length $l>0$ with masses $p_j$.
+Then
+\begin{equation}\label{e:sep-collision}
+ \sum_j p_j^2\le (4l+16e)/s_0 .
+\end{equation}
+For $p_j>4l/s_0$ the interval enlarged by $s_0p_j/8$ on each side
+has reference mass at most $l/s_0+p_j/4\le p_j/2$. In any coupling,
+at least $p_j/2$ of the mass arriving in this bin thus travels
+$s_0p_j/8$ or more. The destination bins are disjoint. Summing the
+transport costs, then adding the small bins, proves the estimate.
+If $X_1,X_2$ are independent and both admit this comparison with
+the same $s_0$ and error at most $e$, the sum has
+\begin{equation}\label{e:sep-ac}
+ Q(X_1+X_2,l)\le C(l+e)/s_0 .
+\end{equation}
+For a fixed interval of length $l$, let $q_j$ be the bin masses of
+its left endpoint minus $X_2$. If the sum is in the interval, its
+two corresponding bin indices differ by zero or one. Cauchy--Schwarz
+and \eqref{e:sep-collision} give \eqref{e:sep-ac}. Length zero follows
+by taking $l\downarrow0$.
+
+\paragraph{Kolmogorov comparison.}
+Set $m=m(\text{all vertices})$, $\sigma=\sqrt V$, and $K=32B$.
+If $m\le K a^2$ then $V\le B K a^2$ and the claimed bound follows
+by increasing $C_B$. Otherwise delete the separators of all nodes with
+$m(U)>m/K$. These nodes are nonterminal and closed under ancestry.
+Their combined weight $L$ satisfies
+\[
+ L\le \frac{K}{m}\sum_U b_U m(U)\le K A ,
+\]
+because each $h_i^2v_i$ is charged only along its own ancestral path.
+The remaining independent components have variances at most
+$Bm/K\le V/32$. Write $S$ for their centered sum and $s=\sd S$.
+We have $|Z-S|\le L$ for $Z=Y-\E Y$. If $L>\sigma/4$ the bound
+is again trivial; otherwise $s\ge 3\sigma/4$.
+
+In the variance-weighted zero-bias replacement of one component of $S$,
+the outside has variance at least $9V/16-V/32$. Take outside components
+until their variance first reaches $V/8$. Their combined variance is
+at most $V/8+V/32$, leaving at least $V/8$ in the other group.
+Both groups have $d_1$ distance at most $C_B(a+A)$ to their matching
+Gaussians by \eqref{e:sep-tensor} and the preceding Wasserstein bound.
+Their densities of comparison are bounded by $C/\sigma$.
+Conditioning only on the chosen component and its coupled replacement,
+\eqref{e:sep-ac} bounds the crossing probability by
+$C_B(|Z_j-Z_j^*|+a+A)/\sigma$. Average over optimal couplings and the
+variance-weighted choice of $j$ to get
+$\dK(S,S^*)\le C_B(a+A)/\sigma$.
+The normal Stein estimate $\dK(S/s,\Nlaw)\le2\dK(S,S^*)$
+is proved in Section~\ref{sec:remainder}. Finally sandwich the cdf of $Z$
+between those of $S$ shifted by $\pm L$.
+The Gaussian shifts and the scale change from $s$ to $\sigma$ cost
+at most $C L/\sigma$, since $3\sigma/4\le s\le\sigma$ and
+$\sup_x |x|e^{-x^2/2}<\infty$.
+
+\paragraph{Graph parameters and exhaustion.}
+Tree-depth $d$ supplies a rooted forest of height $d$ in which
+every edge joins comparable vertices. Successively deleting roots
+gives the claimed path budget. For treewidth $k$, take a tree
+decomposition with bags of size at most $k+1$. Assign each retained
+vertex mass $h_i^2v_i$ to one bag containing it. A centroid of this
+weighted tree has mass at most $m(U)/2$ in each side after its removal
+(move towards a heavier side until none exists). Delete the centroid
+bag. The connected occurrence subtree of each surviving vertex is
+entirely on one side, and each surviving edge is covered by a bag.
+Each child component therefore has mass at most $m(U)/2$. Restrict the
+tree decomposition to the child and repeat until its mass is at most
+$W^2$. With $a=W$ the path budget is at most
+$(k+1)W\lceil\log_2(\max(1,m/W^2))\rceil$.
+Since $m\le V$, this proves the treewidth claim and its hypergraph
+counterpart. For countably many species, it suffices that all finite
+projections admit the same bounds on $a,A$ or graph width. Projection
+preserves the retained indicators, turns each clock into its intersection
+with the retained vertices, and cannot increase graph width.
+$L^2$ convergence follows by domination by $W$ times the total Poisson
+count. Passing to the continuous Gaussian comparison proves the assertion.
+
+\section{A threshold-uniform CLT on every pair graph}\label{sec:moment-clt}
+
+\begin{theorem}\label{t:allgraphs}
+For arbitrary singleton and pair clocks and arbitrary positive integer
+thresholds, put $L=\log(e+V/W^2)$. The Kolmogorov distance is at most
+\[
+ \min\!\left\{1,C\sqrt{\frac{\log(2+L)}{L}}\right\}.
+\]
+In particular $V/W^2\to\infty$ suffices for asymptotic normality,
+without restrictions on rates, degrees or marginal probabilities.
+For $V\ge W^2$, $U=(Y-\E Y)/\sqrt V$ and $G\sim\Nlaw$, every integer
+$k\ge3$ satisfies
+\begin{equation}\label{e:all-moments}
+ |\E U^k-\E G^k|\le e^{Ck\log(k+1)}\,W/\sqrt V.
+\end{equation}
+\end{theorem}
+The logarithmic rate gives convergence even in regimes where the threshold
+envelope does not tend to zero. It leaves open the conjectured universal
+Kolmogorov rate $CW/\sqrt V$. The proof uses cancellation among leaves
+in fixed-order moments. It gives no uniform estimate of the separate switch
+remainders.
+
+\paragraph{Edge projections and two summation inequalities.}
+Work on a finite graph and rescale to $W=1$. Write $Z=Y-\E Y$ and
+$m=\sum_i\E X_i^2\le V$, and assume $V\ge1$.
+An absent edge can be given a deterministic zero clock.
+For any centered vertex function $F_i$ and a set $D$ of incident
+edges, let $P_D F_i$ be its orthogonal product-space projection onto
+the functions of those edges which integrate to zero in every argument.
+Explicitly it is $\sum_{E\subseteq D}(-1)^{|D|-|E|}\E[F_i\mid E]$,
+where conditioning on $E$ reveals just those clocks. Distinct $D$ have
+orthogonal projections. In particular $\sum_D\|P_D F_i\|_2^2\le\E F_i^2$
+when the sum ranges over nonempty sets of pair edges. A singleton clock
+at $i$ is integrated out when only these projections are used.
+
+We use two forms of H\"older's inequality. For expectations of products
+of functions of independent edge clocks, each used by two functions, the
+product is bounded in absolute mean by the product of the $L^2$ norms
+(Finner's inequality). For sums over vertex labels, suppose each label
+appears in at least two nonnegative factors. The sum of their product
+is at most the product of their counting-measure $\ell^2$ norms over
+their respective arguments. Indeed, for a label appearing $p\ge2$ times
+apply H\"older in that label with exponent $p$, then use
+$\|u\|_{\ell^p}\le\|u\|_{\ell^2}$. Successively summing the remaining
+labels gives the full norms. This second argument uses counting measure.
+
+\paragraph{Moment expansion.}
+In an ordered term of $Z^k$, group equal vertex labels. This gives a set
+partition of the $k$ positions into $t$ distinct vertex positions of
+multiplicities $q_1,\ldots,q_t$. At position $a$, split
+$X_i^{q_a}=\mu_{i,a}+F_{i,a}$ into its mean and centered part.
+If $q_a=1$ the mean vanishes. For $q_a\ge2$,
+$|\mu_{i,a}|\le\E X_i^2$; in all cases $\|F_{i,a}\|_\infty\le2$ and
+$\E F_{i,a}^2\le\E X_i^2$, since $|X_i|\le1$.
+After choosing the mean positions, condition the remaining factors
+on all pair clocks between their distinct labels. Their private residual
+clocks are disjoint. Expanding each conditional expectation into
+projections gives terms indexed by simple graphs $H$ on the centered
+positions, of minimum degree at least one. In fact any edge used by just
+one endpoint integrates to zero. Each surviving term is the expectation
+of the product of $P_{D_a}F_{i_a,a}$, where $D_a$ consists of the
+edges of $H$ at $a$. The mean positions contribute isolated scalar
+factors. Every choice of used edges occurs once.
+
+For fixed partition, mean positions and $H$, we must sum over injective
+vertex labels. Assign each graph vertex an independent uniform color in
+$\{1,\ldots,t\}$ and restrict position $a$ to its own color $a$.
+The unrestricted injective sum is $t^t$ times the expected restricted
+sum. At fixed colors label choices for different positions are disjoint.
+The restricted sum factors over the connected components, because the
+projections in different components use disjoint clocks. The following
+bounds hold for every fixed coloring.
+
+\paragraph{A connected component on $d\ge3$ centered positions.}
+Suppose first every degree is at least two. Apply the expectation
+inequality above. Each resulting factor is the $L^2$ norm of a projection
+as a function of its center label and its neighbor labels. Its squared
+counting norm is at most $m$. Indeed with the center fixed, the neighbors'
+distinct prescribed colors specify each unordered edge set at most once,
+so Bessel's inequality applies. Bound one factor pointwise by $2$.
+Every label still occurs in at least two of the remaining factors:
+the removed center has at least two neighbors, and each other label
+had at least three occurrences. Counting-measure H\"older now bounds
+the component sum by $2m^{(d-1)/2}$.
+
+If there is a leaf, choose a vertex $a$ adjacent to one and let $J$ be
+the set of its leaf neighbors, of size $l\ge1$. For fixed center label
+$i$ and $p\in J$ form
+\[
+ T_{ip}=\sum_{j\ {\rm of\ color}\ p}P_{\{ij\}}F_{j,p},\qquad
+ e_{ip}=\E T_{ip}^2=\sum_{j\ {\rm of\ color}\ p}\|P_{\{ij\}}F_{j,p}\|_2^2 .
+\]
+The summands for fixed $i$ are centered functions of independent edges.
+The $T_{ip}$ are independent over $p$, and $\sum_i e_{ip}\le m$ by
+Bessel at each leaf label $j$.
+For fixed labels of the remaining neighbors of $a$, denote their edge
+set at $i$ by $D$. Sum all leaf labels and integrate their edges
+\emph{before} taking absolute values. The resulting center factor is
+\[
+ P_D\!\left(F_{i,a}\prod_{p\in J}T_{ip}\right),
+\]
+where $P_\varnothing$ means expectation. To check this, expand the
+$T_{ip}$. For fixed leaf labels their factors are centered, so only the
+part of $F_{i,a}$ containing every selected leaf edge survives their
+integration. Projecting onto exactly $D$ selects precisely the
+original center projection on $D$ together with the leaf edges.
+All other component factors are independent of those leaf edges.
+
+If at least two positions remain after the leaves are removed, then
+$D\ne\varnothing$. The squared counting norm of this effective
+center factor's $L^2$ norm is bounded by
+\[
+ \sum_i \E\!\left[F_{i,a}^2\prod_{p\in J}T_{ip}^2\right]
+ \le4\sum_i\prod_{p\in J}e_{ip}\le4m^l.
+\]
+Here Bessel handles all the remaining neighbor choices at fixed $i$.
+The residual graph is connected, so every label occurs in at least
+two factors, counting its own. The two H\"older inequalities now give
+$2m^{l/2}m^{(d-l-1)/2}=2m^{(d-1)/2}$.
+If only the center remains, $l=d-1\ge2$ and the signed sum is bounded
+by $2\sum_i\prod_{p\in J}\sqrt{e_{ip}}\le2m^{l/2}$.
+The last inequality is H\"older with exponent $l$ and
+$\|u\|_{\ell^l}\le\|u\|_{\ell^2}$.
+This treats every connected graph on at least three positions.
+
+\paragraph{Summing edge choices at fixed colors.}
+We need an order bound below the number $2^{\binom d2}$ of graphs.
+For a centered position $p$ and a subset $T$ of the other positions in
+its component, define $A_{p,T}$ as the counting $\ell^2$ norm of its
+projection norm over the center label and the neighbor labels of colors
+in $T$. The empty projection of a centered factor is zero. Bessel gives
+\[
+  \sum_T A_{p,T}^2\le m.
+\]
+Indeed, at fixed center label the tuple of labeled neighbors and its
+color set $T$ are both determined by the unordered edge set in the
+projection. Thus summing also over $T$ incurs no multiplicity.
+
+If every degree is at least two, fix a position $a$. Before applying
+Bessel at the other positions the bound is $2\prod_{p\ne a}A_{p,N_H(p)}$. Sum these nonnegative bounds over graphs using a binary
+flag for each possible edge. Enlarge the sum to all flag choices.
+Each flag appears in the two endpoint factors except the flags incident
+to $a$, which appear only once. Insert a factor identically one on those
+$d-1$ flags. Counting-measure H\"older on the flags and the preceding
+Bessel sum bound this entire class by $2^{1+(d-1)/2}m^{(d-1)/2}$.
+
+In the leaf case, group graphs by the chosen center $a$ and its set $J$
+of leaf neighbors, breaking ties by position. The signed leaf sum for
+each graph has already been taken. For fixed $a,J$, the random function
+$F_{i,a}\prod_{p\in J}T_{ip}$ being projected does not depend on the
+remaining edges of the diagram. Consequently the squared counting norms
+of its effective center projections sum to at most $4m^l$ \emph{over
+all remaining neighbor-color subsets}, by the same Bessel argument.
+For $d-l\ge2$ sum over all flags in the residual graph. Each flag occurs
+in two factors, including the effective center factor when incident to
+$a$. The flag sum costs at most $2m^{(d-1)/2}$ for this $a,J$.
+When just $a$ remains the star bound already covers its diagram.
+There are at most $d2^d$ center and leaf-set choices. Altogether the
+sum of the absolute values of the signed component sums on $d\ge3$
+fixed positions is at most $C^d d\,m^{(d-1)/2}$.
+
+\paragraph{Pairings and repeated labels.}
+Each isolated mean costs at most $m$ and has multiplicity at least two.
+A component of two centered positions costs at most $m$ by the
+expectation and counting inequalities on its one edge and Bessel at
+each endpoint. Thus for a component occupying $b$ original positions
+the bound after summing its edge choices is $C^b b V^{b/2}$,
+improving to $C^b b V^{(b-1)/2}$ whenever $b\ge3$. Choose the
+partition into connected components before summing their edge choices.
+All terms with such a component together cost at most
+$e^{Ck\log(k+1)}V^{(k-1)/2}$. The partitions into distinct labels
+and into components each have at most $k^k$ choices, the mean positions
+at most $2^k$, and the coloring factor is at most $k^k$. The product
+of the component prefactors is at most $C^k k^k$.
+
+The remaining terms consist entirely of components of occurrence size
+two, and can now be summed without coloring. An isolated mean with
+multiplicity two gives $\E X_i^2$, and a pair of distinct positions of
+multiplicity one gives $\Cov(X_i,X_j)$ on its single edge (zero on
+a nonedge). Consequently these terms sum exactly over pairings of
+the original positions with no vertex label shared by different
+pairs. The full pairing sum, allowing cross-pair label coincidences,
+is $\E G^k V^{k/2}$. Its terms are nonnegative by association.
+For any specified collision of two positions belonging to different
+pairs, summing all labels costs
+\[
+ V^{k/2-2}\sum_i \Cov(X_i,Z)^2\le 2 V^{k/2-1}.
+\]
+Indeed the read-two variance bound
+$\Var(\sum_i c_i X_i)\le2\sum_i c_i^2\E X_i^2$
+holds for all real coefficients by H\"older and comparison of the
+quadratic MGF coefficients. Omitting zero-variance terms, Cauchy--Schwarz with
+$c_i=\Cov(X_i,Z)/\E X_i^2$ gives
+$\sum_i\Cov(X_i,Z)^2/\E X_i^2\le2V$, and $\E X_i^2\le1$.
+There are at most $k^2$ collision choices per pairing.
+This proves \eqref{e:all-moments}, including odd orders with empty
+pairing sum.
+
+\paragraph{From moment control to Kolmogorov distance.}
+Put $\delta=1/\sqrt V\le1$. Read-two H\"older and the bounded-summand
+Taylor bound used in \eqref{e:sep-moments} give
+$\log\E e^{\theta U}\le C\theta^2$ for
+$|\theta|\le1/(2\delta)$. Chernoff's inequality on both sides gives
+$\Prb(|U|>x)\le2\exp[-c\min(x^2,x/\delta)]$. Integrating
+$k x^{k-1}$ against this bound (or integrating the two exponential
+tails separately) yields
+$\|U\|_k\le C(\sqrt k+\delta k)$; also $\|G\|_k\le C\sqrt k$.
+
+For sufficiently small $\delta$, take the integer
+$k=\lfloor c_0 x/\log(2+x)\rfloor\ge4$ with
+$x=\log(1/\delta)$, and $T=c_1\sqrt k\ge1$. Fixed small numerical $c_0,c_1$ suffice below.
+Taylor expansion of both characteristic functions through order $k-1$
+and $k!\ge(k/e)^k$ bound the sum of the two Taylor remainders by
+$2^{1-k}(|t|/T)^k$ for $|t|\le T$, since $\delta\sqrt k\le1$.
+The constant, linear and quadratic coefficients agree. By
+\eqref{e:all-moments}, the integral over $(0,T]$ of the absolute
+polynomial difference divided by $t$ is at most
+$\delta e^{C k\log(k+1)}\sum_{j=3}^{k-1}T^j/(j!j)
+\le\delta e^{C k\log(k+1)+T}\le\sqrt\delta$ after reducing $c_0$.
+Esseen's smoothing inequality now gives error
+$C(\sqrt\delta+2^{-k}/k+1/T)$.
+Enlarge $C$ for the remaining bounded range of $V$, and undo the
+weight normalization. For countably many species, finite projections
+converge in every fixed $L^k$ by domination by $W$ times the total
+Poisson count. The moment estimates before standardization hold with
+$e^{Ck\log(k+1)}\max(1,V)^{(k-1)/2}$ even for $V<1$ in units $W=1$:
+replace each component variance bound by $\max(1,V)$ throughout.
+Thus exhaustion includes the boundary $V=W^2$. The continuous normal
+comparison gives the Kolmogorov assertion.
+
+\begin{cor}[Signed Poissonized scores]\label{c:signed-moments}
+In the singleton and pair Poisson model let
+$Y=\sum_i h_i\ind_{\{N_i\in E_i\}}$, with
+$E_i\subseteq\{1,2,\ldots\}$ and real $h_i$. Assume the total absolute
+weight on every batch is at most $W$ and
+$m=\sum_i\Var(h_i\ind_{\{N_i\in E_i\}})\le K\Var Y$, with $\Var Y>0$.
+Then the Kolmogorov and fixed-order moment bounds of
+Theorem~\ref{t:allgraphs} hold with constants depending only on $K$.
+This includes counts of species observed exactly $r\ge1$ times.
+
+More generally the same bounds hold for a sum of centered local scores
+$X_i$ of oscillation at most $W$, when each independent input is used
+by at most two scores and $m=\sum_i\Var X_i\le K V$. For countably
+many scores assume $m<\infty$ and define their sum by $L^2$ exhaustion.
+\end{cor}
+\begin{proof}
+Group all inputs shared by a given pair into one vector coordinate and
+all inputs used by just one score into its singleton coordinate.
+For centered scores $X_i$ write $m_i=\Var X_i$,
+$g_{ij}=\|P_{\{ij\}}X_i\|_2$ for $j\ne i$, and
+$c_{ij}=\Cov(X_i,X_j)$. Independence of clocks gives
+$|c_{ij}|\le g_{ij}g_{ji}$ off the diagonal. Bessel gives
+$\sum_{j\ne i}g_{ij}^2\le m_i$. Hence $\sum_{ij}|c_{ij}|\le2m$.
+For $r_i'=\sum_j |c_{ij}|$, rowwise Cauchy--Schwarz yields
+\[
+ \sum_i (r_i')^2
+ \le2\sum_i m_i^2+2\sum_i m_i\sum_{j\ne i}g_{ji}^2\le4W^2m.
+\]
+Thus in absolute value the cost for a specified collision across
+distinct pairs in an even moment of order $k\ge4$ is bounded by
+$4W^2m(2m)^{k/2-2}$. The unrestricted signed Wick sum is still
+$\E G^k V^{k/2}$. All other diagram estimates above used $m$
+before substituting $m\le V$, and the real MGF comparison uses only
+the bounded scores and the read-two inequality. Using $m\le KV$
+throughout changes constants as asserted. For finite projections
+$|Y|$ and every partial score are dominated by $W$ times the total
+Poisson count. Consequently $V$ is the limit of the finite variances,
+and every sufficiently large projection has variance ratio at most
+$2K$. For general bounded local scores the centered tails of every
+finite exhaustion have variance at most twice their diagonal variance
+sum by the read-two bound. Their real log MGFs on $|\theta|\le1/(2W)$
+are at most $C\theta^2$ times that same sum. Adding the bounds for both
+signs and expanding $\cosh$ yields convergence in each fixed even moment
+as the tail variance sum tends to zero. This justifies the countable
+limit for general scores as well.
+\end{proof}
+
+\begin{cor}[Several times and thresholds]\label{c:joint-pair}
+Fix $d$ and consider a triangular array of pair and singleton models.
+In each row let $Y_a$, $1\le a\le d$, be nonnegatively weighted
+higher-coverage scores on the same clocks, at deterministic times with
+arbitrary positive integer thresholds. The weights and thresholds may
+depend on $a$, the vertex and the row. Write $W_a$ for the corresponding
+batch weight bound and $s_a^2=\Var Y_a>0$. If $\max_a W_a/s_a\to0$
+and the correlation matrices of the scores converge to $\Sigma$, then
+\[
+ \big((Y_a-\E Y_a)/s_a\big)_{a=1}^d
+       \ \Longrightarrow\ \mathcal N_d(0,\Sigma).
+\]
+The same conclusion holds conditionally along deterministic arrays of
+terminal batch-type records, using one independent uniform time per
+indexed occurrence and the conditional means, variances and correlations.
+Either limiting covariance may be singular.
+\end{cor}
+\begin{proof}
+On the finite time grid, all increments from one batch type can be grouped
+as one independent coordinate. For the conditional model group the uniform
+marks of that type instead. Each such coordinate is read by at most two
+vertex functions. Within each marginal score the indicators are positively
+associated: they are increasing functions of independent Poisson increments,
+or of the reflected independent marks $1-U_e$ in a fixed record.
+
+For a fixed real coefficient vector $c$, write its linear combination
+of standardized scores as $\sum_i F_i$ by collecting the centered terms
+at each vertex. Write $X_{ia}$ for vertex $i$'s centered contribution to
+$Y_a$. Each $F_i$ has oscillation at most $b=\sum_a |c_a| W_a/s_a\to0$.
+Minkowski's inequality on the vertex index and probability space gives
+\[
+ \Big(\sum_i\Var F_i\Big)^{1/2}
+ \le\sum_a \frac{|c_a|}{s_a}\Big(\sum_i\E X_{ia}^2\Big)^{1/2}
+ \le \sum_a |c_a|
+\]
+by association for each $a$. The actual variance of the combination
+tends to $v=c^\top\Sigma c$. If $v>0$, the bounded-score argument of
+Corollary~\ref{c:signed-moments} applies with range $b$, and the ratio
+of summed marginal variances to actual variance stays bounded. This
+gives convergence to $N(0,v)$. If $v=0$, the combination converges to
+zero in $L^2$. Cram\'er--Wold finishes the proof. The Poisson model has
+$L^p$ exhaustion for each fixed row by domination by a multiple of the
+number of arrivals by the latest time; a finite terminal record touches
+only finitely many species.
+\end{proof}
+Here the components of the limiting vector are aggregate scores and the
+number of species can grow. Conditioning also on a fixed number of
+retained occurrences destroys the independent type coordinates used
+in this proof. The fixed-species permutation-prefix bridge has a
+different normalization and proof.
+
+\section{The general coupling remainder}\label{sec:remainder}
 Choose the upper or lower endpoint of the $i$th coupling by an independent coin
 with probabilities $p_i,1-p_i$. Denote the chosen environment by $\widehat\eta_i$
 and its count by $\widehat Y_i$. Before weighting by $D_i$, both have the original law.
@@ -404,11 +933,19 @@ even in a class with the optimal normal approximation. For unrestricted pair gra
 the unresolved estimates concern the \emph{signed} covariance in \eqref{e:gap}
 tested against the normal Stein solution and its length-weighted crossing error.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{previous} \emph{An optimal variance rate for Poissonized higher coverage},
 \href{https://github.com/long-mathematics/bounded-batch-discovery/blob/main/papers/higher_coverage.pdf}{companion research note}, November 27, 2026. See also the
 \href{https://github.com/long-mathematics/bounded-batch-discovery}{bounded-batch-discovery}
 manuscripts for the Poissonized model, first-discovery bound, and threshold envelope.
+\bibitem{Finner} H. Finner, \emph{A generalization of H\"older's inequality and some
+probability inequalities}, Ann. Probab. 20 (1992), 1893--1901.
+\href{https://doi.org/10.1214/aop/1176989534}{Article}.
+\bibitem{GoldsteinL1} L. Goldstein, \emph{$L^1$ bounds in normal approximation},
+Ann. Probab. 35 (2007), 1888--1930.
+\href{https://doi.org/10.1214/009117906000001123}{Article}.
 \bibitem{BC} S. G. Bobkov and G. P. Chistyakov, \emph{On concentration functions of random
 variables}, J. Theor. Probab. 28 (2015), 976--988, equations (1.2)--(1.3).
 \href{https://www-users.cse.umn.edu/~bobko001/papers/2015_JOTP_BC_Conc.functions.authors.03.07.2013.pdf}{Article}.

@@ -33,11 +33,153 @@
       "mass_expectation_truncation_error_upper": 1.1480352081524158e-17
     }
   ],
+  "private_clocks": [
+    {
+      "shared_types": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "shared_means": [
+        0.15,
+        1.3,
+        0.67
+      ],
+      "private_means": [
+        4.2,
+        0.0,
+        0.4
+      ],
+      "thresholds": [
+        7,
+        2,
+        3
+      ],
+      "weights": [
+        1.0,
+        0.001,
+        0.75
+      ],
+      "tested_prefixes": 27,
+      "complex_mgf_residual": 8.881785255792373e-16,
+      "largest_conditional_density_variance": 7.968299871106319e-07
+    },
+    {
+      "shared_types": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "shared_means": [
+        0.8,
+        0.06
+      ],
+      "private_means": [
+        0.11,
+        3.0,
+        0.7,
+        0.0
+      ],
+      "thresholds": [
+        1,
+        3,
+        2,
+        1
+      ],
+      "weights": [
+        0.5,
+        0.25,
+        1.0,
+        0.2
+      ],
+      "tested_prefixes": 12,
+      "complex_mgf_residual": 2.2204841654057886e-16,
+      "largest_conditional_density_variance": 3.805923417615738e-06
+    },
+    {
+      "shared_types": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "shared_means": [
+        0.01,
+        2.5,
+        0.18
+      ],
+      "private_means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thresholds": [
+        2,
+        5,
+        3,
+        1
+      ],
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tested_prefixes": 16,
+      "complex_mgf_residual": 2.2204502844110104e-16,
+      "largest_conditional_density_variance": 2.38985623653111e-06
+    }
+  ],
+  "deletion_columns": [
+    {
+      "deletion_probability": "1/11",
+      "configurations": 32,
+      "leave_one_out_identity": "exact",
+      "clipped_bound": "passed"
+    },
+    {
+      "deletion_probability": "1/3",
+      "configurations": 32,
+      "leave_one_out_identity": "exact",
+      "clipped_bound": "passed"
+    },
+    {
+      "deletion_probability": "1/2",
+      "configurations": 32,
+      "leave_one_out_identity": "exact",
+      "clipped_bound": "passed"
+    }
+  ],
   "complex_pins": {
     "prefixes": 13,
-    "largest_ratio_to_second_moment_allowance": 0.00021528597701182993,
+    "largest_ratio_to_second_moment_allowance": 0.00021528597701185636,
     "tilted_deficit_real": 0.7905268766440923,
-    "tilted_deficit_imag": -0.000305820895314196
+    "tilted_deficit_imag": -0.0003058208953141951
   },
   "star": {
     "raw_moments_checked_by_clipping": 4,
@@ -93,8 +235,8 @@
   },
   "status": "passed",
   "metadata": {
-    "script_sha256": "a960d299a14d6bbf882a9d3c2866eb6e7c67e1315b79117fea256b24876c6a08",
-    "python_version": "3.12.14",
+    "script_sha256": "80ba7d76a3896f240305b850cd4e97a33a73c26f8c33a66e33fd442007f4aa8d",
+    "python_version": "3.12.16",
     "package_versions": {
       "numpy": "2.3.5",
       "scipy": "1.17.0",
