@@ -261,7 +261,7 @@ T=\sum_{i,j}c_{ij}Y_i g_{a_j}(N_j),\quad
 g_a(n)=\int_0^1u^n e^{-au}\,du,\quad \mathbb ET=V,
 ```
 
-where $a_i$ are species incidence means and $c_{ij}$ are pair-overlap means. The new proof does **not** rely on a bound for $\mathrm{Var}\,T$.
+where $a_i$ are species incidence means and $c_{ij}$ are pair-overlap means. The new proof does **not** rely on a bound for $`\mathrm{Var}\,T`$.
 
 In particular, the tempting shortcut
 

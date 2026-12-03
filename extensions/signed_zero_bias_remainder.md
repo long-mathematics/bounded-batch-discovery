@@ -29,9 +29,9 @@ Here “supplies” refers to a proof in a research draft, not external peer rev
 
 Use the pair manuscript's notation. Let
 
-$$
+```math
 Y=\sum_i h_i I_i,\qquad \mu=\mathbb EY,\qquad V=\mathrm{Var}\,Y\gt 0,
-$$
+```
 
 where the indicators have means $p_i$, with $q_i=1-p_i$ and $\alpha_i=h_i p_i q_i$. Each positive-mean singleton or pair has total nonnegative species weight at most $W$. The independent batch clocks have finite total intensity.
 

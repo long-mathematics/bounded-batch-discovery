@@ -36,7 +36,7 @@ revision dated November 26. O, Q, and S are dated November 26, 2026. H and P wer
 
 Let $D_n$ be the number of species discovered after $n$ independent batches,
 and let $X(t)=D_{N(t)}$, where $N$ is an independent rate-one Poisson process.
-Write $V(t)=\mathrm{Var}\,X(t)$ and $s_n^2=\mathrm{Var}\,D_n$.
+Write $`V(t)=\mathrm{Var}\,X(t)`$ and $`s_n^2=\mathrm{Var}\,D_n`$.
 For nonnegative weights $h_i$, the corresponding counts are $D_{h,n}$ and
 $X_h(t)$, and the per-batch assumption is
 
@@ -417,7 +417,7 @@ simultaneous all-orders estimate. The star has $d_K=O(W/\sqrt{V_r})$.
 ### A rigorous obstruction to a particular Stein-kernel route
 
 Already for $B=1$, take $N\sim\mathrm{Poi}(r)$ and
-$`F=1_{\{N\ge r\}}`$, and write $v_r=\mathrm{Var}\,F$ and
+$`F=1_{\{N\ge r\}}`$, and write $`v_r=\mathrm{Var}\,F`$ and
 $p_r=\Pr(N=r-1)$. The add-one difference is
 
 ```math
@@ -427,21 +427,21 @@ DF(N)=F(N+1)-F(N)=1_{\{N=r-1\}}.
 If a proposed add-one Stein mass has the form $T=DF(N)H$ and
 $\mathbb ET=v_r$, Cauchy–Schwarz forces
 
-$$
+```math
 \mathrm{Var}\,T\ge v_r^2(p_r^{-1}-1).
-$$
+```
 
 For the usual conditional Mehler mass, $T$ is a function of $N$ and is
 constant on its sole nonzero state, so equality holds. Since
 $p_r\sim(2\pi r)^{-1/2}$ and $v_r\to1/4$,
 
-$$
+```math
 \frac{\mathrm{Var}\,T}{v_r}
 \ge v_r(p_r^{-1}-1)
 \sim\frac{\sqrt{2\pi r}}4.
-$$
+```
 
-Thus a threshold-uniform estimate $\mathrm{Var}\,T\le CB^2v_r$ is
+Thus a threshold-uniform estimate $`\mathrm{Var}\,T\le CB^2v_r`$ is
 false for this add-one mass. This is **a method obstruction**: $F$ itself
 is an ordinary Bernoulli variable, and sums of independent singleton
 threshold indicators have the standard threshold-uniform

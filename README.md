@@ -34,10 +34,10 @@ The [December 3 signed-remainder note](extensions/signed_zero_bias_remainder.md)
 
 For i.i.d. batches $A_1,A_2,\ldots$ on a countable species space, with a deterministic law and $|A_k|\le B$, write
 
-$$
+```math
 D_n=\left|\bigcup_{k=1}^{n}A_k\right|,\qquad
 X(t)=D_{N(t)},\qquad V(t)=\mathrm{Var}\,X(t),
-$$
+```
 
 where $N$ is an independent rate-one Poisson process. Set $\lambda_i=\Pr(i\in A_1)$ and $v_0(t)=\sum_i e^{-t\lambda_i}(1-e^{-t\lambda_i})$.
 
@@ -106,7 +106,7 @@ The [follow-up paper](papers/quantitative_extensions.pdf) develops three consequ
 
 ### Fixed-sample rates for iid and nonidentical draws
 
-For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $s_{h,n}^2=\mathrm{Var}\,D_{h,n}\gt 0$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
+For independent draws $A_1,\ldots,A_n$ satisfying $\sum_{i\in A_k}|h_i|\le W$, set $`s_{h,n}^2=\mathrm{Var}\,D_{h,n}\gt 0`$. The [fixed-sample paper](papers/fixed_sample_bounds.pdf) proves
 
 ```math
 \mathbb Ee^{zD_{h,n}}\ne0\quad (|z|\lt 1/(4W)),\qquad
