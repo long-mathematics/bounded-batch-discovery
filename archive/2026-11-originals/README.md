@@ -8,3 +8,5 @@ These original packages preserve the historical manuscripts and the exact versio
 
 After extraction, run `python verify_finite_models.py` from `bounded_batch_discovery`.
 
+
+[Precursor manuscripts and research code](../2026-11-precursors/).
