@@ -253,3 +253,5 @@ The foundation, optimal Berry–Esseen, and further quantitative bounds papers h
 ## Citation and licensing
 
 The [BibTeX entries](CITATION.bib) give each manuscript's author, title, and revision date. The three Hexagon deposits use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [MIT License](LICENSE) covers the verification scripts and build infrastructure.
+
+[November research source archives and their verification commands](archive/2026-11-originals/).
